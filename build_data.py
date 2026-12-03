@@ -1754,7 +1754,17 @@ def main():
                 # 제이스는 2026-11-13 판에서 원거리 값(−200)으로 나왔지만 케일(같은 원거리 정체성)은 근접 값이 맞았다(tests/replay).
                 # 제이스는 형태(해머·캐논)에 따라 달라지는 것으로 보여 바꾸지 않는다 (실게임 확인 필요, docs/추천엔진_개선_결과.md)
                 "hp": (mode_global.get("hp") or {}).get("melee" if c["stats"]["attackrange"] <= 250 else "ranged"),
-                "asCap": mode_global.get("asCap"), "critAdaptive": mode_global.get("critAdaptive")}.items() if v} or None,
+                "asCap": mode_global.get("asCap"), "critAdaptive": mode_global.get("critAdaptive"),
+                # 근접·원거리가 더 받는 추가 방어력·마법 저항력 (2026-12-03 v0.1.95 Phase 6 실사용 검증).
+                # 위키 'Global stat changes' 자동 읽기(mayhem_global_stats)는 체력·공속 상한·치명타 적응형만 가져온다 →
+                # 값은 rules.json 의 mode 한 곳에만 둔다 (근거·가정도 거기 있다).
+                # 근접·원거리 값을 둘 다 넣는다: '검을 뽑아라'로 원거리가 근접이 되면 계산할 때 골라 써야 해서
+                # (stats.js 가 champ.melee 로 고른다). 지금 원거리 값은 0 이라 아래 if v 에서 빠진다
+                "meleeARMOR": (rules.get("mode") or {}).get("meleeBonusARMOR"),
+                "meleeMR": (rules.get("mode") or {}).get("meleeBonusMR"),
+                "rangedARMOR": (rules.get("mode") or {}).get("rangedBonusARMOR"),
+                "rangedMR": (rules.get("mode") or {}).get("rangedBonusMR"),
+            }.items() if v} or None,
             "patch": patch_lines.get(c["name"]),
             # 라이엇 공식 추천 아이템 (추천 점수 가산점. 칼바람 전용이 없으면 일반 게임, 둘 다 없으면 None)
             "officialItems": official_items(bins[cid]),

@@ -1640,22 +1640,26 @@ test("E4 원형질 안전벨트: 회복과 최대 체력 증가를 따로 센다
   assert.deepEqual(rule.selfHeal.ratios, { bonusARMOR: 1.75, bonusMR: 1.75 }, "원본: 추가 방어력·마법 저항력의 175%");
   assert.deepEqual(rule.selfHp.lvl, [100, 300], "원본: 최대 체력 100~300 (레벨 비례)");
   assert.deepEqual(item(BELT).passiveStats, rule, "data.json 에 구워진 값도 같아야 해요");
+  // v0.1.95 Phase 6: 람머스는 근접이라 칼바람 모드 보정으로 추가 방어력·마법 저항력이 15씩 있다 → 회복에 175% 씩 더 들어간다
   const bare = e4m("Rammus"), belt = e4m("Rammus", [BELT]);
-  assert.equal(Math.round(belt.selfHealAll - bare.selfHealAll), 400, "추가 저항이 없으면 18레벨 400");
+  const modeResist = 15 + 15;  // rules.json mode: 근접 방어력 15 · 마법 저항력 15
+  assert.equal(Math.round(belt.selfHealAll - bare.selfHealAll), Math.round(400 + 1.75 * modeResist), "18레벨 400 + 모드 추가 저항의 175%");
   assert.equal(Math.round(belt.selfHpAll), 300);
   // 한 아이템을 두 칸에 중복으로 더하지 않는다 (합 700, 1400 이 아님)
-  assert.equal(Math.round(belt.selfHealAll + belt.selfHpAll + belt.selfShieldAll + belt.selfAbsorbAll), 700);
+  assert.equal(Math.round(belt.selfHealAll + belt.selfHpAll + belt.selfShieldAll + belt.selfAbsorbAll), Math.round(700 + 1.75 * modeResist));
 });
 
 test("E4 원형질 안전벨트 원본 계수: 레벨 비례 보간과 추가 저항 175%", () => {
   const c = champ("Rammus"), belt = item(BELT);
   const at = (L, items = [belt]) => St.computeStats(c, L, items, [], { aram: true });
   // 레벨 보간은 1~18레벨 직선 (구원·미카엘의 축복과 같은 방식)
-  near(at(1).conv.selfHeal, 100, 1e-9, "1레벨 회복");
-  near(at(18).conv.selfHeal, 400, 1e-9, "18레벨 회복");
+  // v0.1.95 Phase 6: 근접 모드 보정(추가 방어력·마법 저항력 15씩)이 175% 계수를 함께 탄다
+  const MODE = 1.75 * (15 + 15);
+  near(at(1).conv.selfHeal, 100 + MODE, 1e-9, "1레벨 회복");
+  near(at(18).conv.selfHeal, 400 + MODE, 1e-9, "18레벨 회복");
   near(at(1).conv.selfHp, 100, 1e-9, "1레벨 최대 체력");
   near(at(18).conv.selfHp, 300, 1e-9, "18레벨 최대 체력");
-  near(at(10).conv.selfHeal, 100 + 300 * 9 / 17, 1e-9, "10레벨은 직선 보간");
+  near(at(10).conv.selfHeal, 100 + 300 * 9 / 17 + MODE, 1e-9, "10레벨은 직선 보간");
   // 아이템으로 얻는 추가 저항이 회복에 들어간다 (마법 저항력 40 → +70)
   const mr = item("밴시의 장막");
   const t = at(18, [belt, mr]).total;
@@ -2092,4 +2096,52 @@ test("C4 자기 회복과 아군 회복은 따로 센다 (한 칸을 두 번 세
   // 기술이 자기와 아군에게 나눠 주는 회복은 targetShare 가 갈라 둔다: 스킬 칸 합이 두 칸의 합을 넘지 않는다
   const spells = m.spells.reduce((a, sp) => a + (sp.heal || 0) + (sp.selfHeal || 0), 0);
   assert.ok(spells <= m.selfHealAll + m.allyHealAll + 1e-6, `${spells} > ${m.selfHealAll + m.allyHealAll}`);
+});
+
+// ---- v0.1.95 Phase 6: 칼바람 증강 모드가 근접 챔피언에게 주는 추가 방어력·마법 저항력 (실제 플레이 14판에서 찾음)
+test("P6 근접 보정: 근접 챔피언만 추가 방어력·마법 저항력 15씩, 원거리는 0", () => {
+  const mode = d.rules.mode || {};
+  assert.equal(mode.meleeBonusARMOR, 15, "rules.json mode 에 값이 있어야 해요");
+  assert.equal(mode.meleeBonusMR, 15);
+  assert.equal(mode.rangedBonusARMOR, 0, "원거리는 지금 패치에서 0 (위키: 버그로 안 들어감)");
+  const bonus = (id) => {
+    const t = St.computeStats(champ(id), 18, [], [], { aram: true }).total;
+    return [Math.round(t.bonusARMOR), Math.round(t.bonusMR)];
+  };
+  // 자기 능력치를 올리는 기술이 없는 근접·원거리 챔피언으로 본다
+  for (const id of ["Pantheon", "Qiyana", "Zaahen"]) assert.deepEqual(bonus(id), [15, 15], `${id}(근접)`);
+  for (const id of ["Jinx", "Caitlyn", "Ashe", "Lucian"]) assert.deepEqual(bonus(id), [0, 0], `${id}(원거리)`);
+});
+
+test("P6 근접 보정: 두 번 더하지 않는다 (아이템을 사도 그만큼만 는다)", () => {
+  const plate = item("판금 장화");  // 방어력 25
+  const a = St.computeStats(champ("Pantheon"), 18, [], [], { aram: true }).total;
+  const b = St.computeStats(champ("Pantheon"), 18, [plate], [], { aram: true }).total;
+  assert.equal(Math.round(a.bonusARMOR), 15);
+  assert.equal(Math.round(b.bonusARMOR), 15 + plate.stats.ARMOR, "아이템 방어력만 더해져야 해요");
+  // 같은 입력을 두 번 계산해도 같다
+  assert.equal(St.computeStats(champ("Pantheon"), 18, [plate], [], { aram: true }).total.bonusARMOR, b.bonusARMOR);
+});
+
+test("P6 근접 보정: '검을 뽑아라'로 근접이 된 원거리 챔피언도 받는다", () => {
+  const draw = d.augments.find((a) => a.id === "ARAM_DrawYourSword");
+  assert.ok(draw, "검을 뽑아라 증강이 있어야 해요");
+  const jinx = champ("Jinx");
+  assert.equal(Math.round(St.computeStats(jinx, 18, [], [], { aram: true }).total.bonusARMOR), 0);
+  const melee = S.withChosenFeatures(jinx, [draw], d.rules);
+  assert.equal(melee.melee, true, "근접이 돼야 해요");
+  const t = St.computeStats(melee, 18, [], S.augStatsOf([draw], d.rules, melee), { aram: true }).total;
+  assert.equal(Math.round(t.bonusARMOR), 15);
+  assert.equal(Math.round(t.bonusMR), 15);
+});
+
+test("P6 근접 보정: '추가' 저항이라 추가 저항을 쓰는 효과가 함께 본다", () => {
+  const jak = item("해신 작쇼");  // 추가 저항 30% 증폭
+  const bare = St.computeStats(champ("Pantheon"), 18, [], [], { aram: true }).total;
+  const withJak = St.computeStats(champ("Pantheon"), 18, [jak], [], { aram: true }).total;
+  assert.equal(Math.round(bare.bonusARMOR), 15);
+  assert.equal(Math.round(withJak.bonusARMOR), Math.round((15 + jak.stats.ARMOR) * 1.3), "모드 보정도 ×1.3 을 받아요");
+  // 상대 쪽 계산도 같은 함수를 지나므로 근접 적의 저항도 같이 오른다
+  const foe = St.computeStats(champ("Malphite"), 18, [], [], { aram: true }).total;
+  assert.equal(Math.round(foe.bonusARMOR), 15, "상대·아군 계산도 같은 경로예요");
 });

@@ -79,6 +79,12 @@
     // 관통력 %는 게임처럼 곱해서 합친다: 35% + 35% = 1 − 0.65 × 0.65 = 57.75% (더하면 70%로 과대평가해 세릴다·도미닉을 같이 권했다)
     const PCT_PEN = new Set(["ARPEN", "MPENP"]);
     const addTo = (k, v) => { add[k] = PCT_PEN.has(k) ? 1 - (1 - add[k]) * (1 - v) : add[k] + v; };
+    // v0.1.95 Phase 6: 칼바람 증강 모드가 근접 챔피언에게 더 주는 **추가** 방어력·마법 저항력 (rules.json mode · 지금 근접 15·원거리 0).
+    // 아이템보다 먼저 한 번만 더한다. '추가' 저항이라 해신 작쇼 같은 추가 저항 증폭과 생명선·고슴도치의 '추가 저항 비례'가 함께 본다.
+    // 근접·원거리는 그때의 상태(champ.melee)로 고른다 — '검을 뽑아라'로 근접이 된 원거리 챔피언도 받는다.
+    // 내 계산·상대 계산(enemyTarget)·아군 계산이 모두 이 함수를 지나므로 한 번만 적어도 세 쪽 다 걸린다
+    if (champ.melee ? ms.meleeARMOR : ms.rangedARMOR) addTo("ARMOR", champ.melee ? ms.meleeARMOR : ms.rangedARMOR);
+    if (champ.melee ? ms.meleeMR : ms.rangedMR) addTo("MR", champ.melee ? ms.meleeMR : ms.rangedMR);
     for (const it of items) for (const [k, v] of entriesOf(it.stats)) if (k in add) addTo(k, v);
     const goldAug = augStats.reduce((a, s) => a + (Number((s || {}).goldValue) || 0), 0);
     if (goldAug) {
