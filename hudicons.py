@@ -1,4 +1,4 @@
-"""게임 화면 아래 증강 칸(초상화 왼쪽 2x2)의 아이콘으로 '고른 증강'을 알아낸다.
+"""게임 화면 아래 증강 칸(초상화 왼쪽 3칸 x 2줄)의 아이콘으로 '고른 증강'을 알아낸다.
 
 선택 화면에서 클릭한 카드로 짐작하는 방식은 실제 게임에서 틀렸다 (2026-10-14 나피리 판: 고른 증강을 잘못 잡고,
 새로고침 뒤 고른 것은 못 잡음). 증강 칸에는 실제로 고른 증강 아이콘이 계속 떠 있으니 그걸 정답으로 쓴다.
@@ -29,9 +29,18 @@ REGION = (0.12, 0.70, 0.75, 1.0)  # 찾는 범위 (게임 창 비율: 왼쪽, �
 SIZES = tuple(round(0.024 * 1.08 ** i, 4) for i in range(13))
 MIN_SCORE = 0.90  # 이만큼 닮아야 같은 아이콘 (흑백 24x24 가운데. 실제 HUD: 정답 0.966~0.972)
 MARGIN = 0.01  # 1등이 2등보다 이만큼은 나아야 (점수 문턱을 높인 대신 차이는 작게 허용)
+# 문턱에 이만큼 못 미치는 자리까지는 1픽셀씩 다시 본다 (그보다 낮으면 다시 봐도 문턱을 넘지 못했다 — 15장 확인).
+# 다 다시 보면 느려지고(전체 훑기 0.61→1.35초), 이 선에서 끊으면 거의 그대로다(0.61→0.68~0.81초)
+REFINE_NEAR = 0.15
 # 흑백 그림이 이만큼 닮으면 같은 그림으로 묶는다. 게임 증강 칸은 등급 색 단색이라 조준경 부착·상급 조준경 부착(0.989),
 # 죽음의 춤·광대 대학(1.0)처럼 원본은 달라도 칸에선 구별이 안 된다 → 따로 두면 엉뚱한 쪽을 골랐다 (2026-10-24 코르키 판)
 SAME_ICON = 0.98  # 2026-10-24 점수판: 바늘에 실 끼우기·능수능란(0.982)도 칸에선 구별이 안 됐다
+# 받아 둔 아이콘 중 27개는 그림이 아니라 흐릿한 자리표시 덩어리 한 장을 돌려쓴다 (세 장이 15·6·6개 증강을 덮는다).
+# 게임 칸의 실제 그림과 닮지 않았는데 배경·HUD 장식과는 0.86~0.87 로 닮아, 크기 고르기를 가로채고 엉뚱한 증강을 확인으로 올렸다.
+# 두 가지가 함께 맞을 때만 뺀다 (하나만으로는 멀쩡한 아이콘을 잃을 수 있다): 파일이 작고(실제 그림은 4.4KB 이상, 자리표시는 558~742바이트)
+# 결이 없다(이웃 화소 차 평균: 자리표시 0.0397~0.0589, 실제 그림 0.0611~0.1406). 뺀 증강은 증강 칸으로 확인할 수 없게 되지만,
+# 잘못 확인하는 것보다 낫다 (v0.1.96 P1)
+BLANK_BYTES, BLANK_DETAIL = 1500, 0.06
 
 
 def _prep(np, vecs, wts):
@@ -67,11 +76,21 @@ class Templates:
     같은 그림을 쓰는 증강이 많아서(돌진=앙파상, 강타자=불을 밝혀 …) 그림이 같은 것끼리 한 묶음(group)으로 비교한다.
     위치 찾기: 흑백 12x12 전체, 가리기: 흑백 24x24 가운데(테두리 INNER 만큼 빼고)"""
 
+    @staticmethod
+    def is_placeholder(path, lum48):
+        """받아 두지 못해 자리표시 덩어리가 들어간 아이콘인가 (작고 + 결이 없다, 둘 다 맞을 때만)"""
+        import os
+        if os.path.getsize(path) >= BLANK_BYTES:
+            return False
+        import numpy as np
+        return float(np.abs(np.diff(lum48, axis=0)).mean() + np.abs(np.diff(lum48, axis=1)).mean()) < BLANK_DETAIL
+
     def __init__(self, icon_dir, names):
         """icon_dir: icons/augment 폴더, names: {증강 id: 이름}"""
         import numpy as np
         from PIL import Image
         self.np = np
+        self.skipped = []  # 자리표시 그림이라 뺀 증강 id (기록용)
         groups, g_v, f_v, keys, units = [], [], [], {}, []
         for aid, name in names.items():
             path = next((os.path.join(icon_dir, f"{aid}{ext}") for ext in (".webp", ".png")
@@ -86,6 +105,10 @@ class Templates:
             b = np.asarray(flat.convert("RGB").crop((m, m, flat.size[0] - m, flat.size[1] - m)).resize((FINE, FINE), Image.BILINEAR),
                            dtype=np.float32) @ LUM / 255.0
             if a.std() < 0.03:  # 거의 비어 있는 아이콘은 비교 못 함
+                continue
+            if self.is_placeholder(path, np.asarray(flat.convert("RGB").resize((48, 48), Image.BILINEAR),
+                                                    dtype=np.float32) @ LUM / 255.0):
+                self.skipped.append(aid)
                 continue
             key = np.round(b, 2).tobytes()
             if key in keys:  # 같은 그림 → 같은 묶음
@@ -128,7 +151,7 @@ def _windows(np, lum):
     return v.reshape(ys * xs, GRID * GRID), (ys, xs)
 
 
-def find_icons(tpl, rgb, size_px, max_cands=5, min_score=MIN_SCORE, unique=True, misses=None):
+def find_icons(tpl, rgb, size_px, max_cands=6, min_score=MIN_SCORE, unique=True, misses=None):
     """rgb: (H, W, 3) 0~255 화면 조각, size_px: 아이콘 한 변 픽셀 → [(증강 id, 점수, x, y)] (조각 기준 좌표)
     1) 흑백 12x12 로 아이콘이 있을 만한 자리 후보 → 2) 그 자리를 컬러 24x24 로 몇 픽셀·크기 흔들어 가며 어떤 증강인지.
     max_cands: 후보 자리 수 (증강 칸은 4~6칸이라 5), unique: 같은 그림은 한 번만 (점수판은 여러 사람이 같은 증강을 고를 수 있어 False)
@@ -161,38 +184,51 @@ def find_icons(tpl, rgb, size_px, max_cands=5, min_score=MIN_SCORE, unique=True,
         if any(abs(x - cx) < GRID * 0.7 and abs(y - cy) < GRID * 0.7 for cx, cy in cands):
             continue
         cands.append((x, y))
-        if len(cands) >= max_cands:  # 증강 칸은 최대 4~6칸 (후보를 줄여 가볍게)
+        if len(cands) >= max_cands:  # 증강 칸은 3칸 × 2줄 = 6칸 (5칸만 보면 마지막 칸을 놓친다, v0.1.96 P1)
             break
+    def look(places):
+        """[(x0, y0, 한 변)] → (점수판, 쓸 수 있었던 자리들). 범위를 벗어난 자리는 뺀다"""
+        ok = [p for p in places if p[0] >= 0 and p[1] >= 0 and p[0] + p[2] <= W and p[1] + p[2] <= H]
+        if not ok:
+            return None, []
+        vecs = []
+        for x0, y0, sp in ok:
+            m = sp * INNER
+            c = img.crop((int(x0 + m), int(y0 + m), int(x0 + sp - m), int(y0 + sp - m))).resize((FINE, FINE), Image.BILINEAR)
+            vecs.append((np.asarray(c, dtype=np.float32) @ LUM).ravel() / 255.0)
+        out = tpl.identify(np.array(vecs))
+        time.sleep(PAUSE)
+        return out, ok
+
     hits = []
     step = max(1, round(size_px / 24))  # 위치를 아이콘 크기의 1/24 씩 (1/12 씩이면 몇 픽셀 엇나가 점수가 확 떨어졌다)
     for cx, cy in cands:
         ox, oy = cx / f, cy / f  # 조각 기준 원래 픽셀
-        crops, where = [], []
-        for k in (0.93, 1.0, 1.07):
-            sp = size_px * k
-            for dy in range(-3 * step, 3 * step + 1, step):
-                for dx in range(-3 * step, 3 * step + 1, step):
-                    x0 = ox + dx - (sp - size_px) / 2
-                    y0 = oy + dy - (sp - size_px) / 2
-                    if x0 < 0 or y0 < 0 or x0 + sp > W or y0 + sp > H:
-                        continue
-                    m = sp * INNER
-                    c = img.crop((int(x0 + m), int(y0 + m), int(x0 + sp - m), int(y0 + sp - m))).resize((FINE, FINE), Image.BILINEAR)
-                    crops.append((np.asarray(c, dtype=np.float32) @ LUM).ravel() / 255.0)
-                    where.append((x0, y0))
-        if not crops:
+        S, where = look([(ox + dx - (size_px * k - size_px) / 2, oy + dy - (size_px * k - size_px) / 2, size_px * k)
+                         for k in (0.93, 1.0, 1.07)
+                         for dy in range(-3 * step, 3 * step + 1, step)
+                         for dx in range(-3 * step, 3 * step + 1, step)])
+        if S is None:
             continue
-        S = tpl.identify(np.array(crops))
-        time.sleep(PAUSE)
         j = np.unravel_index(int(S.argmax()), S.shape)
         sc = float(S[j])
+        # 성긴 격자(위치 step 픽셀·크기 7%)로는 몇 픽셀 엇나간 채로 끝나 점수가 깎인다. 될 듯한 자리만 1픽셀·2.5% 씩 다시 본다
+        # (v0.1.96 P1, 저장된 화면 15장: 코그모 0.832→0.904 · 자헨 0.866→0.919 · 볼리베어 0.915→0.943 으로 셋 다 바르게 읽혔고,
+        #  증강 칸이 안 보이던 12장에서 새로 잘못 읽은 것은 없다. 문턱(MIN_SCORE)은 그대로다)
+        if sc >= min_score - REFINE_NEAR:
+            bx, by, bs = where[j[0]]
+            S2, fine = look([(bx + dx, by + dy, bs * k) for k in (0.95, 0.975, 1.0, 1.025, 1.05)
+                             for dy in range(-step, step + 1) for dx in range(-step, step + 1)])
+            if S2 is not None and float(S2.max()) > sc:
+                j = np.unravel_index(int(S2.argmax()), S2.shape)
+                sc, S, where = float(S2[j]), S2, fine
         row = S[j[0]].copy()
         row[j[1]] = -1
         gap = sc - float(row.max())
         if misses is not None:
             misses.append((tpl.ids[j[1]], round(sc, 3), round(gap, 3)))
         if sc >= min_score and gap >= MARGIN:
-            x0, y0 = where[j[0]]
+            x0, y0, _ = where[j[0]]
             aid = tpl.ids[j[1]]
             if not (unique and any(h[0] == aid for h in hits)):
                 hits.append((aid, sc, x0, y0))

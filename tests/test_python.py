@@ -1714,6 +1714,38 @@ class HudIcons(unittest.TestCase):
             self.assertEqual(len(m), 3)
             self.assertLessEqual(m[1], 1.0)
 
+    def test_placeholder_icons_are_left_out(self):
+        """받아 두지 못해 자리표시 덩어리가 들어간 아이콘은 비교 대상에서 뺀다 (v0.1.96 P1).
+        세 장이 27개 증강을 덮고 있었고, 게임 칸 그림과 닮지 않았는데 배경과는 0.86~0.87 로 닮아
+        크기 고르기를 가로채고 엉뚱한 증강을 확인으로 올렸다"""
+        import os
+        d = ROOT / "web" / "icons" / "augment"
+        self.assertTrue(self.tpl.skipped, "자리표시 아이콘을 하나도 못 걸렀어요")
+        for aid in self.tpl.skipped:
+            path = next(str(d / f"{aid}{e}") for e in (".webp", ".png") if (d / f"{aid}{e}").exists())
+            self.assertLess(os.path.getsize(path), self.h.BLANK_BYTES)
+        kept = {a for g in self.tpl.groups for a in g}
+        self.assertFalse(kept & set(self.tpl.skipped), "뺀 아이콘이 묶음에 남았어요")
+        self.assertGreater(len(kept), 150, "멀쩡한 아이콘까지 빠졌어요")
+
+    def test_position_is_refined_when_size_is_off(self):
+        """물어본 크기가 몇 % 엇나가도 자리를 1~2픽셀 안으로 다듬는다 (v0.1.96 P1).
+        성긴 격자(위치 크기/24 · 크기 7%)로만 보면 엇나간 채로 끝나 점수가 깎였다 —
+        저장된 화면에서 코그모 0.832·자헨 0.866 으로 문턱(0.90)을 못 넘던 까닭"""
+        import numpy as np
+        from PIL import Image
+        by = {n: i for i, n in self.names.items()}
+        ic = Image.open(ROOT / "web" / "icons" / "augment" / f"{by['골드 강탈']}.webp").convert("RGBA")
+        rng = np.random.default_rng(7)
+        im = Image.fromarray(rng.integers(20, 60, (260, 420, 3)).astype(np.uint8))
+        flat = Image.new("RGBA", (61, 61), (0, 0, 0, 255))
+        flat.alpha_composite(ic.resize((61, 61), Image.BILINEAR))
+        im.paste(flat.convert("RGB"), (117, 79))
+        hits = self.h.find_icons(self.tpl, np.asarray(im), 64)  # 참값보다 5% 큰 크기로 물어본다
+        self.assertEqual([self.names[a] for a in hits[0][0]], ["골드 강탈"])
+        self.assertLess(abs(hits[0][2] - 117), 2.5)
+        self.assertLess(abs(hits[0][3] - 79), 2.5)
+
     def test_real_hud_capture(self):
         import numpy as np
         from PIL import Image
