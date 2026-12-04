@@ -1762,6 +1762,32 @@ class HudIcons(unittest.TestCase):
         ids, unsure = augocr.resolve_groups(groups, self.names, set())
         self.assertEqual(unsure, [["돌진", "앙파상"]], "선택지를 못 봤으면 못 정함")
 
+    def test_known_pick_wins_a_near_tie(self):
+        """칸에서 엎치락뒤치락하는 그림은, 이미 확인한 증강 쪽을 쓴다 (v0.1.96 P1).
+        2026-11-29 볼리베어 판: 증강 칸에 '장갑 충격'이 떠 있는데 '거인'(원본끼리 0.9603)이 더 높게 나와
+        고르지도 않은 거인을 '고른 증강'으로 올렸고, 그 뒤 14개 대조 칸에서 체력이 947~1,227 과대 계산됐다"""
+        import numpy as np
+        from PIL import Image
+        by = {n: i for i, n in self.names.items()}
+        tpl = self.h.Templates(str(ROOT / "web" / "icons" / "augment"),
+                               {by["거인"]: "거인", by["장갑 충격"]: "장갑 충격", by["미친 과학자"]: "미친 과학자"})
+        self.assertEqual(len(tpl.groups), 3, "셋은 서로 다른 묶음이어야 이 시험이 뜻이 있다")
+        ic = Image.open(ROOT / "web" / "icons" / "augment" / f"{by['장갑 충격']}.webp").convert("RGBA")
+        rng = np.random.default_rng(3)
+        im = Image.fromarray(rng.integers(18, 50, (200, 360, 3)).astype(np.uint8))
+        flat = Image.new("RGBA", (60, 60), (0, 0, 0, 255))
+        flat.alpha_composite(ic.resize((60, 60), Image.BILINEAR))
+        im.paste(flat.convert("RGB"), (90, 70))
+        alts = {}
+        hits = self.h.find_icons(tpl, np.asarray(im), 60, alts=alts)
+        self.assertTrue(hits)
+        self.assertIn(hits[0][0], alts, "1등 옆에서 다툰 그림을 같이 돌려줘야 한다")
+        r = self.h.HudReader(tpl)
+        r.size = 0.06
+        r.scan(np.asarray(im), 1000, (0, 0), {by["장갑 충격"]})
+        got = r.scan(np.asarray(im), 1000, (0, 0), {by["장갑 충격"]})
+        self.assertEqual([[self.names[a] for a in g] for g in got], [["장갑 충격"]])
+
     def test_tier_icons_grouped(self):
         # 2026-10-24 코르키 판: 상급 조준경 부착을 골랐는데 증강 칸에서 '조준경 부착'(흑백 0.989)으로 읽어 계산이 바뀌었다.
         # 칸에서 구별 안 되는 그림은 한 묶음 → 선택지에 둘 다 떴으면(글자를 덜 읽음) 클릭으로 고른 것으로

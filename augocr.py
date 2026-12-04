@@ -873,7 +873,9 @@ class Reader(threading.Thread):
             self.rec.event("hudarea", {"image": self.rec.image("hudarea", cap.grab(gx + ax0, gy + ay0, ax1 - ax0, gh - ay0), ax1 - ax0, gh - ay0),
                                        "box": [0.12, 0.80, 0.70, 1.0], "window": [gw, gh]})
             self._area_saved = True
-        groups = self.hud.scan(rgb, gh, (x0, y0))
+        by_name = {n: i for i, n in self.id_names().items()}
+        prefer = {by_name[n] for n in self._picked_names if n in by_name}  # 이미 확인한 증강 (비슷한 그림 다툼을 가릴 때)
+        groups = self.hud.scan(rgb, gh, (x0, y0), prefer)
         if game_n is not None and game_n != getattr(self, "_game_n", 0):
             return  # 읽는 동안 새 게임이 시작됐다 → 지난 게임 결과는 기록에도 남기지 않고 버린다
         best = {g: sc for g, sc, _, _ in self.hud.last}
@@ -881,7 +883,9 @@ class Reader(threading.Thread):
         if (ids, unsure) != (self.hud_ids, self.hud_unsure) or not getattr(self, "_hud_logged", False):
             names = self.id_names()
             data = {"picked": [names.get(i, i) for i in ids], "unsure": unsure, "size": self.hud.size,
-                    "seen": [{"group": [names.get(a, a) for a in g], "score": round(sc, 3), "x": round(x / gw, 3), "y": round(y / gh, 3)}
+                    "seen": [{"group": [names.get(a, a) for a in g], "score": round(sc, 3), "x": round(x / gw, 3), "y": round(y / gh, 3),
+                              **({"alts": [[names.get(b[0], b[0]) for b in a[0]] + [a[1]] for a in self.hud.alts.get(g, [])]}
+                                 if self.hud.alts.get(g) else {})}
                              for g, sc, x, y in self.hud.last]}
             if self.hud.last and self.rec:
                 # 증강 칸 부분만 잘라서 (찾은 아이콘들 둘레)

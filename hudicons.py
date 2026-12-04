@@ -34,7 +34,15 @@ MARGIN = 0.01  # 1등이 2등보다 이만큼은 나아야 (점수 문턱을 높
 REFINE_NEAR = 0.15
 # 흑백 그림이 이만큼 닮으면 같은 그림으로 묶는다. 게임 증강 칸은 등급 색 단색이라 조준경 부착·상급 조준경 부착(0.989),
 # 죽음의 춤·광대 대학(1.0)처럼 원본은 달라도 칸에선 구별이 안 된다 → 따로 두면 엉뚱한 쪽을 골랐다 (2026-10-24 코르키 판)
-SAME_ICON = 0.98  # 2026-10-24 점수판: 바늘에 실 끼우기·능수능란(0.982)도 칸에선 구별이 안 됐다
+# 2026-10-24 점수판: 바늘에 실 끼우기·능수능란(0.982)도 칸에선 구별이 안 됐다.
+SAME_ICON = 0.98
+# 묶을 만큼 같지는 않은데 칸에서 엎치락뒤치락하는 그림들: 1등과 이만큼 안에 있는 그림은 '비슷한 후보'로 같이 돌려준다.
+# 2026-11-29 볼리베어 판: 증강 칸에 '장갑 충격'이 떠 있는데 '거인'(원본끼리 0.9603)이 0.969 ↔ 0.943 으로 더 높게 나와
+# 고르지도 않은 거인을 '고른 증강'으로 올렸고, 그 뒤 14개 대조 칸에서 체력이 947~1,227 과대 계산됐다
+# (거인을 빼면 8칸이 맞는다) — Phase 6 P0-1 의 '볼리베어 체력'이 바로 이것이었다.
+# 묶어 버리면(SAME_ICON 을 낮추면) 선택지 글자를 못 읽었을 때 칸만 보고 이름을 되찾는 길이 막힌다 (테스트 3개가 그걸 지킨다)
+# → 가르되, 아는 것(이미 확인한 증강)이 비슷한 후보에 있으면 그쪽을 쓴다. 없으면 1등 그대로다
+NEAR_TIE = 0.04
 # 받아 둔 아이콘 중 27개는 그림이 아니라 흐릿한 자리표시 덩어리 한 장을 돌려쓴다 (세 장이 15·6·6개 증강을 덮는다).
 # 게임 칸의 실제 그림과 닮지 않았는데 배경·HUD 장식과는 0.86~0.87 로 닮아, 크기 고르기를 가로채고 엉뚱한 증강을 확인으로 올렸다.
 # 두 가지가 함께 맞을 때만 뺀다 (하나만으로는 멀쩡한 아이콘을 잃을 수 있다): 파일이 작고(실제 그림은 4.4KB 이상, 자리표시는 558~742바이트)
@@ -151,11 +159,12 @@ def _windows(np, lum):
     return v.reshape(ys * xs, GRID * GRID), (ys, xs)
 
 
-def find_icons(tpl, rgb, size_px, max_cands=6, min_score=MIN_SCORE, unique=True, misses=None):
+def find_icons(tpl, rgb, size_px, max_cands=6, min_score=MIN_SCORE, unique=True, misses=None, alts=None):
     """rgb: (H, W, 3) 0~255 화면 조각, size_px: 아이콘 한 변 픽셀 → [(증강 id, 점수, x, y)] (조각 기준 좌표)
     1) 흑백 12x12 로 아이콘이 있을 만한 자리 후보 → 2) 그 자리를 컬러 24x24 로 몇 픽셀·크기 흔들어 가며 어떤 증강인지.
     max_cands: 후보 자리 수 (증강 칸은 4~6칸이라 5), unique: 같은 그림은 한 번만 (점수판은 여러 사람이 같은 증강을 고를 수 있어 False)
-    misses: 리스트를 주면 자리마다 '가장 닮았던 것'을 (증강, 점수, 2등과의 차) 로 담는다. 못 찾았을 때 왜인지 기록하려고 (v0.1.96 P1)"""
+    misses: 리스트를 주면 자리마다 '가장 닮았던 것'을 (증강, 점수, 2등과의 차) 로 담는다. 못 찾았을 때 왜인지 기록하려고 (v0.1.96 P1)
+    alts: 사전을 주면 {찾은 그림 묶음: [(비슷한 묶음, 점수)]} — 1등과 NEAR_TIE 안에서 다툰 그림들 (이름은 바깥에서 가린다)"""
     np = tpl.np
     from PIL import Image
     f = GRID / size_px
@@ -232,6 +241,10 @@ def find_icons(tpl, rgb, size_px, max_cands=6, min_score=MIN_SCORE, unique=True,
             aid = tpl.ids[j[1]]
             if not (unique and any(h[0] == aid for h in hits)):
                 hits.append((aid, sc, x0, y0))
+                if alts is not None:
+                    row2 = S[j[0]]
+                    alts[aid] = [(tpl.ids[k], round(float(row2[k]), 3)) for k in np.argsort(-row2)
+                                 if float(row2[k]) >= sc - NEAR_TIE and tpl.ids[k] != aid]
     return hits
 
 
@@ -256,26 +269,29 @@ class HudReader:
         self.hint_bad = False
         self.near = []  # 못 찾았을 때 가장 닮았던 것 [(증강 묶음, 점수, 2등과의 차)] — 기록용 (v0.1.96 P1)
         self.near_size = None
+        self.alts = {}  # {찾은 그림 묶음: [(비슷한 묶음, 점수)]} — 칸에서 엎치락뒤치락한 그림들 (v0.1.96 P1)
 
-    def scan(self, crop, H, offset=(0, 0)):
-        """crop: 게임 창의 REGION 부분 (h, w, 3), H: 게임 창 높이, offset: crop 의 게임 창 기준 왼쪽 위"""
+    def scan(self, crop, H, offset=(0, 0), prefer=()):
+        """crop: 게임 창의 REGION 부분 (h, w, 3), H: 게임 창 높이, offset: crop 의 게임 창 기준 왼쪽 위,
+        prefer: 이미 확인한 증강 id 들. 1등과 NEAR_TIE 안에서 다툰 그림 중에 이 중 하나가 있으면 그쪽을 쓴다
+        (2026-11-29 볼리베어 판: 이미 확인한 '장갑 충격' 칸을 '거인'으로 바꿔 읽어 고르지도 않은 증강을 올렸다)"""
         np = self.tpl.np
         # 크기를 모르면 13가지 크기로 다 찾아야 해서 무겁다 → 지난 게임 크기(hint)부터
         tries = [[self.size]] if self.size else ([[self.hint], SIZES] if self.hint else [SIZES])
         best, best_size = [], None
-        best_mean = 0.0
+        best_mean, best_alts = 0.0, {}
         near, near_size = [], None
         for sizes in tries:
             for s in sizes:
-                miss = []
-                hits = find_icons(self.tpl, crop, max(GRID, s * H), misses=miss)
+                miss, alt = [], {}
+                hits = find_icons(self.tpl, crop, max(GRID, s * H), misses=miss, alts=alt)
                 # 못 찾았을 때 '왜'를 남기려고: 이 크기에서 가장 닮았던 것
                 if miss and max(m[1] for m in miss) > (max([n[1] for n in near], default=0.0)):
                     near, near_size = sorted(miss, key=lambda m: -m[1])[:3], s
                 m = float(np.mean([h[1] for h in hits])) if hits else 0.0
                 # 크기가 맞으면 점수가 확 오른다 → 평균 점수가 가장 높은 크기 (개수로 고르면 엇나간 크기의 오답이 이겼다)
                 if m > best_mean:
-                    best, best_size, best_mean = hits, s, m
+                    best, best_size, best_mean, best_alts = hits, s, m, alt
             if best:
                 break
         if best and not self.size:
@@ -284,11 +300,23 @@ class HudReader:
             # 찾은 크기 앞뒤로도 한 번씩 (아이콘마다 몇 % 씩 크기가 달라 한 크기로는 하나를 놓쳤다) → 증강마다 가장 닮은 것
             merged = {h[0]: h for h in best}
             for k in (0.92, 1.08):
-                for h in find_icons(self.tpl, crop, max(GRID, self.size * k * H)):
+                alt = {}
+                for h in find_icons(self.tpl, crop, max(GRID, self.size * k * H), alts=alt):
                     if h[0] not in merged or h[1] > merged[h[0]][1]:
                         merged[h[0]] = h
+                        best_alts[h[0]] = alt.get(h[0], [])
             best = list(merged.values())
-        self.near, self.near_size = near, near_size
+        self.near, self.near_size, self.alts = near, near_size, best_alts
+        if prefer:
+            swapped = []
+            for aid, sc, x, y in best:
+                if not any(a in prefer for a in aid):
+                    alt = next((g for g, _ in best_alts.get(aid, []) if any(a in prefer for a in g)), None)
+                    if alt is not None and not any(h[0] == alt for h in best):
+                        swapped.append((alt, sc, x, y))
+                        continue
+                swapped.append((aid, sc, x, y))
+            best = swapped
         x0, y0 = offset
         self.last = [(aid, sc, x + x0, y + y0) for aid, sc, x, y in best]
         now = {aid for aid, *_ in self.last}
