@@ -975,6 +975,15 @@ class AugOcr(unittest.TestCase):
         self.assertEqual(self.m.match("정신 변화")[0], "정신 변환")  # 한 글자 틀림
         self.assertIsNone(self.m.match("기본 공격 시 최대 체력의")[0])  # 설명 글자는 안 맞는다
 
+    def test_two_letter_names_are_not_rescued(self):
+        """두 글자 이름은 '한 글자 차이' 되살리기에 넣지 않는다 (2026-12-04 v0.1.96 P1).
+        넣으면 화면에 흔한 '공격'이 증강 '공포'로 둔갑한다. 베이가 판 '흡수'는 그 칸에서 글자가
+        아예 안 뽑힌 경우라 맞추기를 고쳐도 소용없었다 — 그래서 칸별 읽은 글자를 기록에 남기는 쪽으로 갔다"""
+        m = self.o.Matcher(["공포", "흡수", "구원", "후원"])
+        self.assertEqual(m.match("공포")[0], "공포")      # 제대로 읽히면 그대로
+        self.assertIsNone(m.match("공격")[0])            # 한 글자 차이라고 '공포'로 보지 않는다
+        self.assertIsNone(m.match("흠수")[0])
+
     def test_english_name_maps_to_korean(self):
         m = self.o.Matcher([("강타자", "Heavy Hitter"), ("정신 변환", "Mind to Matter"), "눈 폭발"])
         self.assertEqual(m.match("Heavy Hitter")[0], "강타자")
@@ -1692,6 +1701,18 @@ class HudIcons(unittest.TestCase):
         cls.h = hudicons
         cls.names = {a["id"]: a["name"] for a in json.loads((ROOT / "web" / "data.json").read_text(encoding="utf-8"))["augments"]}
         cls.tpl = hudicons.Templates(str(ROOT / "web" / "icons" / "augment"), cls.names)
+
+    def test_misses_tell_why_nothing_was_found(self):
+        """못 찾았을 때 '가장 닮았던 것'을 돌려준다 (v0.1.96 P1 로그).
+        14판에서 증강 칸 확인이 한 번도 안 됐는데 기록에 아무것도 안 남아 까닭을 가릴 수 없었다"""
+        import numpy as np
+        rgb = np.full((200, 400, 3), 30, dtype=np.uint8)  # 아무것도 없는 화면
+        miss = []
+        hits = self.h.find_icons(self.tpl, rgb, 48, misses=miss)
+        self.assertEqual(hits, [])
+        for m in miss:  # (증강 묶음, 점수, 2등과의 차)
+            self.assertEqual(len(m), 3)
+            self.assertLessEqual(m[1], 1.0)
 
     def test_real_hud_capture(self):
         import numpy as np

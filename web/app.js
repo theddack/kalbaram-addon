@@ -1563,6 +1563,8 @@ function pushOverlay(rows, src) {
     const tr = noEffect(t) ? null : transform(x.r.a);
     overlayCards[x.r.i] = {
       name: x.r.a.name, icon, label: label + tag, tier: noEffect(t) ? "X" : t && t.tier, best: !!x.best,
+      // 기록용(v0.1.96 P1): 왜 이 등급이었는지 되짚을 수 있게 순위·기준·연계까지 (화면에는 안 쓴다)
+      rank: t && t.rank, of: t && t.n, basis: t && t.basis, gain: t && t.gain == null ? null : t && Math.round(t.gain * 1000) / 1000,
       // 게임 화면은 짧게: '고르면 ○○형으로 가볼 수 있어요'는 변신 표시와 겹쳐서 뺀다
       reason: (t && t.link && ["strong", "conflict"].includes(t.link.kind) ? `${LINK_LABEL[t.link.kind][0]} ${LINK_LABEL[t.link.kind][1]} · ` : "")
         + (x.counter ? "🛡️ 적 대응 · " : "") + (tr ? `🔄 ${josa(STYLE_LABEL[tr], "으로", "로")} 변신 · ` : "") + x.reason.replace(/\s*고르면 .*?가볼 수 있어요\./, ""),
@@ -1743,7 +1745,18 @@ function sendOverlay(src) {
   const swap = sw && !sw.review ? { sell: sw.sell.id, buy: sw.buy.id, sellName: sw.sell.name, buyName: sw.buy.name, cost: sw.cost, ready: sw.short === 0, why: sw.why || null } : null;
   // 기록용 아군 정보 (F11): 본 값과 추정값을 갈라 둔다. 엔진에 넘기는 models 는 기록에 넣지 않는다 (같은 값이 두 벌 남는다)
   const ally = state.allyInfo ? (({ models, ...rest }) => rest)(state.allyInfo) : null;
-  api.set_overlay({ cards: overlayCards, hud, swap, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
+  // 기록용(v0.1.96 P1 §11.4): 추천이 실제로 무엇이었나. 바뀔 때만 남는다 (desktop.py 가 같은 내용을 한 번만 적는다).
+  // 화면에 이미 그려진 것을 읽어 담기만 해서 다시 계산하지 않는다
+  const recLog = {
+    engine: { data: (state.data && state.data.version) || null, app: (state.data && state.data.builtAt) || null },
+    augTop: overlayCards.filter(Boolean).map((c) => ({ name: c.name, tier: c.tier, rank: c.rank, of: c.of, basis: c.basis, gain: c.gain })),
+    nextBuy: [...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.label || e.title).slice(0, 3),
+    build: [...document.querySelectorAll("#build .item")].map((e) => e.title || e.dataset.id).filter(Boolean),
+    chosen: state.chosen.map((a) => a.name),
+    items: state.items.map((i) => i.name),
+    why: src || null,  // 이 추천을 다시 그린 까닭 (어느 갱신이 보냈나)
+  };
+  api.set_overlay({ cards: overlayCards, hud, swap, recLog, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
     calcMs: state.calcMs, calcSeq: state.calcSeq, statCheck: statCheck(), pickFix: state.pickFix || undefined,
     // 상점 창 안에서 자리를 찾아볼 아이템 (시험: 기록만). 다음 구매 위 3개 + 바꿀 때 살 것
     shopMarks: [...new Set([...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.id).filter(Boolean).slice(0, 3)

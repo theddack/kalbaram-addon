@@ -116,6 +116,8 @@ class Matcher:
         if len(heads) > 1:
             return None, 0.0
         # 짧은 이름(3~5글자)은 한 글자만 틀려도 비율이 확 떨어진다 → 한 글자 차이까지 같은 이름 ('양파상' → 앙파상, 2026-10-14 실제)
+        # 두 글자 이름(흡수·공포 등 19개)은 여기에 넣지 않는다: '공격' 같은 흔한 두 글자가 '공포'로 둔갑한다.
+        # 2026-12-04 v0.1.96 P1 베이가 판 '흡수'는 글자 인식이 그 칸에서 아무 글자도 못 뽑은 경우라 맞추기를 고쳐도 소용없었다
         if 3 <= len(t) <= 5:
             near = [k for k in self.names if len(k) == len(t) and sum(a != b for a, b in zip(k, t)) == 1]
             if len(near) == 1:
@@ -843,6 +845,14 @@ class Reader(threading.Thread):
             if ids or unsure or self.hud.last:
                 self._rec("hud", data)
                 self._hud_logged = True
+        if not self.hud.last:
+            # 아무것도 못 찾았을 때도 '왜'를 남긴다 (v0.1.96 P1). 예전엔 아무 기록이 없어서, 14판에서 증강 칸 확인이
+            # 한 번도 안 된 까닭을 기록만으로는 가릴 수 없었다. 같은 내용은 한 번만 남는다
+            names = self.id_names()
+            self._rec("hudmiss", {"near": [[names.get(a[0][0], a[0][0]) if isinstance(a[0], tuple) else a[0], a[1], a[2]]
+                                           for a in (self.hud.near or [])],
+                                  "size": self.hud.near_size, "fixed": self.hud.size,
+                                  "need": hudicons.MIN_SCORE, "window": [gw, gh]}, dedupe=True)
         with self._lock:  # 결과 반영 중에 새 게임이 시작되지 않게 (new_game 과 같은 잠금)
             if game_n is not None and game_n != getattr(self, "_game_n", 0):
                 return
@@ -1116,6 +1126,8 @@ class Reader(threading.Thread):
         else:
             slot = card_at(pos, rx, ry)
             rr = None if slot is not None else reroll_at(pos, rx, ry)
+        # 새로고침 전 카드 상태 (v0.1.96 P1 로그: 새로고침이 실제로 됐는지 / 잔상인지를 뒤에 가리려면 전·후가 다 있어야 한다)
+        before_cards = list(self.tracker.state.get("offers") or [])
         self.tracker.click(slot)
         self.tracker.click(guess, sure=False)
         if rr is not None:
@@ -1125,8 +1137,14 @@ class Reader(threading.Thread):
         # 이미 뗀 클릭은 직전 확인 때 위치도 남긴다: 지금 위치가 카드 위여도 누른 카드가 아닐 수 있다
         # (2026-11-01 라이즈 판: 보석 건틀릿을 골랐는데 클릭이 가운데 카드 위쪽 끝으로 잡혔다. 그 판은 원인을 가를 기록이 없었다)
         tap = {"tap": [round((hit[2] - gx) / gw, 3), round((hit[3] - gy) / gh, 3)]} if len(hit) > 2 else {}
+        # 선택 확정 근거: 이 클릭이 '고른 카드'로 쓰였는지 (처음 온 클릭만 쓰인다), 그리고 그때 카드가 어땠는지
+        took = ("확실" if slot is not None and self.tracker._click == slot
+                else "짐작" if guess is not None and self.tracker._guess == guess else None)
         self._rec("click", {"x": round(rx, 3), "y": round(ry, 3), "slot": slot, **({"reroll": rr} if rr is not None else {}),
-                            **({"guess": guess} if guess is not None else {}), **tap})
+                            **({"guess": guess} if guess is not None else {}), **tap,
+                            **({"took": took} if took else {}),
+                            **({"was": before_cards[rr] if rr is not None and rr < len(before_cards) else None,
+                                "cards": before_cards} if rr is not None else {})})
 
     def wait_shop_keys(self, mouse, end, active=True):
         """end 까지 쉬되, 상점 여닫기(P·ESC·왼쪽 클릭)를 보면 SHOP_KEY_DELAY 뒤 바로 돌아가 상점 창을 읽게 한다"""
@@ -1205,6 +1223,7 @@ class Reader(threading.Thread):
                 return offers
         self._verified.add(key)
         have = {o[0] for o in offers}
+        tried = []  # 칸마다 '무엇을 읽었고 무엇에 얼마나 맞았나' (v0.1.96 P1 로그: 빈칸이 남은 까닭을 가리려면 이게 있어야 한다)
         for i in check:
             cx, cy = pos["xs"][i] * gw, pos["nameY"] * gh
             w, h = int(min(gw * 0.16, gh * 0.285)), int(gh * 0.05)  # 카드 폭은 높이 기준 (아주 넓은 화면에서 옆 카드 이름까지 들어갔다)
@@ -1221,6 +1240,7 @@ class Reader(threading.Thread):
                 n, sc = matcher.match(" ".join(toks[:k]))
                 if n and sc > best:
                     name, best = n, sc
+            tried.append({"slot": i, "read": toks[:4], "name": name, "score": round(best, 3)})
             if not name:
                 continue
             old = items[i]
@@ -1234,6 +1254,9 @@ class Reader(threading.Thread):
                 have.discard(old[0])
                 items[i] = (name, old[1], old[2])
                 have.add(name)
+        if tried:
+            # 같은 내용은 한 번만 (선택 화면이 떠 있는 동안 같은 칸을 여러 번 읽어도 기록은 한 줄)
+            self._rec("reread", {"tries": tried, "had": [it and it[0] for it in items]}, dedupe=True)
         return [it for it in items if it is not None]
 
     def set_fill(self, offers3):

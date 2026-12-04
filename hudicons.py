@@ -128,10 +128,11 @@ def _windows(np, lum):
     return v.reshape(ys * xs, GRID * GRID), (ys, xs)
 
 
-def find_icons(tpl, rgb, size_px, max_cands=5, min_score=MIN_SCORE, unique=True):
+def find_icons(tpl, rgb, size_px, max_cands=5, min_score=MIN_SCORE, unique=True, misses=None):
     """rgb: (H, W, 3) 0~255 화면 조각, size_px: 아이콘 한 변 픽셀 → [(증강 id, 점수, x, y)] (조각 기준 좌표)
     1) 흑백 12x12 로 아이콘이 있을 만한 자리 후보 → 2) 그 자리를 컬러 24x24 로 몇 픽셀·크기 흔들어 가며 어떤 증강인지.
-    max_cands: 후보 자리 수 (증강 칸은 4~6칸이라 5), unique: 같은 그림은 한 번만 (점수판은 여러 사람이 같은 증강을 고를 수 있어 False)"""
+    max_cands: 후보 자리 수 (증강 칸은 4~6칸이라 5), unique: 같은 그림은 한 번만 (점수판은 여러 사람이 같은 증강을 고를 수 있어 False)
+    misses: 리스트를 주면 자리마다 '가장 닮았던 것'을 (증강, 점수, 2등과의 차) 로 담는다. 못 찾았을 때 왜인지 기록하려고 (v0.1.96 P1)"""
     np = tpl.np
     from PIL import Image
     f = GRID / size_px
@@ -187,7 +188,10 @@ def find_icons(tpl, rgb, size_px, max_cands=5, min_score=MIN_SCORE, unique=True)
         sc = float(S[j])
         row = S[j[0]].copy()
         row[j[1]] = -1
-        if sc >= min_score and sc - float(row.max()) >= MARGIN:
+        gap = sc - float(row.max())
+        if misses is not None:
+            misses.append((tpl.ids[j[1]], round(sc, 3), round(gap, 3)))
+        if sc >= min_score and gap >= MARGIN:
             x0, y0 = where[j[0]]
             aid = tpl.ids[j[1]]
             if not (unique and any(h[0] == aid for h in hits)):
@@ -214,6 +218,8 @@ class HudReader:
         self.last = []
         self._miss = 0
         self.hint_bad = False
+        self.near = []  # 못 찾았을 때 가장 닮았던 것 [(증강 묶음, 점수, 2등과의 차)] — 기록용 (v0.1.96 P1)
+        self.near_size = None
 
     def scan(self, crop, H, offset=(0, 0)):
         """crop: 게임 창의 REGION 부분 (h, w, 3), H: 게임 창 높이, offset: crop 의 게임 창 기준 왼쪽 위"""
@@ -222,9 +228,14 @@ class HudReader:
         tries = [[self.size]] if self.size else ([[self.hint], SIZES] if self.hint else [SIZES])
         best, best_size = [], None
         best_mean = 0.0
+        near, near_size = [], None
         for sizes in tries:
             for s in sizes:
-                hits = find_icons(self.tpl, crop, max(GRID, s * H))
+                miss = []
+                hits = find_icons(self.tpl, crop, max(GRID, s * H), misses=miss)
+                # 못 찾았을 때 '왜'를 남기려고: 이 크기에서 가장 닮았던 것
+                if miss and max(m[1] for m in miss) > (max([n[1] for n in near], default=0.0)):
+                    near, near_size = sorted(miss, key=lambda m: -m[1])[:3], s
                 m = float(np.mean([h[1] for h in hits])) if hits else 0.0
                 # 크기가 맞으면 점수가 확 오른다 → 평균 점수가 가장 높은 크기 (개수로 고르면 엇나간 크기의 오답이 이겼다)
                 if m > best_mean:
@@ -241,6 +252,7 @@ class HudReader:
                     if h[0] not in merged or h[1] > merged[h[0]][1]:
                         merged[h[0]] = h
             best = list(merged.values())
+        self.near, self.near_size = near, near_size
         x0, y0 = offset
         self.last = [(aid, sc, x + x0, y + y0) for aid, sc, x, y in best]
         now = {aid for aid, *_ in self.last}
