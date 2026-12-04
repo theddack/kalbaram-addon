@@ -305,6 +305,43 @@ def card_at(pos, x, y):
     return None
 
 
+def click_target(pos, now_xy, tap_xy, rerolled):
+    """클릭 한 번 → (확실한 카드 칸, 새로고침한 칸, 짐작한 카드 칸, 짐작이 약한가). 앞 셋은 다 None 일 수 있다.
+
+    now_xy: 확인한 순간 마우스 자리, tap_xy: 이미 뗀 클릭이면 직전 확인 때 자리(= 누른 자리에 더 가깝다), 없으면 None.
+    이미 뗀 클릭은 '누른 자리'가 고른 카드다. 지금 자리는 뗀 뒤 옮긴 자리라 카드 위여도 짐작으로만
+    (2026-11-08 아지르 판: 왼쪽 보석 건틀릿을 고르고 가운데로 옮긴 위치로 '궁극의 각성' 기록 ·
+     퀸 판: 직전 위치 짐작(부식)이 카드가 닫힌 뒤 누른 가운데 클릭에 졌다)"""
+    rx, ry = now_xy
+    if tap_xy is None:
+        slot = card_at(pos, rx, ry)
+        return slot, (None if slot is not None else reroll_at(pos, rx, ry)), None, False
+    px, py = tap_xy
+    slot = card_at(pos, px, py)
+    rr = None if slot is not None else reroll_at(pos, px, py)
+    # 누른 자리가 선택 화면 판(카드 줄 ~ 새로고침 줄) 안인가. 안인데 카드가 아니면 '카드를 누른 것이 아니다'
+    below_slot = rr if slot is None else None
+    below = slot is None and pos is not None and pos.get("nameY") is not None         and CARD_Y[0] <= py <= pos["nameY"] + REROLL_BELOW[1]
+    used = rerolled or [False] * 3
+    if rr is not None and used[rr]:
+        # 칸마다 새로고침은 한 번뿐: 이미 쓴 버튼 자리는 새로고침을 누른 게 아니라 거기서 카드로 옮겨 누른 것
+        # (2026-11-10 퀸 판: 새로 뜬 '불을 밝혀'를 눌렀는데 새로고침으로 보고 이름을 지워 고른 증강을 못 정함)
+        rr = None
+    # 누른 자리가 카드 아래 새로고침 줄이었으면 '지금 자리'로 하는 짐작은 가장 약한 근거다 — 누른 곳은 카드가 아니었다.
+    # (2026-11-29 자헨 판: 이미 쓴 새로고침 자리를 누르고 손을 3번 카드 쪽으로 옮겼는데, 그 옮긴 자리를 3번 카드 클릭으로 보고
+    #  1.5초 뒤 실제로 누른 2번 카드(화염 낙인)가 '처음 온 클릭'에 졌다. 새로고침 줄과 카드 줄은 서로 다른 자리다, v0.1.96 P1)
+    if slot is None and rr is None:
+        guess = card_at(pos, rx, ry)
+        # 누른 자리가 선택 화면 판 안이었다면, 그 자리의 칸과 지금 자리의 칸이 같을 때만 짐작한다
+        # (손을 옆 칸으로 옮긴 것은 근거가 아니다). 두 칸 사이 틈을 눌렀는데 지금 자리가 옆 칸이면 아무것도 고르지 않는다
+        # → 그 선택 화면은 미확정으로 남고, 뒤에 진짜 카드 클릭이 오면 그것이 쓰인다 (2026-11-29 자헨 판, v0.1.96 P1)
+        weak = below and guess is not None and below_slot != guess
+        if weak:
+            guess = None
+        return None, (None if guess is not None else reroll_at(pos, rx, ry)), guess, weak
+    return slot, rr, None, False
+
+
 SURE_SCORE = 0.93  # 선택 화면을 못 본 경우(게임 중간에 켬) 증강 칸만으로 인정할 점수
 RECOVER_TRIES = 3  # 넓혀 찾기 횟수 (2초 간격)
 VERIFY_TRIES = 3  # 클릭으로 잡은 고르기는 증강 칸을 이만큼만 본다 (2초 간격)
@@ -355,6 +392,8 @@ class Tracker:
         self._reroll_old = {}  # 칸 → (새로고침 전 이름, 누른 시각)
         self._click = None  # 이번 선택 화면에서 처음 클릭한 카드 칸
         self._guess = None  # 위치를 짐작한 클릭의 칸 (확실한 클릭이 없을 때만 씀)
+        self._weak = None  # 가장 약한 근거: 누른 자리가 카드 아래 새로고침 줄이고 손만 카드 쪽으로 옮긴 클릭
+        #                    (이번 선택 화면에 다른 클릭이 하나도 없을 때만 쓴다)
         self._last = None
         self._full_at = 0.0  # 이름을 2개 이상 읽은 마지막 시각
         self._pending = None  # 클릭 없이 닫힌 선택지 {"from": 선택지, "at": 시각} (REOPEN_WAIT 안에 다시 뜨면 이어서)
@@ -363,13 +402,14 @@ class Tracker:
         """새 판: 지난 판 선택 화면에 걸린 것(클릭 없이 닫힌 선택지·새로고침 대기)을 버린다. seq 는 이어서 (화면이 새 선택지로 알게)
         (예전엔 판이 끝나는 순간 남은 _pending 이 다음 판에 '못 정함'을 한 번 알릴 수 있었다, 2026-10-23 점검)"""
         self._miss, self._click, self._guess, self._last, self._pending = 0, None, None, None, None
+        self._weak = None
         self._reroll_wait, self._reroll_old = set(), {}
 
     @property
     def showing(self):
         return self._last is not None
 
-    def click(self, slot, sure=True):
+    def click(self, slot, sure=True, weak=False):
         # 카드는 누르는 순간 골라진다 → 이번 선택 화면에서 **처음 온 클릭**이 고른 카드.
         # 그 뒤 클릭은 사라지는 카드 위나 게임 화면을 누른 것
         # (2026-10-17 카이사: 광휘의 검을 누르고 0.6초 뒤 옆 카드를 또 눌러 '빵과 치즈'로 잘못 알림. 예전 기록 3판도 첫 클릭이 맞았다)
@@ -377,7 +417,14 @@ class Tracker:
         # 2026-11-17 v0.1.94: 예전엔 확실을 짐작보다 늘 먼저 썼는데, 2026-11-08 에 확실·짐작의 뜻이 서로 뒤집히면서
         # (그 전엔 짐작 = 직전 위치) 우선순위만 옛날 그대로 남아 '나중에 온 클릭'이 이기고 있었다.
         # 파이크 253초 · 케이틀린 431초: 먼저 온 짐작이 정답인데 0.6~1.9초 뒤 들어온 클릭에 졌다 (tools/aug_replay.py)
+        # weak=True: 누른 자리가 새로고침 줄이라 '카드를 눌렀다'는 근거가 가장 약한 클릭. 먼저 와도 자리를 차지하지 않고,
+        # 이번 선택 화면에 다른 클릭이 하나도 없을 때만 쓴다 (2026-11-29 자헨 판: 이미 쓴 새로고침 자리를 누르고 손을
+        # 3번 카드 쪽으로 옮긴 것이 1.5초 뒤 실제로 누른 2번 카드를 이겼다. 아예 버리면 판테온 판처럼 맞던 것을 잃는다, v0.1.96 P1)
         if self._last is None or slot is None:
+            return
+        if weak:
+            if self._weak is None:
+                self._weak = slot
             return
         if self._click is not None or self._guess is not None:
             return
@@ -388,7 +435,9 @@ class Tracker:
 
     def _chosen(self):
         """이번 선택 화면에서 고른 칸: 확실한 클릭, 없으면 짐작한 클릭"""
-        return self._click if self._click is not None else self._guess
+        if self._click is not None:
+            return self._click
+        return self._guess if self._guess is not None else self._weak
 
     REROLL_ANIM = 2.5  # 초. 새로고침 연출 중엔 옛 카드가 잠깐 보여 옛 이름이 다시 읽힌다 → 이 안에 읽힌 옛 이름은 무시
 
@@ -471,7 +520,7 @@ class Tracker:
                 self.state = {**self.state, "picked": self._last[self._chosen()], "pickedFrom": self._last,
                               "pickedSlot": self._chosen(),
                               "replaces": None, "by": "click", "pickSeq": self.state["pickSeq"] + 1}
-                self._last, self._click, self._guess = None, None, None
+                self._last, self._click, self._guess, self._weak = None, None, None, None
                 self._reroll_wait, self._reroll_old = set(), {}
                 self.state = {**self.state, "rerolled": [False] * 3}
             # 새로고침으로 비워 둔 칸의 새 이름만 읽혔다 = 같은 선택 화면 → 그 전 클릭을 그대로 둔다.
@@ -493,7 +542,7 @@ class Tracker:
                 rr = self.state.get("rerolled") or [False] * 3
                 if self._last is not None and not rerolling and sum(1 for a, b in zip(offers3, self._last) if a and b and a != b) == 3:
                     rr = [False] * 3  # 세 칸이 다 바뀐 다른 선택 화면 (다음 증강 레벨)
-                self._last, self._click, self._guess = offers3, None, None
+                self._last, self._click, self._guess, self._weak = offers3, None, None, None
                 self.state = {**self.state, "offers": offers3, "seq": self.state["seq"] + 1, "rerolled": list(rr)}
             return
         if self._last is None:
@@ -511,7 +560,7 @@ class Tracker:
                 self.state = {**self.state, "offers": None, "pos": None, "picked": self._last[self._chosen()], "pickedFrom": self._last,
                               "pickedSlot": self._chosen(),
                               "replaces": None, "by": "click", "pickSeq": self.state["pickSeq"] + 1}
-            self._last, self._click, self._guess, self._miss = None, None, None, 0
+            self._last, self._click, self._guess, self._weak, self._miss = None, None, None, None, 0
             self._reroll_wait = set()
             self._reroll_old = {}
             self.state = {**self.state, "rerolled": [False] * 3}
@@ -1107,29 +1156,12 @@ class Reader(threading.Thread):
         gx, gy, gw, gh = rect
         rx, ry = (hit[0] - gx) / gw, (hit[1] - gy) / gh
         pos = self.tracker.state.get("pos")
-        guess = None
-        if len(hit) > 2:
-            # 이미 뗀 클릭은 직전 확인 때 위치가 누른 자리에 더 가깝다 → 그 카드가 고른 카드 (확실한 클릭).
-            # 지금 위치는 뗀 뒤 옮긴 자리라 카드 위여도 짐작으로만 (2026-11-08 아지르 판: 왼쪽 보석 건틀릿을 고르고
-            # 가운데로 옮긴 위치로 '궁극의 각성' 기록 · 퀸 판: 직전 위치 짐작(부식)이 카드가 닫힌 뒤 누른 가운데 클릭에 졌다)
-            px, py = (hit[2] - gx) / gw, (hit[3] - gy) / gh
-            slot = card_at(pos, px, py)
-            rr = None if slot is not None else reroll_at(pos, px, py)
-            used = self.tracker.state.get("rerolled") or [False] * 3
-            if rr is not None and used[rr]:
-                # 칸마다 새로고침은 한 번뿐: 이미 쓴 버튼 자리는 새로고침을 누른 게 아니라 거기서 카드로 옮겨 누른 것
-                # (2026-11-10 퀸 판: 새로 뜬 '불을 밝혀'를 눌렀는데 새로고침으로 보고 이름을 지워 고른 증강을 못 정함)
-                rr = None
-            if slot is None and rr is None:
-                guess = card_at(pos, rx, ry)
-                rr = None if guess is not None else reroll_at(pos, rx, ry)
-        else:
-            slot = card_at(pos, rx, ry)
-            rr = None if slot is not None else reroll_at(pos, rx, ry)
+        tap_xy = ((hit[2] - gx) / gw, (hit[3] - gy) / gh) if len(hit) > 2 else None
+        slot, rr, guess, weak = click_target(pos, (rx, ry), tap_xy, self.tracker.state.get("rerolled"))
         # 새로고침 전 카드 상태 (v0.1.96 P1 로그: 새로고침이 실제로 됐는지 / 잔상인지를 뒤에 가리려면 전·후가 다 있어야 한다)
         before_cards = list(self.tracker.state.get("offers") or [])
         self.tracker.click(slot)
-        self.tracker.click(guess, sure=False)
+        self.tracker.click(guess, sure=False, weak=weak)
         if rr is not None:
             self.tracker.reroll(rr)
             self._reread_n = self._frag_n = 0  # 새로고침한 칸 이름을 다시 읽을 수 있게 (조각 글자 횟수도 새로)
@@ -1139,9 +1171,10 @@ class Reader(threading.Thread):
         tap = {"tap": [round((hit[2] - gx) / gw, 3), round((hit[3] - gy) / gh, 3)]} if len(hit) > 2 else {}
         # 선택 확정 근거: 이 클릭이 '고른 카드'로 쓰였는지 (처음 온 클릭만 쓰인다), 그리고 그때 카드가 어땠는지
         took = ("확실" if slot is not None and self.tracker._click == slot
-                else "짐작" if guess is not None and self.tracker._guess == guess else None)
+                else "짐작" if guess is not None and not weak and self.tracker._guess == guess
+                else "약한 짐작" if guess is not None and weak and self.tracker._weak == guess else None)
         self._rec("click", {"x": round(rx, 3), "y": round(ry, 3), "slot": slot, **({"reroll": rr} if rr is not None else {}),
-                            **({"guess": guess} if guess is not None else {}), **tap,
+                            **({"guess": guess} if guess is not None else {}), **({"weak": True} if weak else {}), **tap,
                             **({"took": took} if took else {}),
                             **({"was": before_cards[rr] if rr is not None and rr < len(before_cards) else None,
                                 "cards": before_cards} if rr is not None else {})})

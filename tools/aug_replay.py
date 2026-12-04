@@ -9,6 +9,9 @@
     now    지금 코드 그대로 — 먼저 온 클릭 (확실·짐작을 가리지 않음, v0.1.94 기본)
     old    v0.1.93 까지의 규칙 — 확실한 클릭이 있으면 늘 그것, 없을 때만 짐작 (변경 전후 비교용)
 
+--again: 기록에 적힌 칸 번호를 그대로 쓰지 않고, 그때의 클릭 자리(x·y·tap)와 카드 자리(pos)로 지금 코드가
+다시 가린다 (augocr.click_target). 어느 자리를 어느 칸으로 보는지 고친 것을 이 기록으로 재 보려면 이 쪽이다.
+
 정답은 경기 결과(eog)다. 경기 결과 칸은 6개뿐이라 그보다 많이 고른 판은 '칸 모자람'으로 따로 센다
 (gamelog.EOG_SLOTS). 계산 결과가 아니라 기록 재생이라, 기록에 없는 것은 알 수 없다.
 """
@@ -44,7 +47,7 @@ def events_of(p):
 class OldRule(augocr.Tracker):
     """v0.1.93 까지의 규칙: 확실한 클릭이 있으면 늘 그것, 없을 때만 짐작한 클릭 (변경 전후 비교용)"""
 
-    def click(self, slot, sure=True):
+    def click(self, slot, sure=True, weak=False):
         if self._last is None or slot is None:
             return
         if sure and self._click is None:
@@ -53,7 +56,7 @@ class OldRule(augocr.Tracker):
             self._guess = slot
 
 
-def replay(ev, rule="now"):
+def replay(ev, rule="now", again=False):
     """원본 이벤트를 Tracker 에 먹인다 → 고른 증강 목록"""
     t = (OldRule if rule == "old" else augocr.Tracker)()
     picks, seen = [], [0]
@@ -69,6 +72,17 @@ def replay(ev, rule="now"):
         if k == "offers":
             t.feed(e.get("offers"), pos=e.get("pos"))
         elif k == "click":
+            if again and e.get("x") is not None:
+                # 그때의 클릭 자리로 지금 코드가 다시 가린다 (tap = 이미 뗀 클릭의 직전 자리)
+                tap = e.get("tap")
+                slot, rr, guess, weak = augocr.click_target(t.state.get("pos"), (e["x"], e["y"]),
+                                                            tuple(tap) if tap else None, t.state.get("rerolled"))
+                t.click(slot)
+                t.click(guess, sure=False, weak=weak)
+                if rr is not None:
+                    t.reroll(rr)
+                snap()
+                continue
             if e.get("reroll") is not None:
                 t.reroll(e["reroll"])
             elif e.get("slot") is not None:
@@ -113,6 +127,9 @@ def judge(picks, eog):
 
 
 def main(argv):
+    again = "--again" in argv
+    if again:
+        argv.remove("--again")
     rule = "now"
     if "--rule" in argv:
         i = argv.index("--rule")
@@ -131,7 +148,7 @@ def main(argv):
         if not targets:
             print("기록 폴더를 못 찾았어요. --dir 로 알려 주세요.")
             return 1
-    print(f"클릭 규칙: {rule}")
+    print(f"클릭 규칙: {rule}{' · 클릭 자리를 지금 코드로 다시 가림' if again else ''}")
     n_ok = n_short = 0
     rows = []
     for p in targets:
@@ -139,7 +156,7 @@ def main(argv):
         if not ev:
             continue
         eog = next((e for e in ev if e.get("kind") == "eog"), None)
-        picks = replay(ev, rule)
+        picks = replay(ev, rule, again)
         verdict, why = judge(picks, eog)
         n_ok += verdict == "맞음"
         n_short += verdict == "칸 모자람"

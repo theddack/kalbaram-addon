@@ -3053,6 +3053,24 @@ class CardsAndBox0150(unittest.TestCase):
         got = r.reread_cards(Cap(), Ocr(), (0, 0, gw, gh), offers, m, {"궁극의 각성": 1.0, "최상급 조준경 부착": 1.0})
         self.assertEqual(len(got), 3)
 
+    def test_press_below_cards_only_guesses_the_same_column(self):
+        """누른 자리가 선택 화면 판 안인데 카드가 아니면, 손을 옮긴 '지금 자리'로 옆 칸을 고르지 않는다 (v0.1.96 P1).
+        2026-11-29 자헨 판: 2번·3번 카드 사이 틈 아래(0.705, 0.742)를 누르고 손을 3번 카드 쪽으로 옮겼는데
+        그것이 3번 클릭이 되어, 1.5초 뒤 실제로 누른 2번 카드(화염 낙인)가 '처음 온 클릭'에 졌다.
+        2026-11-29 판테온 판처럼 누른 자리와 지금 자리가 같은 칸이면 그대로 짐작한다"""
+        import augocr
+        pos = {"xs": [0.3931, 0.6062, 0.8194], "nameY": 0.4019}
+        slot, rr, guess, weak = augocr.click_target(pos, (0.821, 0.594), (0.705, 0.742), [True, True, False])
+        self.assertEqual((slot, rr, guess), (None, None, None), "틈을 누르고 옆 칸으로 옮긴 것은 근거가 아니다")
+        self.assertTrue(weak)
+        pos2 = {"xs": [0.29, 0.50, 0.71], "nameY": 0.4019}
+        slot, rr, guess, weak = augocr.click_target(pos2, (0.737, 0.562), (0.711, 0.678), [True, True, True])
+        self.assertEqual((slot, rr, guess, weak), (None, None, 2, False), "같은 칸 아래를 눌렀으면 그 칸으로 짐작")
+        slot, rr, guess, weak = augocr.click_target(pos2, (0.50, 0.45), (0.50, 0.45), [False, False, False])
+        self.assertEqual((slot, rr, guess, weak), (1, None, None, False), "카드를 바로 누른 것은 그대로 확실")
+        slot, rr, guess, weak = augocr.click_target(pos2, (0.71, 0.71), (0.71, 0.71), [False, False, False])
+        self.assertEqual((slot, rr, guess, weak), (None, 2, None, False), "새로고침 버튼은 그대로 새로고침")
+
     def test_reroll_click_marks_slot_and_clears_old_name(self):
         """새로고침 버튼 클릭 → 그 칸 '새로고침 씀', 새 이름을 읽기 전엔 옛 카드 평가를 남기지 않는다 (피드백 #7·#9)"""
         import augocr
