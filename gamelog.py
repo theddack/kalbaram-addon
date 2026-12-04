@@ -19,6 +19,10 @@ import zipfile
 from pathlib import Path
 
 KEEP = 15  # 최근 몇 판 기록을 남길지 (실게임 확인 기간: 지인들과 여러 판 한 뒤 한꺼번에 보내도 남게)
+# zip 은 폴더보다 오래 둔다 (v0.1.96 P4). 끝난 판은 폴더와 zip 이 같은 내용을 두 벌 갖고 있어서,
+# zip 이 멀쩡한지 확인한 뒤에는 폴더만 지우면 된다. 예전엔 KEEP 을 넘으면 폴더와 zip 을 함께 지워 기록이 통째로 사라졌다.
+# 폴더 수(KEEP)는 그대로다 — 분석에 쓰고 있는 판이 이번 판 때문에 사라지면 안 된다
+ZIP_KEEP = 40
 MAX_IMAGES = 32  # 한 판 그림 수 한도 (20개였을 땐 2026-10-15 케일 판에서 마지막 선택 화면·증강 칸 그림이 잘렸다)
 # events.json 은 이 간격(초)마다만 다시 쓴다. 이벤트마다 전체를 다시 쓰면 판 후반(수백~수천 건)엔 쓸 때마다 무거워지고,
 # 같은 잠금을 기다리는 표시 창이 멈칫했다 (2026-10-23 점검). 시작·끝은 바로 쓴다
@@ -147,15 +151,37 @@ class GameRecorder:
         self.last_dir, self.last_end = self.dir, time.time()
         self.dir = None
 
+    @staticmethod
+    def zip_ok(folder, zp):
+        """zip 이 그 폴더를 빠짐없이 담았나 (폴더를 지워도 되는지). 파일 이름과 크기를 다 맞춰 본다"""
+        try:
+            if not zp.exists():
+                return False
+            with zipfile.ZipFile(zp) as z:
+                if z.testzip() is not None:
+                    return False
+                have = {Path(i.filename).name: i.file_size for i in z.infolist() if not i.is_dir()}
+            for f in folder.iterdir():
+                if f.is_dir() or have.get(f.name) != f.stat().st_size:
+                    return False
+            return True
+        except (OSError, zipfile.BadZipFile, ValueError):
+            return False
+
     def _prune(self):
-        """최근 KEEP 판만 (폴더와 zip)"""
+        """폴더는 최근 KEEP 판, zip 은 최근 ZIP_KEEP 판. 폴더는 zip 이 멀쩡할 때만 지운다 (아니면 그대로 둔다)"""
         try:
             games = sorted((p for p in self.base.iterdir() if p.is_dir()), key=lambda p: p.name, reverse=True)
+            keep_dirs = {self.dir, self.last_dir}
             for old in games[self.keep:]:
-                shutil.rmtree(old, ignore_errors=True)
-                zp = Path(str(old) + ".zip")
-                if zp.exists():
-                    zp.unlink()
+                if old in keep_dirs:
+                    continue  # 진행 중인 판·경기 결과를 기다리는 판은 건드리지 않는다
+                if self.zip_ok(old, Path(str(old) + ".zip")):
+                    shutil.rmtree(old, ignore_errors=True)
+            zips = sorted((p for p in self.base.iterdir() if p.is_file() and p.suffix == ".zip"),
+                          key=lambda p: p.name, reverse=True)
+            for old in zips[ZIP_KEEP:]:
+                old.unlink()
         except OSError:
             pass
 

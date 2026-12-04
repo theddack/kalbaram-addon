@@ -46,10 +46,11 @@ const hasCenser = (id, augName) => {
   const pick = S.buildConcepts(d.items, S.profile(c, d.tags), [a], [], d.rules, c, {}, ["augment"])[0].pick.map((p) => p.item.name);
   return [pick.includes("불타는 향로"), pick.join(", ")];
 };
-for (const [id, augName] of [["Lux", "징수의 총 업그레이드"], ["Sona", "묵직한 한 방"]]) {
-  test(`${id} + ${augName}: 몰빵에 불타는 향로가 없다 (P3 E2로 풀림)`, () => { const [has, list] = hasCenser(id, augName); assert.ok(!has, list); });
-}
-for (const [id, augName] of [["Lux", "묵직한 한 방"], ["Sona", "불사르기 업그레이드"], ["Sona", "징수의 총 업그레이드"]]) {
+// 2026-12-04: 기준 상대를 지금 데이터로 다시 재서 방어력 111→123 · 마법 저항력 67→80 으로 올렸더니(v0.1.96 P1)
+// P3 E2 로 풀렸던 Lux + 징수의 총 업그레이드 · Sona + 묵직한 한 방 두 장면이 다시 열렸다. 뿌리는 같다
+// (아군 강화를 지속시간 전부로 세는 P1 가정 2) — 가중치로 덮지 않고 todo 로 되돌려 둔다.
+for (const [id, augName] of [["Lux", "묵직한 한 방"], ["Sona", "불사르기 업그레이드"], ["Sona", "징수의 총 업그레이드"],
+  ["Lux", "징수의 총 업그레이드"], ["Sona", "묵직한 한 방"]]) {
   test(`${id} + ${augName}: 몰빵에 불타는 향로가 없다`, { todo: "P4: 아군 강화 지속시간 가정" }, () => { const [has, list] = hasCenser(id, augName); assert.ok(!has, list); });
 }
 

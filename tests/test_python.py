@@ -2637,7 +2637,38 @@ class GameLog(unittest.TestCase):
             rec.start(f"C{i}")
             rec.finish()
         self.assertEqual(len([p for p in base.iterdir() if p.is_dir()]), 2)
-        self.assertEqual(len(list(base.glob("*.zip"))), 2)
+        self.assertEqual(len(list(base.glob("*.zip"))), 4, "zip 은 폴더보다 오래 둔다 (v0.1.96 P4)")
+
+    def test_folder_goes_only_when_the_zip_is_whole(self):
+        """끝난 판은 폴더와 zip 이 같은 내용을 두 벌 갖는다 → zip 이 멀쩡할 때만 폴더를 지운다 (v0.1.96 P4).
+        예전엔 최근 몇 판을 넘으면 폴더와 zip 을 함께 지워 기록이 통째로 사라졌다"""
+        import gamelog
+        base = pathlib.Path(tempfile.mkdtemp())
+        rec = gamelog.GameRecorder(base, keep=1)
+        for i in range(2):
+            time.sleep(1.05)
+            rec.start(f"C{i}")
+            rec.event("offers", {"read": ["양파상"]})
+            rec.finish()
+        old = sorted(p for p in base.iterdir() if p.is_dir())[0]
+        self.assertTrue(gamelog.GameRecorder.zip_ok(old, pathlib.Path(str(old) + ".zip")))
+        # zip 을 망가뜨리면 폴더를 안 지운다
+        pathlib.Path(str(old) + ".zip").write_bytes(b"not a zip")
+        self.assertFalse(gamelog.GameRecorder.zip_ok(old, pathlib.Path(str(old) + ".zip")))
+        time.sleep(1.05)
+        rec.start("C2")
+        rec.finish()
+        self.assertTrue(old.exists(), "zip 이 깨졌으면 폴더를 남긴다")
+        # 멀쩡한 zip 을 다시 만들어 주면 그때 지운다
+        import zipfile
+        with zipfile.ZipFile(str(old) + ".zip", "w") as z:
+            for f in old.iterdir():
+                z.write(f, f"{old.name}/{f.name}")
+        time.sleep(1.05)
+        rec.start("C3")
+        rec.finish()
+        self.assertFalse(old.exists(), "zip 이 멀쩡하면 폴더만 지운다")
+        self.assertTrue(pathlib.Path(str(old) + ".zip").exists(), "zip 은 남는다")
 
 
     def test_tidy_by_end_of_game(self):

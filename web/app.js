@@ -1790,13 +1790,18 @@ function sendOverlay(src) {
   // 기록용(v0.1.96 P1 §11.4): 추천이 실제로 무엇이었나. 바뀔 때만 남는다 (desktop.py 가 같은 내용을 한 번만 적는다).
   // 화면에 이미 그려진 것을 읽어 담기만 해서 다시 계산하지 않는다
   const recLog = {
-    engine: { data: (state.data && state.data.version) || null, app: (state.data && state.data.builtAt) || null },
+    engine: { data: (state.data && state.data.version) || null, built: (state.data && state.data.builtAt) || null,
+      app: null },  // app(프로그램 판)은 desktop.py 가 채운다
     augTop: overlayCards.filter(Boolean).map((c) => ({ name: c.name, tier: c.tier, rank: c.rank, of: c.of, basis: c.basis, gain: c.gain })),
     nextBuy: [...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.label || e.title).slice(0, 3),
+    nextTop: state.nextScores || null,  // 다음 구매 Top3 의 점수·태그 점수·앞세운 까닭
     build: [...document.querySelectorAll("#build .item")].map((e) => e.title || e.dataset.id).filter(Boolean),
+    buildKind: state.buildKind || null,  // 균형·특화 어느 빌드를 보여 주고 있나
+    target: { ARMOR: St.TARGET.ARMOR, MR: St.TARGET.MR, HP: St.TARGET.HP },  // 그때 쓴 기준 상대
     chosen: state.chosen.map((a) => a.name),
     items: state.items.map((i) => i.name),
-    why: src || null,  // 이 추천을 다시 그린 까닭 (어느 갱신이 보냈나)
+    why: src || null,  // 이 결과를 보낸 까닭
+    calcWhy: state.calcSrc || null,  // 추천을 다시 계산한 까닭 (무엇이 바뀌어서인가 — 보낸 까닭과 다를 수 있다)
   };
   api.set_overlay({ cards: overlayCards, hud, swap, recLog, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
     calcMs: state.calcMs, calcSeq: state.calcSeq, calcSrc: state.calcSrc, statCheck: statCheck(), pickFix: state.pickFix || undefined,
@@ -1990,6 +1995,8 @@ function renderBuild() {
   const key = S.CONCEPTS.some((c) => c.key === state.concept) ? state.concept : S.CONCEPTS[0].key;
   const builds = S.buildConcepts(state.data.items, state.weights, state.chosen, state.items, state.data.rules, state.champ, statOpts(), mini ? null : [key]);
   const cur = builds.find((b) => b.key === key) || builds[0];
+  // 기록용: 지금 보여 주는 빌드가 어느 쪽인가 (균형·증강 몰빵·안전 …). 다시 계산하지 않고 고른 탭만 적는다
+  state.buildKind = cur ? { key: cur.key, label: (S.CONCEPTS.find((c) => c.key === cur.key) || {}).label || cur.key } : null;
   $("#concept-tabs").innerHTML = S.CONCEPTS.map((b) =>
     `<button data-k="${b.key}" class="${b.key === cur.key ? "on" : ""}">${b.label}</button>`).join("");
   $("#concept-tabs").querySelectorAll("button").forEach((el) => el.addEventListener("click", () => {
@@ -2184,6 +2191,9 @@ function renderNextBuy(rows) {
   const keep = (r) => !canAdd(r.item)
     && (r.item.kind === "legendary" || (r.item.kind === "boots" && !hasBoots) || (r.item.kind === "special" && ctx.wanted[r.item.name]));
   const avail = rows.filter(keep);
+  // 기록용: 다음 구매 후보 Top3 의 점수 (화면에 그리는 값 그대로, 다시 계산하지 않는다)
+  state.nextScores = avail.slice(0, 3).map((r) => ({ name: r.item.name, score: Math.round((r.score || 0) * 1e4) / 1e4,
+    tag: Math.round((r.tagScore || 0) * 1e4) / 1e4, why: r.tie || (r.must ? "증강에 필요" : r.counter ? "적 대응" : r.synergy ? "연계" : null) }));
   // 아이템이 있어야 효과가 나는 증강(강철 같은 심장 → 강철심장, 업그레이드 증강)은 그 아이템을 맨 앞에.
   // 빌드에는 넣었지만 순위로만 고르면 징크스·강철심장처럼 6위라 '다음 구매'에서 빠졌다 (2026-10-15 사용자 지적)
   const must = [];

@@ -1052,7 +1052,10 @@ class Api:
             # 추천 자체(증강 Top3·순위·다음 구매·빌드·엔진 판)도 바뀔 때만 (v0.1.96 P1 §11.4).
             # '무엇을 권했나'를 되짚으려면 화면 글(cards)만으로는 모자라고 순위·근거가 있어야 한다
             if payload.get("recLog"):
-                self._rec.event("reclog", payload["recLog"], dedupe=True)
+                rl = payload["recLog"]
+                if isinstance(rl.get("engine"), dict):
+                    rl["engine"]["app"] = APP_VERSION  # 엔진(프로그램) 판: 화면 쪽은 모른다
+                self._rec.event("reclog", rl, dedupe=True)
             # 증강 쿨타임: 언제 골랐다고/발동했다고 봤는지 (실제 발동과 대조). 시각은 컴퓨터 시각(초) 그대로 —
             # 이 판 기록의 start.wall 을 빼면 기록 시각(t)과 맞는다. 바뀔 때만 남는다 (남은 초를 남기면 매번 달라진다)
             # 상대 아이템 반영: 적이 산 아이템으로 잡은 상대 능력치와 조언 (바뀔 때만)
