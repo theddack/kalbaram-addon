@@ -1523,6 +1523,25 @@ class AugOcr(unittest.TestCase):
         r.tracker.feed(None)
         self.assertEqual(r.tracker.state["picked"], "환영 무기")
 
+    def test_hud_found_names_do_not_feed_the_tie_breaker(self):
+        """증강 칸이 스스로 알아낸 이름은 다음 다툼의 기준('아는 것')으로 쓰지 않는다 (v0.1.96 P1 보완).
+        쓰면 한 번 잘못 읽은 것이 그대로 굳어, 안전망이어야 할 증강 칸이 오인식을 되먹인다"""
+        import augocr
+        r = augocr.Reader(lambda: None, lambda: [])
+        r._rec = lambda *a, **k: None
+        r._after_pick({"pickSeq": 0}, {"pickSeq": 1, "picked": "마법 미사일", "pickedFrom": ["마법 미사일", "환영 무기", "최첨단 발명가"]})
+        self.assertIn("마법 미사일", r._clicked_names, "선택 화면에서 고른 것은 기준에 넣는다")
+        r._picked_names.add("거인")  # 증강 칸으로 알아낸 이름 (예: 넓혀 찾기·고치기)
+        self.assertNotIn("거인", r._clicked_names, "증강 칸이 알아낸 이름은 기준에 안 들어간다")
+        # 틀린 클릭이 증강 칸으로 고쳐지면 기준에서도 빠진다
+        r._clicked_names.add("핏빛 코발트")
+        r._unverified = [{"click": "핏빛 코발트", "from": ["핏빛 코발트", "치명적인 공격"]}]
+        r._fix = None
+        by = {n: i for i, n in r.id_names().items()}
+        if "치명적인 공격" in by and "핏빛 코발트" in by:
+            r._settle_unverified([by["치명적인 공격"]])
+            self.assertNotIn("핏빛 코발트", r._clicked_names, "고쳐진 틀린 클릭은 기준에서 뺀다")
+
     def test_pending_augment_level_keeps_reading(self):
         # 2026-10-19 지적: 3번째 증강 선택지 표시가 늦었다. 11레벨에 오르고 20초가 지나면 6초에 한 번만 읽었다
         # → 증강 레벨(7·11·15)에 올랐고 그 증강을 아직 안 골랐으면 계속 서둘러 읽는다. 고르면 그친다

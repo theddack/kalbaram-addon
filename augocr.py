@@ -818,6 +818,9 @@ class Reader(threading.Thread):
         self._lock = threading.Lock()  # 증강 칸 스레드의 결과 반영 ↔ 새 게임 시작
         self._recover = None  # 넓혀 찾기 (선택지를 잘못 읽었을 때) {"from", "click", "tries", "known"}
         self._picked_names = set()  # 이번 게임에서 고른 증강 이름 (넓혀 찾기에서 빼려고)
+        # 그중 '선택 화면에서 고른 것'만 (증강 칸 읽기가 스스로를 되먹이지 않게 — v0.1.96 P1 보완).
+        # 증강 칸으로 알아낸 이름을 다시 증강 칸 다툼의 기준으로 쓰면, 한 번 잘못 읽은 것이 그대로 굳는다
+        self._clicked_names = set()
         self._verify = None  # 확인 중인 고르기 {"from": [이름 3개], "click": 클릭으로 짐작한 이름, "until": 시각}
         self._fix = None  # 증강 칸으로 고친 결과 (증강 칸 스레드 → 읽기 스레드로 넘긴다)
         # 확인 시간 안에 증강 칸에서 못 찾은 클릭 짐작 [{"from", "click"}]. 나중에 증강 칸에 그 선택지 중 다른 것이
@@ -858,6 +861,30 @@ class Reader(threading.Thread):
                 "enemyAugs": {c: list(v) for c, v in self.enemy_augs.items()},
                 "boardUnsure": {c: [list(g) for g in v] for c, v in self.board_unsure.items()}}
 
+    # 카드 아이콘 자리 (카드 가운데 xs 기준 좌우 폭, 이름 줄 위). 2026-12-04: 지금까지 저장한 그림은 이름 줄(NAME_BAND)뿐이라
+    # '카드 아이콘으로 이름 되찾기'를 저장된 자료로는 재 볼 수 없었다 → 한 판에 한 장만 받아 둔다 (다음 판에서 확인용).
+    # 카드 안쪽만 잘라서 소환사 이름·채팅이 들어가지 않게 한다
+    ICON_BOX = (0.035, 0.235, 0.385)  # 카드 가운데에서 좌우 비율 · 위 · 아래 (게임 창 비율)
+
+    def _save_card_icons(self, cap, rect, pos):
+        """선택 카드 세 장의 아이콘 자리를 한 판에 한 번만 저장한다 (인식에는 안 쓴다)"""
+        if not self.rec or self.protect or getattr(self, "_icons_saved", False):
+            return
+        xs = (pos or {}).get("xs") or []
+        if len(xs) != 3:
+            return
+        gx, gy, gw, gh = rect
+        dx, t, b = self.ICON_BOX
+        y0, y1 = int(gh * t), int(gh * b)
+        shots = []
+        for cx in xs:
+            x0, x1 = int(gw * (cx - dx)), int(gw * (cx + dx))
+            if x0 < 0 or x1 > gw or x1 - x0 < 10 or y1 - y0 < 10:
+                return
+            shots.append(self.rec.image("cardicon", cap.grab(gx + x0, gy + y0, x1 - x0, y1 - y0), x1 - x0, y1 - y0))
+        self.rec.event("cardicon", {"images": shots, "xs": xs, "box": list(self.ICON_BOX), "window": [gw, gh]})
+        self._icons_saved = True
+
     def scan_hud(self, cap, rect, game_n=None):
         import numpy as np
         import hudicons
@@ -874,7 +901,8 @@ class Reader(threading.Thread):
                                        "box": [0.12, 0.80, 0.70, 1.0], "window": [gw, gh]})
             self._area_saved = True
         by_name = {n: i for i, n in self.id_names().items()}
-        prefer = {by_name[n] for n in self._picked_names if n in by_name}  # 이미 확인한 증강 (비슷한 그림 다툼을 가릴 때)
+        # 다툼을 가릴 때 쓰는 '아는 것'은 선택 화면에서 고른 것만. 증강 칸이 스스로 알아낸 이름은 넣지 않는다
+        prefer = {by_name[n] for n in self._clicked_names if n in by_name}
         groups = self.hud.scan(rgb, gh, (x0, y0), prefer)
         if game_n is not None and game_n != getattr(self, "_game_n", 0):
             return  # 읽는 동안 새 게임이 시작됐다 → 지난 게임 결과는 기록에도 남기지 않고 버린다
@@ -987,6 +1015,7 @@ class Reader(threading.Thread):
                 if found[0] != v["click"]:
                     # 틀린 클릭 이름은 고른 것에서 뺀다 (_settle_unverified 와 같게). 남으면 고른 수가 하나 많게 세졌다
                     self._picked_names.discard(v["click"])
+                    self._clicked_names.discard(v["click"])  # 틀린 클릭은 다툼 기준에서도 뺀다
                     self._fix = (found[0], v["from"], v["click"])
         self._settle_unverified(ids)
         changed = ids != self.hud_ids
@@ -1010,6 +1039,7 @@ class Reader(threading.Thread):
                 self._unverified.remove(u)
                 self._rec("verify", {"from": u["from"], "click": u["click"], "result": new[0], "late": True})
                 self._picked_names.discard(u["click"])
+                self._clicked_names.discard(u["click"])  # 틀린 클릭은 다툼 기준에서도 뺀다
                 self._picked_names.add(new[0])
                 self._fix = (new[0], u["from"], u["click"])
                 return
@@ -1103,6 +1133,7 @@ class Reader(threading.Thread):
     def _new_game(self):
         self._hud_logged = False
         self._area_saved = False
+        self._icons_saved = False
         # 게임 시작 직후엔 첫 선택 화면을 기다린다 (그 전에 읽으면 증강 215개 전부와 비교해야 해서 무겁다)
         self._hud_at = time.time() + HUD_EVERY_MISSING
         self._game_n = getattr(self, "_game_n", 0) + 1
@@ -1113,6 +1144,7 @@ class Reader(threading.Thread):
         self._recover = None
         self._hud_runs = 0
         self._picked_names = set()
+        self._clicked_names = set()
         self._unverified = []
         self._shop_probes = 0
         self._shop_probe = 0.0
@@ -1401,6 +1433,7 @@ class Reader(threading.Thread):
         if after.get("seq") != before.get("seq"):  # 새 선택지 (새로고침 포함): 읽은 글자 원문과 카드 이름 줄 그림
             self._rec("offers", {"read": segs, "offers": after.get("offers"), "pos": after.get("pos"),
                                  "image": self.rec.image("card", img, iw, ih) if self.rec else None})
+            self._save_card_icons(cap, rect, after.get("pos"))
         self._after_pick(before, after)
         self.status = ("증강 선택 화면 읽는 중" if offers else "증강 선택 화면 아님") + f" ({ocr.lang} · {ocr._make})"
         if offers:
@@ -1439,6 +1472,7 @@ class Reader(threading.Thread):
                             "unsure": not after.get("picked") or None in after["pickedFrom"]}
         if after.get("picked"):
             self._picked_names.add(after["picked"])
+            self._clicked_names.add(after["picked"])
 
     def _hud_tick(self, rect):
         """증강 칸 아이콘 (고른 증강): 고른 직후와 HUD_EVERY 초마다만 (무거워서).
