@@ -898,14 +898,19 @@ class Reader(threading.Thread):
             if ids or unsure or self.hud.last:
                 self._rec("hud", data)
                 self._hud_logged = True
-        if not self.hud.last:
+        if self.hud.no_grid:
+            # 증강 칸 자리에 능력치 창이 떠 있어 찾기를 건너뛴 회차 (v0.1.96 P2). 같은 내용은 한 번만 남는다
+            self._rec("hudskip", {"line": round(self.hud.line or 0, 1), "need": hudicons.GRID_LINE,
+                                  "window": [gw, gh]}, dedupe=True)
+        elif not self.hud.last:
             # 아무것도 못 찾았을 때도 '왜'를 남긴다 (v0.1.96 P1). 예전엔 아무 기록이 없어서, 14판에서 증강 칸 확인이
             # 한 번도 안 된 까닭을 기록만으로는 가릴 수 없었다. 같은 내용은 한 번만 남는다
             names = self.id_names()
             self._rec("hudmiss", {"near": [[names.get(a[0][0], a[0][0]) if isinstance(a[0], tuple) else a[0], a[1], a[2]]
                                            for a in (self.hud.near or [])],
                                   "size": self.hud.near_size, "fixed": self.hud.size,
-                                  "need": hudicons.MIN_SCORE, "window": [gw, gh]}, dedupe=True)
+                                  "need": hudicons.MIN_SCORE, "line": round(self.hud.line or 0, 1),
+                                  "window": [gw, gh]}, dedupe=True)
         with self._lock:  # 결과 반영 중에 새 게임이 시작되지 않게 (new_game 과 같은 잠금)
             if game_n is not None and game_n != getattr(self, "_game_n", 0):
                 return

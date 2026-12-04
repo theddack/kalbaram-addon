@@ -51,6 +51,38 @@ NEAR_TIE = 0.04
 BLANK_BYTES, BLANK_DETAIL = 1500, 0.06
 
 
+# 증강 칸 자리(초상화 왼쪽)는 '능력치 창'과 자리를 나눠 쓴다. 능력치 창이 떠 있으면 아이콘이 아예 없다 —
+# 저장된 화면 15장 중 12장이 이 경우였고, 그 12장에서 13가지 크기를 다 훑느라 1.3초씩 그냥 썼다 (v0.1.96 P2).
+# 칸 격자의 가운데 가로 선이 보이는지만 보고(주변 중앙값 대비 세기), 안 보이면 그 회차 찾기를 건너뛴다.
+# 15장 실측: 격자 보임 14.9 / 22.5 / 28.5 ↔ 능력치 창 3.97~5.56 → 문턱 8.0 (양쪽에서 두 배 가까이 떨어져 있다)
+PANEL = (0.216, 0.892, 0.300, 0.998)  # 격자 자리 (게임 창 비율). 2520x1575 에서 눈으로 재고 저장된 15장으로 확인했다
+GRID_LINE = 8.0
+SKIP_MAX = 10  # 이만큼 잇따라 건너뛰면 한 번은 그냥 찾아본다 (칸선 보기가 틀린 해상도를 대비한 안전장치)
+
+
+def grid_line(np, crop, H, box=REGION):
+    """증강 칸 격자의 가운데 가로 선이 얼마나 뚜렷한가 (주변 중앙값 대비). 잴 수 없으면 0.
+
+    crop: 게임 창의 box 부분, H: 게임 창 높이, box: crop 이 게임 창의 어디인지 (비율).
+    격자 자리(PANEL)가 crop 안에 다 들어올 때만 잰다 — 더 좁게 자른 그림이면 엉뚱한 자리를 재게 된다."""
+    h, w = crop.shape[:2]
+    l, t, r, b = box
+    if not (l <= PANEL[0] and PANEL[2] <= r and t <= PANEL[1] and PANEL[3] <= b):
+        return 0.0
+    W = w / float(r - l)  # crop 너비 비율로 게임 창 너비를 되돌린다
+    x0, x1 = int((PANEL[0] - l) * W), int((PANEL[2] - l) * W)
+    y0, y1 = int((PANEL[1] - t) * H), int((PANEL[3] - t) * H)
+    if x1 - x0 < 20 or y1 - y0 < 20 or y1 > h or x1 > w:
+        return 0.0
+    sub = crop[y0:y1, x0:x1]
+    sub = sub.mean(2) if sub.ndim == 3 else sub
+    dy = np.abs(np.diff(sub, axis=0)).mean(1)
+    n = len(dy)
+    if n < 10:
+        return 0.0
+    return float(dy[int(n * 0.46):int(n * 0.54)].max()) / (float(np.median(dy)) + 1e-6)
+
+
 def _prep(np, vecs, wts):
     """가중 정규화 상관 준비: 아이콘에서 가중 평균을 빼 두면 창의 평균은 곱셈에서 상쇄된다"""
     W = np.array(wts, dtype=np.float32)
@@ -270,12 +302,26 @@ class HudReader:
         self.near = []  # 못 찾았을 때 가장 닮았던 것 [(증강 묶음, 점수, 2등과의 차)] — 기록용 (v0.1.96 P1)
         self.near_size = None
         self.alts = {}  # {찾은 그림 묶음: [(비슷한 묶음, 점수)]} — 칸에서 엎치락뒤치락한 그림들 (v0.1.96 P1)
+        self.line = None  # 마지막으로 잰 칸 격자 가로선 세기 (기록용)
+        self.no_grid = False  # 이번 회차에 격자가 안 보여 찾기를 건너뛰었나
+        self._skip = 0
 
     def scan(self, crop, H, offset=(0, 0), prefer=()):
         """crop: 게임 창의 REGION 부분 (h, w, 3), H: 게임 창 높이, offset: crop 의 게임 창 기준 왼쪽 위,
         prefer: 이미 확인한 증강 id 들. 1등과 NEAR_TIE 안에서 다툰 그림 중에 이 중 하나가 있으면 그쪽을 쓴다
         (2026-11-29 볼리베어 판: 이미 확인한 '장갑 충격' 칸을 '거인'으로 바꿔 읽어 고르지도 않은 증강을 올렸다)"""
         np = self.tpl.np
+        self.line = grid_line(np, crop, H)
+        # 증강 칸 자리에 능력치 창이 떠 있으면 찾을 것이 없다 → 무거운 13가지 크기 훑기를 건너뛴다 (v0.1.96 P2).
+        # 이 판에서 이미 크기를 알아냈거나 확인한 증강이 있으면 건너뛰지 않는다 (찾던 것을 잃지 않게).
+        # 잇따라 SKIP_MAX 번까지만 건너뛰고 한 번은 그냥 찾아본다 — 칸선 보기가 틀린 해상도에서도 멈추지 않게
+        self.no_grid = False
+        if not self.size and not self.picked and 0 < self.line < GRID_LINE and self._skip < SKIP_MAX:
+            self._skip += 1
+            self.no_grid = True
+            self.near, self.near_size, self.alts = [], None, {}
+            return self.picked
+        self._skip = 0
         # 크기를 모르면 13가지 크기로 다 찾아야 해서 무겁다 → 지난 게임 크기(hint)부터
         tries = [[self.size]] if self.size else ([[self.hint], SIZES] if self.hint else [SIZES])
         best, best_size = [], None
@@ -344,6 +390,8 @@ class HudReader:
         return self.picked
 
     def reset(self):
+        self._skip = 0
+        self.no_grid = False
         self.size = None
         self.picked = []
         self._seen = {}

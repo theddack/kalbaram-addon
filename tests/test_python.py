@@ -1746,6 +1746,30 @@ class HudIcons(unittest.TestCase):
         self.assertLess(abs(hits[0][2] - 117), 2.5)
         self.assertLess(abs(hits[0][3] - 79), 2.5)
 
+    def test_grid_line_tells_the_stats_panel_from_the_augment_grid(self):
+        """증강 칸 자리에 능력치 창이 떠 있으면 찾기를 건너뛴다 (v0.1.96 P2).
+        저장된 화면 15장 중 12장이 이 경우였고, 그 12장에서 13가지 크기를 다 훑느라 1.3초씩 그냥 썼다"""
+        import numpy as np
+        g = self.h
+        H, box = 1000, (0.12, 0.70, 0.75, 1.0)
+        w, h = int(1600 * (box[2] - box[0])), int(H * (box[3] - box[1]))
+        x0, x1 = int((g.PANEL[0] - box[0]) * 1600), int((g.PANEL[2] - box[0]) * 1600)
+        y0, y1 = int((g.PANEL[1] - box[1]) * H), int((g.PANEL[3] - box[1]) * H)
+        rng = np.random.default_rng(7)
+        # 격자: 고르게 결이 있는 어두운 판에 가운데 가로 칸선 하나
+        grid = (20 + rng.integers(0, 25, (h, w, 3))).astype(np.uint8)
+        grid[(y0 + y1) // 2:(y0 + y1) // 2 + 2, x0:x1] = 210
+        # 능력치 창: 같은 판에 글자처럼 밝은 조각이 들쭉날쭉 (가운데에 쏠린 줄이 없다)
+        stats = (40 + rng.integers(0, 25, (h, w, 3))).astype(np.uint8)
+        tw = (x1 - x0) // 8  # 글자는 줄 전체가 아니라 짧은 토막이다 (숫자 두세 자)
+        for yy in (y0 + 5, y0 + 19, y0 + 31, y0 + 44, y0 + 58, y1 - 34, y1 - 19, y1 - 7):
+            for xx in (x0 + 6, x0 + (x1 - x0) // 2):
+                stats[yy:yy + 4, xx:xx + tw] = rng.integers(150, 230)
+        self.assertGreater(g.grid_line(np, grid, H, box), g.GRID_LINE, "칸선이 보이면 찾는다")
+        self.assertLess(g.grid_line(np, stats, H, box), g.GRID_LINE, "능력치 창이면 건너뛴다")
+        narrow = grid[:, : int(w * (0.25 - 0.12) / (box[2] - box[0]))]  # 격자 자리가 다 안 들어오는 그림이면 재지 않는다
+        self.assertEqual(g.grid_line(np, narrow, H, (0.12, 0.70, 0.25, 1.0)), 0.0)
+
     def test_real_hud_capture(self):
         import numpy as np
         from PIL import Image

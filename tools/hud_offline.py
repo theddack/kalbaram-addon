@@ -55,6 +55,9 @@ def read_one(gdir, plain=False):
         return None
     img = np.asarray(Image.open(gdir / ha["image"]).convert("RGB"), dtype=np.uint8)
     tpl = hudicons.Templates(str(ROOT / "web" / "icons" / "augment"), nm)
+    t1 = time.time()
+    line = hudicons.grid_line(np, img, gh, tuple(ha.get("box") or (0.12, 0.80, 0.70, 1.0)))        # 칸 격자 가로선 세기 (P2: 능력치 창이면 찾기를 건너뛴다)
+    line_ms = (time.time() - t1) * 1000
     t0 = time.time()
     rows = []
     for s in hudicons.SIZES:
@@ -69,6 +72,7 @@ def read_one(gdir, plain=False):
     ids, unsure = augocr.resolve_groups(groups, names, offered, [best.get(g, 0.0) for g in groups])
     got = [names.get(i, i) for i in ids]
     return {"game": gdir.name, "truth": truth, "got": got, "unsure": unsure, "ms": ms,
+            "line": line, "line_ms": line_ms, "skip": 0 < line < hudicons.GRID_LINE,
             "shown": gdir.name in GRID_SHOWN, "scores": [round(h[1], 3) for h in hits]}
 
 
@@ -101,7 +105,8 @@ def main(argv):
         n[r["판정"]] += 1
         mark = "칸 보임" if r["shown"] else "칸 없음"
         print(f"  {r['game']:30s} {mark} {r['판정']:6s} 정답 {str(r['truth']):24s} 읽음 {str(r['got']):24s}"
-              f" 못 가림 {len(r['unsure'])} {r['ms']:5.0f}ms {r['scores']}")
+              f" 못 가림 {len(r['unsure'])} {r['ms']:5.0f}ms 칸선 {r['line']:5.1f}"
+              f"{' 건너뜀' if r['skip'] else '      '} {r['scores']}")
     shown = [r for r in rows if r["shown"]]
     print(f"\n칸이 보인 {len(shown)}장: 맞음 {sum(r['판정'] == '맞음' for r in shown)}"
           f" · 오인식 {sum(r['판정'] == '오인식' for r in shown)}"
@@ -109,6 +114,13 @@ def main(argv):
     blind = [r for r in rows if not r["shown"]]
     print(f"칸이 없던 {len(blind)}장: 미확정 {sum(r['판정'] == '미확정' for r in blind)}"
           f" · 오인식 {sum(r['판정'] == '오인식' for r in blind)} (칸이 없으니 미확정이 맞는 답)")
+    ok = sum(r["skip"] == (not r["shown"]) for r in rows)
+    lt = sorted(r["line_ms"] for r in rows)
+    print(f"칸선 보기: {ok}/{len(rows)}장 맞음 (칸 보임=안 건너뜀 · 칸 없음=건너뜀)"
+          f" · 재는 데 가운데 {lt[len(lt) // 2]:.1f}ms")
+    saved = [r for r in rows if r["skip"]]
+    if saved:
+        print(f"  건너뛰어 아낀 시간: {len(saved)}장 x 가운데 {sorted(r['ms'] for r in saved)[len(saved) // 2]:.0f}ms")
     ts = sorted(r["ms"] for r in rows)
     if ts:
         print(f"크기를 모를 때 한 번 훑는 시간: 가운데 {ts[len(ts) // 2]:.0f}ms · 평균 {sum(ts) / len(ts):.0f}ms"
