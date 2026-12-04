@@ -930,6 +930,9 @@ class Reader(threading.Thread):
             # 증강 칸 자리에 능력치 창이 떠 있어 찾기를 건너뛴 회차 (v0.1.96 P2). 같은 내용은 한 번만 남는다
             self._rec("hudskip", {"line": round(self.hud.line or 0, 1), "need": hudicons.GRID_LINE,
                                   "window": [gw, gh]}, dedupe=True)
+        elif getattr(self.hud, "capped", False):
+            # 크기 훑기가 시간 상한에 걸려 중간에 그친 회차 (v0.1.96 P3)
+            self._rec("hudcap", {"size": self.hud.size, "budget": hudicons.BUDGET_MS, "window": [gw, gh]}, dedupe=True)
         elif not self.hud.last:
             # 아무것도 못 찾았을 때도 '왜'를 남긴다 (v0.1.96 P1). 예전엔 아무 기록이 없어서, 14판에서 증강 칸 확인이
             # 한 번도 안 된 까닭을 기록만으로는 가릴 수 없었다. 같은 내용은 한 번만 남는다

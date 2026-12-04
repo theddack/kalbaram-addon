@@ -58,6 +58,9 @@ BLANK_BYTES, BLANK_DETAIL = 1500, 0.06
 PANEL = (0.216, 0.892, 0.300, 0.998)  # 격자 자리 (게임 창 비율). 2520x1575 에서 눈으로 재고 저장된 15장으로 확인했다
 GRID_LINE = 8.0
 SKIP_MAX = 10  # 이만큼 잇따라 건너뛰면 한 번은 그냥 찾아본다 (칸선 보기가 틀린 해상도를 대비한 안전장치)
+# 크기 훑기 시간 상한 (v0.1.96 P3). 이미 찾은 크기가 있을 때만 끊는다 — 처음 찾는 것은 절대 포기하지 않는다.
+# 실측: 한 번 훑기 가운데 1.3초, 가장 오래 1.4초. 실제 판에서는 증강 칸 한 번이 평균 1.7~6.0초, 가장 오래 21.5초였다
+BUDGET_MS = 1500
 
 
 def grid_line(np, crop, H, box=REGION):
@@ -304,6 +307,7 @@ class HudReader:
         self.alts = {}  # {찾은 그림 묶음: [(비슷한 묶음, 점수)]} — 칸에서 엎치락뒤치락한 그림들 (v0.1.96 P1)
         self.line = None  # 마지막으로 잰 칸 격자 가로선 세기 (기록용)
         self.no_grid = False  # 이번 회차에 격자가 안 보여 찾기를 건너뛰었나
+        self.capped = False  # 시간 상한에 걸려 크기 훑기를 중간에 그쳤나
         self._skip = 0
 
     def scan(self, crop, H, offset=(0, 0), prefer=()):
@@ -327,8 +331,15 @@ class HudReader:
         best, best_size = [], None
         best_mean, best_alts = 0.0, {}
         near, near_size = [], None
+        import time as _t
+        t0 = _t.time()
+        self.capped = False
         for sizes in tries:
             for s in sizes:
+                # 이미 쓸 만한 크기를 찾았는데 시간이 너무 오래 걸리면 거기서 그친다 (아직 아무것도 못 찾았으면 끝까지 본다)
+                if best and (_t.time() - t0) * 1000 > BUDGET_MS:
+                    self.capped = True
+                    break
                 miss, alt = [], {}
                 hits = find_icons(self.tpl, crop, max(GRID, s * H), misses=miss, alts=alt)
                 # 못 찾았을 때 '왜'를 남기려고: 이 크기에서 가장 닮았던 것
@@ -338,7 +349,7 @@ class HudReader:
                 # 크기가 맞으면 점수가 확 오른다 → 평균 점수가 가장 높은 크기 (개수로 고르면 엇나간 크기의 오답이 이겼다)
                 if m > best_mean:
                     best, best_size, best_mean, best_alts = hits, s, m, alt
-            if best:
+            if best or self.capped:
                 break
         if best and not self.size:
             self.size = best_size

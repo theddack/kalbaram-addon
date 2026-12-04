@@ -38,7 +38,9 @@ const nowAugStats = () => {
 // 골랐거나 모루 아이템을 본 판에서만, 계산과 게임 실제 값의 차이가 ANVIL_HOLD 초 넘게 그대로 남으면 모루 능력치로 더한다.
 // 2026-10-18 아우렐리온 솔(도박꾼) 판: 스킬 가속 +22·방어력 +30·마법 저항력 +30 이 끝까지 남았다.
 // 잠깐 켜지는 효과(바드 판 공격 속도 +0.33 은 중간에 사라졌다)를 더하지 않게: 공격 속도·이동 속도·치명타는 보지 않는다
-const ANVIL_KEYS = ["AD", "AP", "ARMOR", "MR", "HASTE", "HP"];
+// 물리 관통력도 모루에서 고를 수 있고 게임이 값을 알려 준다(physicalLethality) → 함께 본다 (v0.1.96 P2).
+// 공격 속도·이동 속도·치명타는 잠깐 켜지는 효과가 많아 여전히 보지 않는다
+const ANVIL_KEYS = ["AD", "AP", "ARMOR", "MR", "HASTE", "HP", "LETHALITY"];
 const ANVIL_ITEMS = new Set(["220000", "220008", "220009", "220010", "220011"]);  // 추가 능력치·모루 교환권 (cdragon items.json)
 const ANVIL_HOLD = 30;  // 초
 let anvilCand = {};
@@ -244,6 +246,42 @@ function statRows() {
   }
   return { rows, stackKey: c && c.stackNow != null ? Object.keys(c.stackStats || {})[0] : null };
 }
+// ---- 선택형·상태형 증강(미친 과학자 …): 추천 점수는 두 형태의 평균을 그대로 쓰고, 게임 중 '지금 어느 형태인가'만 따로 잰다.
+// 왜 나누나: 평균으로 계산하면 지금 능력치가 늘 ±10% 어긋나 보이고, 그 어긋남이 다른 계산 오류를 가린다 (v0.1.96 P2).
+// 여기서는 '어느 쪽이 더 맞는지'를 재서 기록에만 남긴다 — 화면 값과 추천은 건드리지 않는다.
+// 2026-11-29 볼리베어 판: 599초·632초 두 칸이 '크게'(x1.2)와 소수점까지 맞았다
+function formFit() {
+  const rules = (state.data.rules || {}).augments || {};
+  const out = [];
+  const round2 = (v) => Math.round(v * 100) / 100;
+  for (const a of state.chosen) {
+    const rule = rules[a.id];
+    const forms = rule && rule.forms;
+    if (!Array.isArray(forms) || forms.length < 2) continue;
+    const keep = rule.statsResolved;
+    const score = forms.map((f) => {
+      // 규칙의 statsResolved 를 그 형태 값으로 잠깐 바꿔 끼운다. 새 객체를 넣어야 한다 (계산이 객체 하나당 한 번만
+      // 항목 목록을 만들어 두기 때문에, 같은 객체를 고쳐 끼우면 옛 값이 그대로 쓰인다)
+      rule.statsResolved = { ...f.stats };
+      let sr = null;
+      try { sr = statRows(); } finally { rule.statsResolved = keep; }
+      if (!sr) return null;
+      let off = 0, n = 0;  // 어긋난 정도: 능력치마다 |계산 − 실제| / |실제| 의 평균
+      for (const [k, v] of Object.entries(sr.rows)) {
+        off += Math.abs(v[1]) > 1e-6 ? Math.abs(v[0] - v[1]) / Math.abs(v[1]) : Math.abs(v[0] - v[1]);
+        n++;
+      }
+      return n ? round2(off / n) : null;
+    });
+    if (score.some((x) => x == null)) continue;
+    const best = score.indexOf(Math.min(...score));
+    const gap = Math.abs(score[0] - score[1]);
+    out.push({ aug: a.name, form: forms[best].name, off: score,
+      // 두 형태의 차이가 이만큼도 안 되면 지금 값으로는 어느 쪽인지 못 가린다
+      sure: gap > 0.01 || undefined });
+  }
+  return out.length ? out : undefined;
+}
 function statCheck() {
   // 성장 능력치(윤 탈 치명타·극악무도 주문력 …)를 게임 값으로 먼저 맞춘다
   if (trackGrow()) return statCheck();
@@ -253,6 +291,7 @@ function statCheck() {
   // 모루 능력치를 새로 정했으면 한 번 더 계산 (다음 비교부터 차이가 없어진다)
   if (trackAnvil(rows, sr.stackKey)) return statCheck();
   return { level: state.level, items: state.items.map((i) => i.id), augs: state.chosen.map((a) => a.id), rows,
+    forms: formFit(),
     anvil: Object.keys(state.anvil || {}).length ? { ...state.anvil } : undefined,
     grow: Object.keys(state.grow || {}).length ? { ...state.grow } : undefined };
 }
@@ -911,11 +950,14 @@ function selectChamp(next) {
   renderAll();
 }
 
-function renderAll() {
-  // 다시 계산에 걸린 시간 (기록용: 게임 중 끊김이 화면 쪽 계산 때문인지 보려고). 다음 게임 화면 표시 때 같이 보낸다
+function renderAll(why) {
+  // 다시 계산에 걸린 시간 (기록용: 게임 중 끊김이 화면 쪽 계산 때문인지 보려고). 다음 게임 화면 표시 때 같이 보낸다.
+  // why = 무엇 때문에 다시 계산했나. 예전엔 기록에 '보낸 까닭'(src)만 있어서, 골드만 바뀐 회차에 붙어 보낸 옛 계산 시간이
+  // 'gold 때문에 느림'으로 읽혔다 (느린 계산 422건 중 248건) — 실제로 골드만 바뀔 때는 다시 계산하지 않는다 (v0.1.96 P3)
   const t0 = performance.now();
   try { renderAllNow(); } finally {
     state.calcMs = Math.round(performance.now() - t0);
+    state.calcSrc = why || "화면";
     state.calcSeq = (state.calcSeq || 0) + 1;
   }
 }
@@ -1757,7 +1799,7 @@ function sendOverlay(src) {
     why: src || null,  // 이 추천을 다시 그린 까닭 (어느 갱신이 보냈나)
   };
   api.set_overlay({ cards: overlayCards, hud, swap, recLog, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
-    calcMs: state.calcMs, calcSeq: state.calcSeq, statCheck: statCheck(), pickFix: state.pickFix || undefined,
+    calcMs: state.calcMs, calcSeq: state.calcSeq, calcSrc: state.calcSrc, statCheck: statCheck(), pickFix: state.pickFix || undefined,
     // 상점 창 안에서 자리를 찾아볼 아이템 (시험: 기록만). 다음 구매 위 3개 + 바꿀 때 살 것
     shopMarks: [...new Set([...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.id).filter(Boolean).slice(0, 3)
       .concat(swap ? [swap.buy] : []))] });  // 기록용: 마지막 추천 다시 계산에 걸린 시간
@@ -2580,6 +2622,12 @@ function applyLive(L) {
     else if (allyChanged) sendOverlay("ally");
     return;
   }
+  // 무엇이 바뀌어 다시 계산하는가 (기록용). 열쇠 순서: 챔피언·레벨·아이템·적 구성·상대 능력치·적 마법 비율·아군
+  const old = liveLast ? JSON.parse(liveLast) : null;
+  const now = JSON.parse(key);
+  const calcWhy = !old ? "첫 계산"
+    : ["챔피언", "레벨", "아이템", "적 구성", "상대 방어력", "상대 마법 저항력", "상대 체력", "상대 추가 체력", "상대 회복량", "적 마법 비율", "아군"]
+      .filter((_, i) => JSON.stringify(old[i]) !== JSON.stringify(now[i])).join("+") || "그 밖";
   const sameBuild = liveLast && JSON.stringify(JSON.parse(liveLast).filter((_, i) => i !== 1)) === JSON.stringify(JSON.parse(key).filter((_, i) => i !== 1));
   // 상대 능력치만 바뀜(챔피언·레벨·아이템·적 구성 그대로): 무거운 계산을 조각으로 나눠 쉬어 가며 미리 하고 마지막에 다시 그린다.
   // 그동안은 이전 추천을 그대로 보여 준다 (한 번에 2초를 막으면 게임 화면 그리기까지 4초 넘게 밀렸다, 2026-10-24 벨코즈 판)
@@ -2611,7 +2659,7 @@ function applyLive(L) {
   $("#level").value = level;
   $("#level-val").textContent = level;
   state.items = items;
-  renderAll();
+  renderAll(calcWhy);
 }
 
 // 데스크톱 프로그램(pywebview)에서만: 데이터 갱신 등

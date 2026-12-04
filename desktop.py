@@ -1015,7 +1015,9 @@ class Api:
             if ms >= SLOW_CALC_MS and self._rec:
                 # 느린 추천 계산은 언제·무엇 때문이었는지 남긴다 (한 판 요약만으론 증강 고른 직후인지 점수판 읽기와 겹쳤는지 몰랐다, 2026-10-22)
                 rd = self._reader
-                self._rec.event("slowcalc", {"ms": round(ms), "src": payload.get("src"),
+                # src = 이 결과를 보낸 까닭, why = 다시 계산한 까닭. 둘이 다를 수 있다 (골드만 바뀐 회차에
+                # 붙어 나간 옛 계산 시간을 'gold 때문'으로 읽었다, v0.1.96 P3)
+                self._rec.event("slowcalc", {"ms": round(ms), "src": payload.get("src"), "why": payload.get("calcSrc"),
                                              "board": bool(rd and getattr(rd, "_board_busy", False)),
                                              "protect": bool(rd and getattr(rd, "protect", False))})
         sc = payload.get("statCheck")
