@@ -1049,6 +1049,23 @@ class Api:
             self._rec.event("shown", {"cards": cards, "reasons": reasons, "box": payload.get("hud"),
                                       "shop": bool(self._reader and self._reader.state.get("shop")),
                                       "boxWhy": payload.get("box"), "src": payload.get("src")}, dedupe=True)
+            # 왼쪽 위 안내 상자가 '언제·왜·무엇에서 무엇으로' 바뀌었나 — 바뀐 그 순간만 (v0.1.96 P5).
+            # 실사용에서 글이 계속 바뀌어 보인다는 이야기를 숫자로 보려고 둔다. shown 은 같은 글도 src 가 다르면
+            # 다시 남지만, 이건 글이 실제로 달라졌을 때만 남아 '몇 번 바뀌었나'를 그대로 셀 수 있다
+            hud_now = list(payload.get("hud") or [])
+            hud_was = getattr(self, "_hud_last", None)
+            if hud_was != hud_now:
+                self._hud_last = hud_now
+                if hud_was is not None:
+                    gone = [l for l in hud_was if l not in hud_now]
+                    came = [l for l in hud_now if l not in hud_was]
+                    self._rec.event("boxchange", {
+                        "from": gone, "to": came,          # 바뀐 줄만 (안 바뀐 줄은 빼고)
+                        "lines": [len(hud_was), len(hud_now)],  # 줄 수 전후 — 상자 높이가 바뀌는가
+                        "why": payload.get("calcSrc"),     # 다시 계산한 까닭 (골드·레벨·적 구성 …)
+                        "src": payload.get("src"),         # 화면의 어느 갱신이 보냈나
+                        "box": payload.get("box"),         # 띄운 까닭 (shop·dead·start) / 없으면 숨김
+                        "show": bool(hud_now)})
             # 추천 자체(증강 Top3·순위·다음 구매·빌드·엔진 판)도 바뀔 때만 (v0.1.96 P1 §11.4).
             # '무엇을 권했나'를 되짚으려면 화면 글(cards)만으로는 모자라고 순위·근거가 있어야 한다
             if payload.get("recLog"):
@@ -1716,6 +1733,7 @@ def main():
             diag.write(f"화면 엔진 우선순위: 낮춤 ({child_priority(True)}개 프로세스, 게임 중 증강 읽기 먼저)")
         except Exception as e:
             diag.write(f"화면 엔진 우선순위 바꾸기 실패: {str(e)[:100]}")
+        api._hud_last = None  # 새 판: 안내 상자 바뀜(boxchange)을 지난 판 글과 견주지 않게
         rec.start(st.get("champion"), {"mode": st.get("gameMode"), "enemies": st.get("enemies"), "version": APP_VERSION,
                                        "wall": round(time.time(), 1)})  # 기록 시각(t)의 기준 (윈도우 재현 도구가 지연을 잰다)
 

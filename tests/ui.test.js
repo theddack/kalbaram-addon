@@ -1620,6 +1620,54 @@ test("지금 살 것을 못 정하면 지난 '💰 지금' 문구를 게임 화�
   assert.equal(sent.at(-1).hud.filter((h) => h.startsWith("💰")).length, 0, "애드온 창처럼 상자도 비운다");
 });
 
+test("게임 화면 상자 글은 골드처럼 쉼 없이 바뀌는 숫자로 달라지지 않는다 (v0.1.96 P5)", async () => {
+  // v0.1.95 실사용: 왼쪽 위 안내가 계속 바뀌어 시야를 가린다는 이야기. 15판 기록을 세어 보니 상자 글이 2,753번
+  // 바뀌었고 그중 1,641번(59.6%)이 '💰 지금 거인의 허리띠 (500G · 627G 기준)' 의 뒤쪽 보유 골드만 달라진 것이었다.
+  // 권하는 것이 그대로면 상자 글도 그대로여야 한다 (추천은 손대지 않는다 — 글만 바꾼다)
+  const p = await loadPage({ simple: true });
+  const sent = [];
+  p.w.pywebview = { api: { set_overlay: (x) => sent.push(x) } };
+  const base = { enabled: true, inGame: true, champion: "Jinx", level: 9, items: ["1001"], gameTime: 300, aug: { shop: true } };
+  p.w.applyLive({ ...base, gold: 700 });
+  const a = sent.at(-1).hud.find((h) => h.startsWith("💰"));
+  assert.ok(a, "💰 줄이 있다");
+  assert.doesNotMatch(a, /기준/, `상자 글에 보유 골드를 넣지 않는다: ${a}`);
+  assert.match(p.text("#buy-now"), /지금 골드 700/, "애드온 창에는 보유 골드를 그대로 보여 준다");
+  p.w.applyLive({ ...base, gold: 705, aug: { shop: { x: 1 } } });
+  assert.equal(sent.at(-1).hud.find((h) => h.startsWith("💰")), a, "권하는 부품이 그대로면 상자 글도 그대로");
+
+  // 살 수 있는 부품이 없을 때 줄을 지우지 않는다 (지우면 줄 수가 줄어 상자 높이가 오르내린다 — 15판에서 268번)
+  p.w.applyLive({ ...base, gold: 1, aug: { shop: { x: 2 } } });
+  const poor = sent.at(-1).hud.find((h) => h.startsWith("💰"));
+  assert.match(poor || "", /모으는 중 → .+ \(\d+G\)/, `무엇을 모으는 중인지로 바꾼다: ${poor}`);
+  assert.match(p.text("#buy-now"), /아직 살 수 있는 부품이 없어요/);
+});
+
+test("상자의 적 조언 숫자는 거친 단위로 — 1%·몇 점씩 흔들려도 글이 그대로 (v0.1.96 P5)", async () => {
+  // 15판 기록: '적 마법 30% → 29%', '적 회복 많음 (라칸 508 → 479)', '지금 평균 방어력 87 → 88' 처럼
+  // 권하는 아이템은 그대로인데 숫자만 달라져 상자가 다시 그려진 것이 202번. 애드온 창·기록에는 원래 값이 남는다
+  const p = await loadPage({ simple: true });
+  const sent = [];
+  p.w.pywebview = { api: { set_overlay: (x) => sent.push(x) } };
+  const id = (n) => p.data.items.find((i) => i.name === n).id;
+  const foes = ["Malphite", "Leona", "Soraka", "Vayne", "Veigar"];
+  p.w.applyLive({ enabled: true, inGame: true, champion: "Lux", level: 12, items: [], gold: 700, gameTime: 300,
+    enemies: foes, aug: { shop: true },
+    enemyBuilds: foes.map((c, k) => ({ champion: c, level: 12,
+      items: [[id("가시 갑옷"), id("태양불꽃 방패")], [id("대자연의 힘"), id("정령의 형상")], [id("케이닉 루컨")], [], []][k] })) });
+  const hud = sent.at(-1).hud.join("\n");
+  const adv = (sent.at(-1).enemy || {}).advice || [];
+  assert.ok(adv.length, "적 아이템을 넣으면 조언이 나온다");
+  const pct = hud.match(/^적 마법 (\d+)%/m);
+  if (pct) assert.equal(Number(pct[1]) % 5, 0, `상자의 적 마법 비율은 5% 단위: ${pct[0]}`);
+  for (const m of hud.matchAll(/지금 평균 (?:마법 저항력|방어력) (\d+)/g)) {
+    assert.equal(Number(m[1]) % 10, 0, `상자의 적 평균 저항은 10 단위: ${m[0]}`);
+  }
+  // 애드온 창 쪽 조언(enemy.advice)은 반올림하지 않은 값 그대로
+  const raw = adv.join("\n").match(/적 구성 (?:\(산 아이템 반영\)|추정): 마법 (\d+)%/);
+  assert.ok(raw, `기록에는 원래 비율이 남는다: ${adv.join(" | ")}`);
+});
+
 test("클릭으로 짐작한 고른 증강을 실제 능력치로 바로잡는다 (라이즈 판)", async () => {
   // 2026-11-01 라이즈 판: 보석 건틀릿(치명타 29%)을 골랐는데 클릭이 가운데 카드로 잡혀 죽음의 춤으로 계산했다.
   // 실제 치명타 29% 가 계산 0% 와 계속 달랐다 → 같은 선택지 중 모든 능력치가 맞는 하나(보석 건틀릿)로 바꾼다

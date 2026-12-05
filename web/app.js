@@ -1768,7 +1768,14 @@ function sendOverlay(src) {
   // 게임 화면 상자는 짧게: '적 구성 추정: 마법 80% · 물리 20% → 마법 저항 우선: 멜모셔스의 아귀 또는 …' 를
   // '적 마법 80% → 마법 저항 우선: 멜모셔스의 아귀' 로 (아이템 이름이 잘려 '멜모셔스의 …'로 보였다, 피드백 #20)
   const shortAdv = (l) => l.replace(/ \(적 증강: [^)]*\)/, "").replace(/^적 구성 (\(산 아이템 반영\)|추정): /, "적 ")
-    .replace(/ · 물리 \d+%/, "").replace(/ \(많이 큼: [^)]*\)/, "").replace(/ 또는 [^·→)]+/g, "");
+    .replace(/ · 물리 \d+%/, "").replace(/ \(많이 큼: [^)]*\)/, "").replace(/ 또는 [^·→)]+/g, "")
+    // 적 마법 비율은 상자에서만 5% 단위로. 30↔29% 처럼 1%씩 흔들려도 권하는 아이템은 그대로인데 글이 바뀌었다
+    // (15판 기록 중 126번). 저항 우선 판정(65%/35%)은 반올림하지 않은 값 그대로라 추천은 달라지지 않는다
+    .replace(/^적 마법 (\d+)%/, (_, p) => `적 마법 ${Math.round(Number(p) / 5) * 5}%`)
+    // 추정 회복량·적 평균 방어력도 상자에서만 10 단위로. 508→479, 87→88 처럼 숫자만 흔들려도 권하는 아이템은
+    // 그대로인데 글이 바뀌었다 (15판 기록에서 44번). 애드온 창과 기록에는 반올림하지 않은 값이 그대로 남는다
+    .replace(/(적 회복 많음 \([^)]*\)|지금 평균 (?:마법 저항력|방어력) \d+)/g,
+      (seg) => seg.replace(/(\d+)/g, (d) => (Number(d) >= 10 ? String(Math.round(Number(d) / 10) * 10) : d)));
   hud.push(...adv.filter((l) => !INFO_ONLY.test(l)).map(shortAdv));
   const v = itemVerdicts();
   if (v.length) hud.push("산 아이템: " + v.map((x) => `${x.item.name} ${x.mark}`).join(" · "));
@@ -2068,12 +2075,14 @@ function buyNow(item, gold, inventory) {
   const cands = [];
   const walk = (id) => { for (const c of partFrom(id)) { if (have[c] > 0) { have[c]--; continue; } cands.push(c); walk(c); } };
   walk(item.id);
-  let best = null;
+  let best = null, cheap = null;  // best = 지금 살 수 있는 가장 비싼 부품, cheap = 골드와 상관없이 가장 싼 부품
   for (const c of new Set(cands)) {
     const cost = remainingCost(c, { ...count(), [c]: 0 });
-    if (cost > 0 && cost <= gold && (!best || cost > best.cost)) best = { id: c, name: partOf(c).name, cost };
+    if (cost <= 0) continue;
+    if (cost <= gold && (!best || cost > best.cost)) best = { id: c, name: partOf(c).name, cost };
+    if (!cheap || cost < cheap.cost) cheap = { id: c, name: partOf(c).name, cost };
   }
-  return { done: false, left, part: best };
+  return { done: false, left, part: best, cheap };
 }
 function renderBuyNow() {
   const el = $("#buy-now");
@@ -2086,9 +2095,17 @@ function renderBuyNow() {
   el.innerHTML = `💰 지금 골드 <b>${fmt(g)}</b> · ${esc(top.name)} 완성까지 <b>${fmt(b.left)}G</b><br>`
     + (b.done ? `→ <b>지금 ${esc(top.name)} 완성할 수 있어요</b>`
       : b.part ? `→ 지금 <img src="${icon("item", b.part.id)}" alt=""> <b>${esc(b.part.name)}</b> (${fmt(b.part.cost)}G)부터 사세요`
-        : `→ 아직 살 수 있는 부품이 없어요 (가장 싼 부품보다 골드가 적어요)`);
+        : `→ 아직 살 수 있는 부품이 없어요` + (b.cheap ? ` — <b>${esc(b.cheap.name)}</b> (${fmt(b.cheap.cost)}G)까지 <b>${fmt(b.cheap.cost - g)}G</b> 더` : ` (가장 싼 부품보다 골드가 적어요)`));
   // 계산에 쓴 골드를 같이 적는다: 산 직후 게임 데이터가 늦게 오면 화면 골드와 달라 바로 알아볼 수 있게 (피드백 #12)
-  state.buyNowText = b.done ? `지금 ${top.name} 완성 가능 (${fmt(g)}G 기준)` : b.part ? `지금 ${b.part.name} (${b.part.cost}G · ${fmt(g)}G 기준)` : "";
+  // 게임 화면 상자에 쓸 글에는 '지금 가진 골드'를 넣지 않는다. 골드는 1~2초마다 바뀌어서, 권하는 것이 그대로인데도
+  // 글이 달라져 상자가 계속 다시 그려졌다 — 실제 플레이 15판 기록에서 상자 글 바뀜 2,753번 중 1,641번(59.6%)이
+  // 이 '(… · 1,400G 기준)' 숫자만 바뀐 것이었다 (v0.1.96 P5). 가진 골드는 게임 화면에 이미 있고,
+  // 대응에 필요한 것은 '무엇을 · 얼마에' 사느냐다. 애드온 창(위 innerHTML)에는 골드 기준을 그대로 남긴다
+  // 살 수 있는 부품이 없을 때 줄을 지우지 않고 '무엇을 모으는 중'인지로 바꾼다. 예전엔 아이템을 사서 골드가
+  // 바닥나면 💰 줄이 통째로 사라졌다가 돈이 모이면 다시 생겨, 상자 줄 수가 오르내렸다 (15판 기록에서 268번) —
+  // 줄 수가 바뀌면 상자 높이가 바뀐다. 모을 목표를 적으면 줄도 그대로고 알려 주는 것도 늘어난다 (v0.1.96 P5)
+  state.buyNowText = b.done ? `지금 ${top.name} 완성 가능` : b.part ? `지금 ${b.part.name} (${b.part.cost}G)`
+    : b.cheap ? `모으는 중 → ${b.cheap.name} (${b.cheap.cost}G)` : "";
   // 현재 구매 추천 (안정화 기획서 8.2): 위는 완성 빌드(18레벨) 1순위로 가는 길, 이건 지금 레벨·가진 것에 더해 당장 가장 강해지는 것
   const now = buyNowCurrent(g);
   const pathId = b.done ? top.id : b.part && b.part.id;
