@@ -3856,3 +3856,18 @@ class RulesBakedIntoData(unittest.TestCase):
                              f"{aid}: 화면 '근거' 줄이 전체 빌드 결과와 다름")
             checked += 1
         self.assertGreater(checked, 10, "확인한 증강이 너무 적다")
+
+
+class OnlyOneCopyRuns(unittest.TestCase):
+    """두 벌이 같이 돌면 화면 읽기가 서로를 깎는다 (2026-12-04 기록에서 실제로 났다)"""
+
+    def test_second_copy_is_turned_away(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("ARAM_ALLOW_MULTI", None)
+            self.assertTrue(desktop.take_the_only_slot(), "첫 벌은 자리를 잡아야 한다")
+            self.assertFalse(desktop.take_the_only_slot(), "두 번째 벌은 돌려보내야 한다")
+
+    def test_can_be_turned_off_on_purpose(self):
+        with mock.patch.dict(os.environ, {"ARAM_ALLOW_MULTI": "1"}):
+            self.assertTrue(desktop.take_the_only_slot())
+            self.assertTrue(desktop.take_the_only_slot())

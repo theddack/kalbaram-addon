@@ -22,6 +22,7 @@ import shutil
 import ssl
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -65,6 +66,44 @@ def atomic_write(path, text):
 
 
 _user_dir = None
+
+# 한 대에 한 벌만 — 두 벌이 같이 돌면 화면 읽기가 서로를 반으로 깎는다.
+# 2026-12-04 기록에서 실제로 났다: 같은 판이 폴더 두 개로 쪼개져 각자 고른 증강의 일부만 봤다
+# (20261204_201431/201437 Kayle, 205315/205317 Syndra, 220749/220751 Senna).
+# 버전을 나란히 두고 비교할 때도 '같이 켜는 것'은 막는다 — 번갈아 켜면 된다.
+# 일부러 두 벌을 돌려야 하면 ARAM_ALLOW_MULTI=1.
+_one_slot = None
+
+
+def take_the_only_slot():
+    """이미 한 벌이 돌고 있으면 False. 아니면 자리를 잡고 True."""
+    global _one_slot
+    if os.environ.get("ARAM_ALLOW_MULTI"):
+        return True
+    if sys.platform == "win32":
+        import ctypes
+        # Local\ 로 두어 로그인한 사용자 안에서만 센다 (다른 사용자의 화면과는 안 겹친다)
+        _one_slot = ctypes.windll.kernel32.CreateMutexW(None, False, r"Local\AramAugment.single")
+        return ctypes.windll.kernel32.GetLastError() != 183  # ERROR_ALREADY_EXISTS
+    try:
+        import fcntl
+        _one_slot = os.open(str(Path(tempfile.gettempdir()) / "AramAugment.single"), os.O_CREAT | os.O_RDWR)
+        fcntl.flock(_one_slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except (OSError, ImportError):
+        return False
+
+
+def say_already_running():
+    msg = ("칼바람 증강 애드온이 이미 켜져 있어요.\n\n"
+           "두 벌이 같이 돌면 서로 화면 읽기를 방해해서 고른 증강을 놓쳐요.\n"
+           "켜져 있는 쪽을 끄고 다시 실행해 주세요.")
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None, msg, "칼바람 증강 애드온", 0x40)
+    else:
+        print(msg)
+
 
 
 def program_dir():
@@ -1697,6 +1736,9 @@ class WebMemory:
 
 
 def main():
+    if not take_the_only_slot():
+        say_already_running()
+        sys.exit(0)
     lower_priority()
     if sys.platform == "win32":
         os.environ.setdefault("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", WEBVIEW2_ARGS)
