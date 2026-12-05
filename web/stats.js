@@ -273,6 +273,9 @@
       bonusAS += conv.rampAS * t.rampStacks;
       t.onhitRepeat = (Math.max(0, n - max) / n) * (conv.onhitRepeat || 0);
     }
+    // 태풍: 기본 공격이 추가 대상에게도 날아가 적중 효과를 한 번 더 건다 (rules onhitExtra).
+    // 구인수(rampAS)의 "다 쌓인 뒤 세 번째 평타마다" 평균과 섞이면 안 돼서 따로 더한다
+    t.onhitRepeat += conv.onhitExtra || 0;
     t.AS = asOf(bonusAS);
     t.CRITDMG = (BASE_CRIT_DMG + add.CRITDMG + critDmgFromAS) * (conv.critDmgMod || 1);  // 야스오·요네 치명타 피해 × 0.95 (게임 데이터 CritDamageMod)
     // 진처럼 공격 속도가 고정인 챔피언 (champ.asFixed, rules.json champions.asFixed): 공격 속도는 레벨로만 오르고,
@@ -795,6 +798,17 @@
     if (kind === "allyOnhit") return amt * 100 / (100 + TARGET.MR) * Math.min(hits || Infinity, ALLY.AS * s * up);
     if (kind === "allyHaste") return ALLY.skillDps * amt / (100 + ALLY.HASTE) * s;
     if (kind === "allyAmp") return (ALLY.autoDps + ALLY.skillDps) * amt * s;
+    // allyResist 아군 방어력·마법 저항력 (바람전달자의 축복: 회복·보호막을 줄 때 30~60을 3초).
+    // 값은 "그동안 아군이 덜 맞는 피해"(체력 단위) — 보호막과 같은 자리예요.
+    //   저항이 없을 때 받는 피해 D = 기준 받는 피해(TARGET.DPS_TAKEN) × 지속시간,
+    //   저항 R 이 붙으면 D × (1+A/100)/(1+(A+R)/100) 만 받으니 막아 준 몫은 D × (R/100)/(1+(A+R)/100).
+    //   A 는 기준 상대의 방어력·마법 저항력(TARGET)을 아군 몫으로 그대로 쓴다. 받는 피해 유형은 반반 —
+    //   버티는 힘(ehp)에서 적 구성을 모를 때 쓰는 기준(0.5)과 같다. 새 숫자를 만들지 않았다 (v0.1.96 Phase 5B)
+    if (kind === "allyResist") {
+      const D = TARGET.DPS_TAKEN * s;
+      const cut = (res) => (amt / 100) / (1 + (res + amt) / 100);
+      return D * (cut(TARGET.ARMOR) + cut(TARGET.MR)) / 2;
+    }
     return 0;
   }
   const isAllyKind = (k) => typeof k === "string" && k.startsWith("ally");
@@ -841,7 +855,7 @@
     const lowAmp = cv.lowHpAt ? (cv.lowHpMagicTrueAmp || 0) * targetBelowShare(cv.lowHpAt) : 0;
     const trueMit = 1 + (cv.trueDmgMult || 0) + lowAmp;
     const ranks = ranksAt(L, champ.spells);
-    const out = { spells: [], combo: 0, comboRaw: 0, skillDps: 0, autoHit: 0, shield: 0, heal: 0, kitShield: 0, kitHeal: 0, spellOnhit: 0, allyDmg: 0, selfShield: 0, selfHeal: 0, allySupportHeal: 0, allySupportShield: 0 };
+    const out = { spells: [], combo: 0, comboRaw: 0, skillDps: 0, autoHit: 0, shield: 0, heal: 0, kitShield: 0, kitHeal: 0, spellOnhit: 0, onhitPack: 0, allyDmg: 0, selfShield: 0, selfHeal: 0, allySupportHeal: 0, allySupportShield: 0 };
     const helps = (champ.features || []).includes("allysupport");
     // ---- 스킬 가속 환산 (쿨 반환·초기화 증강·아이템)
     const ranged = !champ.melee;
@@ -1193,7 +1207,8 @@
         const a = hitD * rate(t.AS * (1 + row.stackRepeat) / tr.n);
         out.augDps += a; out.atkDps += a;
       }
-      else if (tr.type === "onhit") { const a = hitD * rate(t.AS) * (1 + Math.min(1, t.CRIT) * (cv.onhitOnCrit || 0) + (t.onhitRepeat || 0)); out.augDps += a; out.atkDps += a; }
+      // onhitPack: 적중 효과 한 벌의 값 (한 번 적중에 들어가는 피해 합) — 환영 무기처럼 "적중 효과를 발동" 하는 증강이 쓴다
+      else if (tr.type === "onhit") { out.onhitPack += hit; const a = hitD * rate(t.AS) * (1 + Math.min(1, t.CRIT) * (cv.onhitOnCrit || 0) + (t.onhitRepeat || 0)); out.augDps += a; out.atkDps += a; }
       // '기본 공격 시'(on-attack) 효과 (루난의 허리케인 탄환): 공격마다 1번, 치명타 적용. 적중 효과 반복(구인수·한 발에 두 놈)은 안 받는다
       else if (tr.type === "onattack") { row.dps = hitD * rate(t.AS) * (1 + Math.min(1, t.critAuto ?? t.CRIT) * (t.CRITDMG - 1)); out.augDps += row.dps; out.atkDps += row.dps; }
       else if (CAST_KIND[tr.type]) {
@@ -1233,6 +1248,16 @@
       out.shieldCut = TARGET.SHIELD * Math.min(1, cv.shieldCut);
       out.combo += out.shieldCut;
       out.effects.push({ src: "보호막 감소", kind: "true", value: out.shieldCut, hit: out.shieldCut, trigger: "once" });
+    }
+    // 환영 무기: 스킬이 적중 효과를 발동한다 (원본 "Your Abilities apply On-Hit effects. 1 second Cooldown per target").
+    // 한 벌의 값(onhitPack) × 한타 안 발동 횟수 / 초당 발동 횟수. 둘 다 대상당 재사용 대기시간(cv.castOnhit 초)으로 묶인다.
+    // 챔피언 스킬이 스스로 붙이는 적중 피해(spellOnhit)는 안 센다 — 이미 평타 쪽에 들어가 있고, 겹쳐 세면 두 번이다 (낮게 잡힌 쪽)
+    if (cv.castOnhit && out.onhitPack) {
+      const cd = cv.castOnhit, g = out.castKinds.cast;
+      out.castOnhit = out.onhitPack * Math.min(g.n, Math.max(1, Math.floor(COMBO_WINDOW / cd)));
+      out.augCombo += out.castOnhit;
+      const d = out.onhitPack * Math.min(g.rate, 1 / cd);
+      out.augDps += d; out.atkDps += d;
     }
     const critMul = 1 + (t.critAuto ?? t.CRIT) * (t.CRITDMG - 1);
     // 한 발에 두 놈: 치명타 평타는 적중 효과를 한 번 더 (conv.onhitOnCrit 번) → 적중 효과에 (1 + 치명타 확률 × 횟수)

@@ -510,6 +510,34 @@
       "requires": "allysupport",
       "tags": {
         "HEALSHIELD": 1
+      },
+      "effects": [
+        {
+          "calc": "Resists",
+          "kind": "allyResist",
+          "sec": 3,
+          "from": "아군에게 회복·보호막을 줄 때 3초 (원본 'Your Healing and Shielding also increases the target’s Armor and Magic Resist by @Resists@ for 3 seconds')"
+        }
+      ],
+      "basis": {
+        "calc": "회복·보호막을 받은 아군이 3초 동안 방어력·마법 저항력을 30~60(레벨 비례, 게임 계산식 Resists) 얻는다. 그동안 아군이 덜 맞는 피해를 체력 단위로 세어 보호막과 같은 칸에 넣는다: 기준 받는 피해(초당 600) × 3초 × (R/100)/(1+(저항+R)/100), 저항은 기준 상대의 방어력 123·마법 저항력 80, 받는 피해 유형은 반반 — 버티는 힘에서 적 구성을 모를 때 쓰는 기준과 같다. 새 숫자를 만들지 않았다",
+        "assume": [
+          {
+            "what": "서포터 기술 한 번에 한 번, 아군 한 명",
+            "why": "회복·보호막·아군 강화를 세는 기존 기준(ALLY_TARGETS 1)과 같아요",
+            "noData": false
+          },
+          {
+            "what": "아군의 방어력·마법 저항력을 기준 상대 값으로 본다",
+            "why": "아군의 저항 수치는 모델에 없어요. 이미 쓰고 있는 기준 상대 값을 그대로 빌려 썼어요",
+            "noData": true
+          },
+          {
+            "what": "3초 내내 맞고 있다",
+            "why": "실제로 몇 초를 맞는지는 원본에 없어요. 높게 잡힌 쪽이에요",
+            "noData": true
+          }
+        ]
       }
     },
     "BlueBarrier": {
@@ -559,6 +587,51 @@
         ]
       },
       "_why": "2026-12-05 v0.1.96 P5 Phase 5B: trigger 가 once 라 한타에 한 번만 셌다"
+    },
+    "ARAM_Typhoon": {
+      "stats": {
+        "onhitExtra": 1
+      },
+      "effects": [
+        {
+          "calc": "Damage",
+          "kind": "physical",
+          "trigger": {
+            "type": "onattack"
+          },
+          "from": "기본 공격마다 추가 대상에게 (원본 'Your Attacks shoot a missile at an additional target, dealing @ADRatio*100@% damage and applying On-Hit effects')"
+        }
+      ],
+      "basis": {
+        "calc": "계산에 아예 없던 증강이다(효과 0개). 기본 공격마다 추가 대상에게 공격력 30%(게임 계산식 Damage = 공격력 × ADRatio)의 물리 피해가 날아가고 적중 효과도 한 번 더 걸린다. 적중 효과 한 번 더는 onhitExtra 로 — 구인수의 격노검이 쓰는 자리와 같은 칸이되, 구인수의 '다 쌓은 뒤부터' 평균과 섞이지 않게 따로 더한다",
+        "assume": [
+          {
+            "what": "추가 대상 한 명을 센다",
+            "why": "쪼개기(굶주린 히드라·발걸음 분쇄기)와 같은 기준이에요. 지금 계산은 상대 한 명이 기준이라 여럿을 맞히는 몫은 안 세요",
+            "noData": true
+          },
+          {
+            "what": "추가 대상이 늘 있다",
+            "why": "칼바람은 한 줄에서 다 같이 싸워 사거리 안에 적이 둘 이상인 때가 대부분이에요. 1대1 상황은 높게 잡힌 쪽이에요",
+            "noData": true
+          }
+        ]
+      }
+    },
+    "ARAM_EtherealWeapon": {
+      "stats": {
+        "castOnhit": 1
+      },
+      "basis": {
+        "calc": "계산에 아예 없던 증강이다(효과 0개). 스킬이 적중 효과를 발동한다 — 원본 'Your Abilities apply On-Hit effects. 1 second Cooldown per target'. 적중 효과 한 벌의 값(onhitPack: 지금 빌드의 적중 시 효과 피해 합)을 스킬 빈도로 더하되, 대상당 1초 쿨이라 초당 1번·한타(4초) 4번을 넘지 않는다",
+        "assume": [
+          {
+            "what": "챔피언 스킬이 스스로 붙이는 적중 피해는 안 센다",
+            "why": "이미 평타 쪽에 들어가 있어 겹쳐 세면 두 번이에요 — 낮게 잡힌 쪽이에요",
+            "noData": false
+          }
+        ]
+      }
     },
     "PressureCooker": {
       "effects": [
@@ -3909,6 +3982,7 @@
     "SteadfastPresence": "추가로 산 방어력·마법 저항력을 16% 불려 줘요(체력이 40% 아래면 32%). 저항 아이템을 이미 들고 있을수록 이득이라, 방어 아이템을 먼저 사고 고르면 좋아요. 강인함 20% 도 같이 붙어요.",
     "ARAM_MountainSoul": "전투에서 빠져 있으면 보호막이 생겨요. 한타 전에 미리 빠져 있다가 들어가면 보호막을 들고 싸울 수 있어요. 자기 보호막이라 서포터 아이템과는 상관없어요.",
     "OneHitWonder": "스킬 하나(카드에 나온 스킬)의 피해가 스킬 가속 100당 75% 커지고, 그 스킬만 재사용 대기시간이 줄지 않아요. 평타·다른 스킬은 그대로라, 한 방이 큰 스킬에 붙으면 좋아요.",
+    "ARAM_EtherealWeapon": "스킬이 적중 시 효과를 대신 터뜨려요. 몰락한 왕의 검·구인수의 격노검처럼 적중 시 효과가 붙은 아이템을 같이 사야 값이 나와요. 대상 한 명당 1초에 한 번이라 스킬을 몰아 써도 1초에 한 번만 들어가요.",
     "RISE": "스킬로 적을 마무리하면 5초 안에 같은 스킬을 다시 쓸 수 있고, 최대 2번까지 쓸 때마다 25%씩 더 아파요. 한타에서 체력이 낮은 적부터 스킬로 끊어 연쇄로 이어 가세요.",
     "Fruitify": "처치에 관여하면 적이 과일 3~6개로 터져요. 하나 먹을 때마다 최대 체력·마나 6% 회복이니 한타 뒤 과일을 주워 먹고 바로 다음 싸움에 들어가세요.",
     "MightyShield":"보호막을 받는 순간 3초 동안 강해져요. 자기 보호막 스킬을 쓰거나 보호막을 주는 아군 곁에서 싸우세요.",
