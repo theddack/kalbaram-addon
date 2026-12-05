@@ -1,9 +1,9 @@
 {
  "dataVersion": "16.23.8418428+branch.releases-16-23.content.release",
  "version": "16.23.1",
- "builtAt": "2026-12-05 22:31",
+ "builtAt": "2026-12-05 23:27",
  "engine": {
-  "app": "0.1.96-dev1",
+  "app": "0.1.96-dev2",
   "assumptions": "a46e599941"
  },
  "scenes": {
@@ -15230,7 +15230,7 @@
      "Salvation:S",
      "ARAM_SearingDawn:S",
      "Upgrade_Stormsurge:S",
-     "DarkWind:S"
+     "Recoil:S"
     ],
     "2": [
      "ARAM_BladeWaltz:S",
@@ -15506,9 +15506,9 @@
     "1": [
      "Salvation:S",
      "TakeemDownDownDown:S",
-     "DarkWind:S",
      "TheBoomAndTheBass:S",
-     "BrassBlast:S"
+     "BrassBlast:S",
+     "ARAM_SearingDawn:S"
     ],
     "2": [
      "ARAM_BladeWaltz:S",
@@ -16340,7 +16340,7 @@
      "ARAM_SearingDawn:S",
      "Salvation:S",
      "PinballSnowball:S",
-     "DarkWind:S"
+     "Upgrade_Stormsurge:S"
     ],
     "2": [
      "ARAM_BladeWaltz:S",
@@ -16432,81 +16432,75 @@
     "대자연의 힘"
    ]
   },
-  "aug:Darius:DarkWind": {
+  "aug:Darius:ARAM_DawnbringersResolve": {
    "top": [
     {
      "name": "칠흑의 양날 도끼",
-     "score": 2.1873,
-     "tag": 2.2055,
+     "score": 2.2767,
+     "tag": 2.0135,
      "parts": {
-      "combo": 0.1218,
-      "dps": 0.3286,
-      "ehp": 0.1349,
+      "combo": 0.1383,
+      "dps": 0.3359,
+      "ehp": 0.1254,
       "support": 0.9154,
       "mobility": 0.0395
      }
     },
     {
-     "name": "삼위일체",
-     "score": 1.5689,
-     "tag": 1.9107,
+     "name": "케이닉 루컨",
+     "score": 1.7821,
+     "tag": 1.9225,
      "parts": {
-      "combo": 0.3052,
-      "dps": 0.5381,
-      "ehp": 0.1123,
-      "mobility": 0.0395
+      "ehp": 0.4873
      }
     },
     {
-     "name": "지크의 융합",
-     "score": 1.5459,
-     "tag": 2.0155,
+     "name": "워모그의 갑옷",
+     "score": 1.6308,
+     "tag": 2.0963,
      "parts": {
-      "combo": 0.0509,
-      "dps": 0.0527,
-      "ehp": 0.2315,
-      "control": 1
-     }
+      "ehp": 0.3811
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "원형질 안전벨트",
-     "score": 1.5213,
-     "tag": 2.3573,
+     "score": 1.6811,
+     "tag": 2.2853,
      "parts": {
-      "combo": 0.0039,
-      "dps": 0.0684,
-      "ehp": 0.3737
+      "dps": 0.0569,
+      "ehp": 0.3628
      }
     },
     {
-     "name": "얼어붙은 건틀릿",
-     "score": 1.4253,
-     "tag": 2.0911,
+     "name": "거대한 히드라",
+     "score": 1.5888,
+     "tag": 2.4552,
      "parts": {
-      "combo": 0.1197,
-      "dps": 0.1776,
-      "ehp": 0.2315
+      "combo": 0.1335,
+      "dps": 0.5522,
+      "ehp": 0.1881
      },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
-     "name": "쇼진의 창",
-     "score": 1.459,
-     "tag": 2.2499,
+     "name": "해신 작쇼",
+     "score": 1.6604,
+     "tag": 1.8598,
      "parts": {
-      "combo": 0.1615,
-      "dps": 0.2637,
-      "ehp": 0.1517
+      "ehp": 0.4409
      }
     }
    ],
    "raw": [
     "칠흑의 양날 도끼",
-    "삼위일체",
-    "지크의 융합",
+    "케이닉 루컨",
     "원형질 안전벨트",
-    "쇼진의 창",
-    "거대한 히드라"
+    "해신 작쇼",
+    "워모그의 갑옷",
+    "지크의 융합"
    ],
    "build": [
     "판금 장화",
@@ -16608,11 +16602,11 @@
      "ARAM_MindtoMatter:S"
     ],
     "1": [
-     "DarkWind:S",
      "ARAM_DawnbringersResolve:S",
      "ARAM_Terror:S",
      "Salvation:S",
-     "ARAM_TankEngine:S"
+     "ARAM_TankEngine:S",
+     "GrowthSpurt:S"
     ],
     "2": [
      "FinalForm:S",
@@ -17439,8 +17433,8 @@
      "ARAM_DiveBomber:S",
      "ARAM_SlimeTime:S",
      "ARAM_Flashbang:S",
-     "ARAM_SonicBoom:S",
-     "ARAM_FirstAidKit:S"
+     "ARAM_FirstAidKit:S",
+     "ARAM_Firefox:S"
     ],
     "1": [
      "ChainReaction:S",

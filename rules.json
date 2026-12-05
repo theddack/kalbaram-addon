@@ -422,6 +422,14 @@
     },
     "ARAM_Cruelty": {
       "requires": "immobilize",
+      "effectTrigger": {"type": "castCC", "from": "적을 이동 불가로 만드는 스킬을 쓸 때 (원본: '스킬 사용 1회당 대상별 재사용 대기시간 6초')"},
+      "effectCooldown": {"dv": "PerSpellLockout", "why": "원본의 '스킬 사용 1회당 대상별 재사용 대기시간 6초' — 게임 데이터 PerSpellLockout"},
+      "basis": {
+        "calc": "예전엔 trigger: once (한타 1번 고정)라 긴 싸움에서 낮게 잡혔다. 이제 CC 스킬 시전 빈도로 세고 6초 쿨로 막는다",
+        "assume": [
+          {"what": "이동 불가 스킬은 쓸 때마다 맞힌다", "why": "빗나감을 셀 근거가 없어요", "noData": true}
+        ]
+      },
       "tags": {
         "CC": 1,
         "AP": 0.6
@@ -429,6 +437,14 @@
     },
     "DarkWind": {
       "requires": "immobilize",
+      "effectTrigger": {"type": "castCC", "from": "적을 이동 불가로 만드는 스킬을 쓸 때만 (원본: '스킬로 적 챔피언을 이동 불가 상태로 만들거나 이동 스킬을 사용할 수 없게 하면')"},
+      "basis": {
+        "calc": "예전엔 trigger: cast 라 네 스킬을 쓸 때마다 터지는 것으로 셌다. 원본은 이동 불가를 거는 스킬에만 붙는다 → castCC (스킬의 cc 시간 또는 설명 열쇠말 immobilize 로 가린다)",
+        "assume": [
+          {"what": "이동 불가 스킬은 쓸 때마다 맞힌다", "why": "빗나감을 셀 근거가 없어요", "noData": true},
+          {"what": "갈래 가리기는 설명 글에서 뽑아요", "why": "설명에 군중 제어 시간이나 열쇠말이 없으면 빠져요 (적게 잡히는 쪽)"}
+        ]
+      },
       "tags": {
         "CC": 1,
         "AP": 0.5
@@ -546,6 +562,14 @@
     },
     "ARAM_SonicBoom": {
       "requires": "allysupport",
+      "effectTrigger": {"type": "castHeal", "from": "아군에게 회복·보호막을 주는 스킬을 쓸 때 (원본: '아군에게 이로운 효과, 체력 회복, 보호막을 부여하면')"},
+      "effectCooldown": {"dv": "ProcCooldown", "why": "원본의 '재사용 대기시간 2초' — 게임 데이터 ProcCooldown"},
+      "basis": {
+        "calc": "예전엔 trigger: time 2초라 아군을 돕든 말든 2초마다 터지는 것으로 셌다 (럭스 한타 피해 +24% 과대). 이제 아군 회복·보호막 스킬의 시전 빈도로 세고 2초 쿨로 막는다",
+        "assume": [
+          {"what": "'이로운 효과' 쪽은 안 센다", "why": "회복·보호막이 아닌 이로운 효과(이동 속도·보호 …)는 스킬 줄에 따로 없어서 가릴 수 없어요 — 적게 잡히는 쪽", "noData": true}
+        ]
+      },
       "tags": {
         "HEALSHIELD": 1,
         "TRUE": 0.4
@@ -565,6 +589,17 @@
     },
     "MercysStrike": {
       "requires": "allysupport",
+      "effects": [
+        {"calc": "MaxHealthDamage", "pctOf": "TGT_MAXHP", "kind": "magic",
+         "needsAuto": true, "trigger": {"type": "castHeal"},
+         "from": "아군 회복·보호막 스킬 뒤 다음 기본 공격 (원본: 최대 체력의 2.5% + 회복·보호막 효과 1%당 0.2%)"}
+      ],
+      "basis": {
+        "calc": "게임 계산식 MaxHealthDamage = HealthPercentBase 0.025 + 회복·보호막 효과(stat 34) × HSPercent 0.2 를 대상 최대 체력에 곱한다. HSP 10% 면 2.5% + 2% = 4.5%. 사거리·공격 속도 증가는 '다음 기본 공격 한 번'에만 붙어 따로 안 센다",
+        "assume": [
+          {"what": "회복·보호막을 준 뒤 기본 공격을 섞는다", "why": "needsAuto 로 스킬 뒤 평타를 섞는 비율(weave)만큼만 세요"}
+        ]
+      },
       "tags": {
         "HEALSHIELD": 1,
         "AS": 0.4

@@ -290,6 +290,25 @@ HARD_CC = r"기절|속박|공중으로|에어본|도발|매혹|공포|변이|제
 CC_RE = re.compile(r"([\d.]+(?:/[\d.]+)*)\s*초\s*동안[^.]{0,25}?(" + HARD_CC + r"|둔화)")
 
 
+# 증강 조건(rules.json 의 requires)·공통 계산 경로(스킬 갈래별 시전 빈도)와 맞춰 보는 스킬 특징.
+# 챔피언 단위로 합치기 전에 스킬 한 줄씩 남긴다 (web/stats.js 의 castCC·castKnock 이 이걸 읽는다)
+FEATURES = {
+    "dash": r"돌진|도약|순간이동|뛰어올|질주해|구르|돌격",
+    "knockback": r"밀어내|밀쳐|밀려|뒤로 밀|넉백|날려 ?보내",
+    "terrain": r"지형을 생성|벽을 세|장벽을|지형을 만",
+    "spin": r"회전|회오리|휘둘러",
+    "summon": r"티버|포탑을 (설치|배치|세)|분신|환각|식물|데이지|소환물|구울|안개 수행자|깜짝 상자|소환한 |새끼 거미|모래 병사|촉수를 소환|무리를 소환|묘목",
+    "channel": r"정신 집중",
+    "stealth": r"투명|은신|위장",
+    "immobilize": r"기절|속박|에어본|공중으로|도발|매혹|공포|제압|변이|끌어당",
+}
+
+
+def spell_feats(plain):
+    """스킬 설명 한 줄에서 걸리는 특징 (FEATURES 의 열쇠말)"""
+    return sorted(f for f, pat in FEATURES.items() if re.search(pat, plain))
+
+
 def spell_cc_seconds(plain):
     """스킬 설명에서 CC 시간 합 (최대 랭크 기준, 둔화 ×0.3)"""
     total = 0.0
@@ -374,6 +393,7 @@ def process_champion(cid, detail, bin_json, champ_name=""):
                 ammo["noHaste"] = True  # 스킬 가속을 받지 않는다 (닐라 E)
         spells.append({
             "cc": spell_cc_seconds(re.sub(r"<[^>]+>", "", text)),
+            "feats": spell_feats(re.sub(r"<[^>]+>", "", text)),
             "slot": SLOTS[i], "name": sp["name"], "ranks": ranks,
             # 사거리(가장 긴 랭크): '멀리서 맞히면' 조건 아이템 계산에 쓴다 (지평선의 초점 600)
             "range": max([r for r in (sp.get("range") or []) if isinstance(r, (int, float))] or [0]),

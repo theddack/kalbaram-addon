@@ -18,7 +18,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from champion_data import (augment_effects, effect_target, game_as_ratio, item_spell, mode_cooldown, parse_lua_table, passive_spell,
+from champion_data import (FEATURES, augment_effects, effect_target, game_as_ratio, item_spell, mode_cooldown, parse_lua_table, passive_spell,
                            process_champion, spell_cc_seconds, text_effects, wiki_extras, wiki_growth_fix)
 from lol_calc import Calc, Expr, Node, expr_json, fmt_expr_ranks
 from patch_check import check_augment, check_champion
@@ -317,17 +317,6 @@ def item_stats(description):
 
 
 # ---------------------------------------------------------------- 챔피언 스킬 특성
-# 증강 조건(rules.json 의 requires)과 맞춰 보는 스킬 특징
-FEATURES = {
-    "dash": r"돌진|도약|순간이동|뛰어올|질주해|구르|돌격",
-    "knockback": r"밀어내|밀쳐|밀려|뒤로 밀|넉백|날려 ?보내",
-    "terrain": r"지형을 생성|벽을 세|장벽을|지형을 만",
-    "spin": r"회전|회오리|휘둘러",
-    "summon": r"티버|포탑을 (설치|배치|세)|분신|환각|식물|데이지|소환물|구울|안개 수행자|깜짝 상자|소환한 |새끼 거미|모래 병사|촉수를 소환|무리를 소환|묘목",
-    "channel": r"정신 집중",
-    "stealth": r"투명|은신|위장",
-    "immobilize": r"기절|속박|에어본|공중으로|도발|매혹|공포|제압|변이|끌어당",
-}
 TRAIT_TAGS = {"HEALSHIELD", "CC", "ONHIT", "MS", "TRUE", "VAMP", "HASTE", "ULT", "LETHAL", "MPEN", "HP", "AS", "CRIT"}
 
 
@@ -1004,7 +993,9 @@ def rule_effect_cooldowns(rules, aug_spells, out_augs, warn):
             continue
         hit = 0
         for e in by_id[aid]["effects"]:
-            if (e.get("trigger") or {}).get("type") in ("onhit", "attacks", "cast") and not e.get("cooldown"):
+            # cast* 는 갈래별 시전 빈도 (castCC·castHeal …, v0.1.96 Phase 5B 공통 계산 경로)
+            trig_type = (e.get("trigger") or {}).get("type") or ""
+            if (trig_type in ("onhit", "attacks") or trig_type.startswith("cast")) and not e.get("cooldown"):
                 e["cooldown"] = sec
                 e["trigger"]["cdFrom"] = f"재사용 대기시간 {sec:g}초 — 게임 데이터 값 '{spec['dv']}'"
                 hit += 1
@@ -1046,10 +1037,11 @@ def rule_effect_counts(rules, aug_spells, out_augs, warn):
             continue
         calc = Calc(aug_spells[aid])
         fx = [e for e in by_id[aid]["effects"] if e["kind"] in ("physical", "magic", "true", "adaptive")]
-        if not fx:
-            warn.append(f"{aid}: effectCount/effectTrigger 를 걸 피해 효과가 없음")
+        if not (fx if spec else by_id[aid]["effects"]):
+            warn.append(f"{aid}: effectCount/effectTrigger 를 걸 효과가 없음")
             continue
-        for e in fx:
+        # 발동 방식은 그 증강의 모든 효과에 (같은 조건에서 피해와 회복이 같이 나는 증강: 굶주린 속박)
+        for e in (fx if spec else by_id[aid]["effects"]):
             if spec:
                 name = spec.get("dv") or spec.get("calc18")
                 n = calc.value(name, 1) if spec.get("dv") else (calc.calc(name, 1)[0].base if calc.calc(name, 1)[0] else None)
@@ -2014,8 +2006,8 @@ def main():
     rule_warn = resolve_rule_stats(rules, aug_spells)
     rule_drop_effects(rules, out_augs, rule_warn)
     rule_effects(rules, aug_spells, out_augs, rule_warn)
-    rule_effect_cooldowns(rules, aug_spells, out_augs, rule_warn)
-    rule_effect_counts(rules, aug_spells, out_augs, rule_warn)
+    rule_effect_counts(rules, aug_spells, out_augs, rule_warn)  # 발동 방식(effectTrigger)을 먼저 고치고
+    rule_effect_cooldowns(rules, aug_spells, out_augs, rule_warn)  # 그 방식을 보고 쿨다운을 건다
     rule_effect_crit_below(rules, aug_spells, out_augs, rule_warn)
     prune_target_hp_tags(rules, out_augs)
     # rules effectUptime: 조건이 맞을 때만 터지는 효과의 가동률 (아티스트 보호: 최대 사거리 75% 밖에서 쏜 공격만). 근거는 basis assume

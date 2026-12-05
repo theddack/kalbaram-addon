@@ -1045,7 +1045,7 @@
           else { heal += amt * sh.ally; selfHeal += amt * sh.self; }
         }
       }
-      out.spells.push({ slot: sp.slot, rank, cd: rateCd, values: vals, dmg, shield, heal, disabled, onhit, ...(ally ? { ally } : {}), ...(selfShield || selfHeal ? { selfShield, selfHeal } : {}) });
+      out.spells.push({ slot: sp.slot, rank, cd: rateCd, values: vals, dmg, shield, heal, disabled, onhit, cc: sp.cc || 0, feats: sp.feats || [], ...(ally ? { ally } : {}), ...(selfShield || selfHeal ? { selfShield, selfHeal } : {}) });
       out.spellOnhit += onhit;
       out.combo += dmg;
       out.comboRaw += raw;
@@ -1060,10 +1060,27 @@
       out.skillDps += perSecDmg;  // 초당 값으로 센 몫은 재사용 대기시간과 상관없다 (보통 스킬 몫 cdDmg 와 겹치지 않는다)
     });
     // 증강·아이템 고유 효과·패시브: 발동 빈도에 따라 콤보·DPS·회복/보호막에 더한다
-    const casts = out.spells.filter((s) => !s.disabled).length;
     // '스킬 사용 시' 효과의 초당 발동 횟수: 한 스킬은 최대 CAST_MIN_CD 초에 1번으로 센다
     // (재사용 대기시간이 아주 짧은 스킬은 대부분 토글·충전형이라 — 징크스 Q 무기 바꾸기 0.9초, 티모 R 0.25초)
-    const castRate = out.spells.reduce((a, s) => a + (!s.disabled && s.cd > 0 ? 1 / Math.max(s.cd, CAST_MIN_CD) : 0), 0);
+    // 갈래별 시전 빈도 (v0.1.96 Phase 5B 공통 계산 경로).
+    // "스킬로 적을 이동 불가로 만들면" 같은 조건은 예전엔 '네 스킬 전부'로 셌다 (굶주린 속박·잔혹 행위 …).
+    // 이제 그 갈래에 드는 스킬만 센다 — 빈도를 세는 규칙(한 스킬 최대 CAST_MIN_CD 초에 1번)은 cast 와 똑같다.
+    // 갈래 가리기의 근거: cc(설명에 적힌 군중 제어 시간) · feats(설명 열쇠말, rules.json 의 requires 와 같은 자리).
+    //   둘 다 설명 글에서 뽑은 것이라 빠지는 스킬이 있다 (예: 자르반 R 대격변) — 적게 잡히는 쪽이라 과대 계산은 안 난다.
+    const CAST_KIND = {
+      cast: () => true,
+      castCC: (s) => (s.cc || 0) > 0 || (s.feats || []).includes("immobilize"),
+      castKnock: (s) => (s.feats || []).includes("knockback"),
+      castHeal: (s) => (s.heal || 0) > 0 || (s.shield || 0) > 0,  // 아군에게 가는 몫만 (자기 회복은 selfHeal 로 따로 있다)
+      castDmg: (s) => (s.dmg || 0) > 0,
+      castUlt: (s) => s.slot === "R",
+    };
+    const castOf = (type) => {
+      const pick = CAST_KIND[type] || CAST_KIND.cast;
+      const live = out.spells.filter((s) => !s.disabled && pick(s));
+      return { n: live.length, rate: live.reduce((a, s) => a + (s.cd > 0 ? 1 / Math.max(s.cd, CAST_MIN_CD) : 0), 0) };
+    };
+    out.castKinds = Object.fromEntries(Object.keys(CAST_KIND).map((k) => [k, castOf(k)]));
     out.augCombo = 0;
     out.augDps = 0;
     out.castDps = 0;  // augDps 중 스킬을 써야 나오는 몫 (시전 빈도 100% 기준)
@@ -1102,7 +1119,7 @@
       if (/cleave/i.test(e.name || "") && !champ.melee && e.rangedScale == null) v *= CLEAVE_RANGED;
       if (e.chance === "CRIT") v *= t.CRIT;  // 확률 발동은 기대값
       const tr = e.trigger || { type: "once" };
-      if (e.needsAuto && tr.type === "cast") v *= weaveOf(champ);  // 주문 검: 스킬 뒤 평타를 섞는 만큼만
+      if (e.needsAuto && CAST_KIND[tr.type]) v *= weaveOf(champ);  // 주문 검: 스킬 뒤 평타를 섞는 만큼만
       // 쿨다운이 있으면 콤보 한 번(COMBO_WINDOW초) 안 발동 횟수와 초당 발동 횟수를 제한
       // 기본 공격이 필요한 효과는 콤보 시간 동안 칠 수 있는 기본 공격 수·공격 속도로도 제한
       const autos = Math.max(1, Math.floor(t.AS * COMBO_WINDOW));
@@ -1131,7 +1148,7 @@
       }
       if (e.kind === "shield" || e.kind === "heal") {
         const k = e.kind === "shield" ? (aram.shielding || 1) : (aram.healing || 1);
-        const amt = v * k * (1 + t.HSP) * (tr.type === "cast" ? comboTimes(casts) : 1);
+        const amt = v * k * (1 + t.HSP) * (CAST_KIND[tr.type] ? comboTimes(out.castKinds[tr.type].n) : 1);
         // 아이템 효과의 회복·보호막(스테락의 도전·케이닉 루컨·워모그의 갑옷 …)은 자기 자신에게만 → 버티는 힘(EHP)으로 (흡혈·생명선과 같게).
         // 2026-11-14 예전엔 '회복·보호막(지원)' 지표에 넣어, 지원 기준값(600)이 작은 탓에 메이지·서포터 계산 최적이 스테락·케이닉·워모그가 됐고
         // (공식 추천 가산이 가리고 있었음), 레오나 + 탱크 엔진의 점검표 증강 효과 2/3가 스테락 보호막 증가분이었다
@@ -1166,7 +1183,12 @@
       else if (tr.type === "onhit") { const a = hitD * rate(t.AS) * (1 + Math.min(1, t.CRIT) * (cv.onhitOnCrit || 0) + (t.onhitRepeat || 0)); out.augDps += a; out.atkDps += a; }
       // '기본 공격 시'(on-attack) 효과 (루난의 허리케인 탄환): 공격마다 1번, 치명타 적용. 적중 효과 반복(구인수·한 발에 두 놈)은 안 받는다
       else if (tr.type === "onattack") { row.dps = hitD * rate(t.AS) * (1 + Math.min(1, t.critAuto ?? t.CRIT) * (t.CRITDMG - 1)); out.augDps += row.dps; out.atkDps += row.dps; }
-      else if (tr.type === "cast") { const v = hitD * rate(castRate); out.augCombo += hit * comboTimes(casts); out.augDps += v; out.castDps += v; out.castDpsUsed += hitD * rate(castRate * EXP.skillShare); }
+      else if (CAST_KIND[tr.type]) {
+        const g = out.castKinds[tr.type];
+        const v = hitD * rate(g.rate);
+        out.augCombo += hit * comboTimes(g.n); out.augDps += v; out.castDps += v;
+        out.castDpsUsed += hitD * rate(g.rate * EXP.skillShare);
+      }
       // 지정 스킬 하나로 쌓은 표식을 기본 공격으로 터뜨림 (핏빛 코발트): 콤보 한 번에 대상 스킬 1번 × 터뜨리는 비율, 초당은 대상 스킬 빈도
       else if (tr.type === "boundCast") { const v = hitD * out.boundCastRate; out.augCombo += hit * (targetable ? weave : 0); out.augDps += v; out.castDps += v; out.castDpsUsed += v * EXP.skillShare; }
       else out.augCombo += hit;
