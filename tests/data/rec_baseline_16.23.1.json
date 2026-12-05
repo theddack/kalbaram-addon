@@ -1,7 +1,7 @@
 {
  "dataVersion": "16.23.8418428+branch.releases-16-23.content.release",
  "version": "16.23.1",
- "builtAt": "2026-12-06 01:42",
+ "builtAt": "2026-12-06 01:51",
  "engine": {
   "app": "0.1.96-dev2",
   "assumptions": "7ca0dca7dc"
@@ -20079,7 +20079,10 @@
      "Quinn"
     ],
     "enemyItems": 3,
-    "enemyMagic": 0.6
+    "enemyMagic": 0.6,
+    "assumeAugs": [
+     "ARAM_InfernoTriggered"
+    ]
    }
   },
   "game:samira_20261017:592": {
@@ -20179,6 +20182,7 @@
     "enemyItems": 8,
     "enemyMagic": 0.5,
     "assumeAugs": [
+     "ARAM_InfernoTriggered",
      "TrustyWeapon"
     ]
    }
@@ -20285,6 +20289,7 @@
     "enemyItems": 16,
     "enemyMagic": 0.5,
     "assumeAugs": [
+     "ARAM_InfernoTriggered",
      "TrustyWeapon"
     ]
    }

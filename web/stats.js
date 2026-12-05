@@ -1195,7 +1195,11 @@
       const hitD = hit * dpsAdj(kind);  // 초당 피해 쪽은 길게 싸울 때 기준 (C9-A4)
       row.hit = hit;
       if (tr.type === "time") {
-        const sec = Math.max(tr.sec, e.cooldown || 0);
+        const sec0 = Math.max(tr.sec, e.cooldown || 0);
+        // 스킬을 쓰면 이 효과의 재사용 대기시간이 줄어드는 증강 (마법 흡수: 스킬 한 번에 3초).
+        //   기다리는 시간 t 동안 스킬을 t × 시전 빈도 번 쓰니 t = 원래 쿨 − 깎는 초 × 시전 빈도 × t,
+        //   즉 t = 원래 쿨 / (1 + 깎는 초 × 시전 빈도). 챔피언마다 시전 빈도가 달라 계산 엔진에서 푼다
+        const sec = e.cdRefund ? sec0 / (1 + e.cdRefund * out.castKinds.cast.rate) : sec0;
         // 한타 한 번(COMBO_WINDOW초) 안에 여러 번 도는 지속 효과(압력솥 화상·대지 피조물: 1초마다)는 그만큼 센다.
         // 간격이 한타보다 길면 1번 그대로 — 8초마다·80초마다 짜리는 예전과 값이 같다 (v0.1.96 Phase 5B 공통 계산 경로)
         out.augCombo += hit * Math.max(1, Math.floor(COMBO_WINDOW / sec));

@@ -1056,6 +1056,24 @@ def rule_effect_cooldowns(rules, aug_spells, out_augs, warn):
             warn.append(f"{aid}: effectCooldown 을 걸 반복 발동 효과가 없음")
 
 
+def rule_effect_cd_refund(rules, out_augs, warn):
+    """rules.json effectCdRefund: 스킬을 쓸 때마다 줄어드는 재사용 대기시간 (마법 흡수 'Casting an Ability reduces this
+    effect's cooldown by @TimeRefund@ seconds'). 실제로 몇 초가 되는지는 챔피언 시전 빈도에 달려 계산 엔진에서 푼다."""
+    by_id = {a["id"]: a for a in out_augs}
+    for aid, r in rules["augments"].items():
+        spec = r.get("effectCdRefund")
+        if not spec or aid not in by_id:
+            continue
+        hit = 0
+        for e in by_id[aid]["effects"]:
+            if (e.get("trigger") or {}).get("type") == "time":
+                e["cdRefund"] = spec["sec"]
+                e["trigger"]["cdFrom"] = f"스킬을 쓸 때마다 {spec['sec']:g}초 줄어듦"
+                hit += 1
+        if not hit:
+            warn.append(f"{aid}: effectCdRefund 를 걸 'N초마다' 효과가 없음")
+
+
 def rule_effect_crit_below(rules, aug_spells, out_augs, warn):
     """rules.json effectCritBelow: '체력이 X% 아래인 적에게는 치명타' 처럼 조건이 맞을 때만 일반 효과 대신 쓰는 치명타 버전 효과에
     조건 체력 비율(원본 값)을 붙인다 (e["critBelow"]). 계산은 일반 효과 + 조건 아래 몫 × (치명타 − 일반) (stats.js).
@@ -2064,6 +2082,7 @@ def main():
     rule_summoner_triggers(rules, aug_spells, out_augs, summoner_cds, rule_warn)  # 소환사 주문 간격
     rule_effect_counts(rules, aug_spells, out_augs, rule_warn)  # 발동 방식(effectTrigger)을 먼저 고치고
     rule_effect_cooldowns(rules, aug_spells, out_augs, rule_warn)  # 그 방식을 보고 쿨다운을 건다
+    rule_effect_cd_refund(rules, out_augs, rule_warn)  # 스킬을 쓰면 줄어드는 쿨
     rule_effect_crit_below(rules, aug_spells, out_augs, rule_warn)
     prune_target_hp_tags(rules, out_augs)
     # rules effectUptime: 조건이 맞을 때만 터지는 효과의 가동률 (아티스트 보호: 최대 사거리 75% 밖에서 쏜 공격만). 근거는 basis assume
