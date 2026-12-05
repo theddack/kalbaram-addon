@@ -127,7 +127,14 @@
         if (k === "rangedScale" || k === "_belowAt" || k === "_farMark" || k === "_needFeature") continue;
         const raw = typeof raw0 === "number" ? (rScale[k] != null ? raw0 * rScale[k] : raw0) * below * far : raw0;
         // needsItem: 그 아이템을 가졌을 때만 터지는 증강 효과 (폭풍 쇄도 업그레이드: 폭풍 쇄도의 질풍이 폭발)
-        if (k === "_effects") { effects.push(...raw.filter((e) => !e.needsItem || items.some((it) => it.name === e.needsItem))); continue; }
+        // needsMana: 마나를 써야 나오는 효과 (푸른 방어막 '사용한 마나의 200~450%').
+        // 마나가 자원이 아닌 챔피언은 쓸 마나가 없어 0 이다 — 고치기 전에는 가렌·카타리나·리븐도 보호막 800 을 받아
+        // 버티는 힘이 26% 부풀었다 (v0.1.96 P5). 최대 마나 비례 효과(정신 변환 등)와는 다른 칸이다
+        if (k === "_effects") {
+          effects.push(...raw.filter((e) => (!e.needsItem || items.some((it) => it.name === e.needsItem))
+            && (!e.needsMana || champ.partype === "마나")));
+          continue;
+        }
         // C9-A3: 중첩형 저항 감소는 숫자가 아니라 '쌓이는 방식' 으로 적는다 ({stat, perStack, maxStacks, dur, on}).
         // 쌓는 속도는 챔피언의 공격 속도·스킬 빈도라 여기서는 풀지 않고 모아만 둔다 (metrics 에서 shredExpect 로 푼다).
         if (k === "_shred") { (conv._shreds || (conv._shreds = [])).push(...(Array.isArray(raw) ? raw : [raw])); continue; }

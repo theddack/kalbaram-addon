@@ -1,10 +1,10 @@
 {
  "dataVersion": "16.23.8418428+branch.releases-16-23.content.release",
  "version": "16.23.1",
- "builtAt": "2026-11-26 11:48",
+ "builtAt": "2026-12-05 22:31",
  "engine": {
-  "app": "0.1.95",
-  "assumptions": "40ac3659ba"
+  "app": "0.1.96-dev1",
+  "assumptions": "a46e599941"
  },
  "scenes": {
   "solo:Garen": {
@@ -14953,8 +14953,8 @@
      "BrassBlast:S",
      "Salvation:S",
      "Upgrade_Stormsurge:S",
-     "HeavyIsTheCrown:S",
-     "DarkWind:S"
+     "ARAM_SearingDawn:S",
+     "HeavyIsTheCrown:S"
     ],
     "2": [
      "ARAM_BladeWaltz:S",
@@ -15228,9 +15228,9 @@
     "1": [
      "BrassBlast:S",
      "Salvation:S",
+     "ARAM_SearingDawn:S",
      "Upgrade_Stormsurge:S",
-     "DarkWind:S",
-     "Recoil:S"
+     "DarkWind:S"
     ],
     "2": [
      "ARAM_BladeWaltz:S",
@@ -16337,10 +16337,10 @@
     ],
     "1": [
      "BrassBlast:S",
+     "ARAM_SearingDawn:S",
      "Salvation:S",
      "PinballSnowball:S",
-     "DarkWind:S",
-     "Upgrade_Stormsurge:S"
+     "DarkWind:S"
     ],
     "2": [
      "ARAM_BladeWaltz:S",
@@ -17445,9 +17445,9 @@
     "1": [
      "ChainReaction:S",
      "PinballSnowball:S",
+     "ARAM_SearingDawn:S",
      "BrassBlast:S",
-     "Salvation:S",
-     "DarkWind:S"
+     "Salvation:S"
     ],
     "2": [
      "ARAM_ClownCollege:S",
