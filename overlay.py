@@ -275,7 +275,7 @@ def layout(payload, w, h):
             # 죽어 있을 때 = 칼바람에서 아이템을 사는 때. 간단히: 다음 구매·지금 살 것 / 보통: 거기에 가장 중요한 적 대응 1줄.
             # 첫 줄만 보이던 v0.1.49 는 '지금 살 것'까지 빠지고 다음 구매가 잘려 '나오다 마는' 상자였다 (2026-10-19 퀸 판).
             # 짧게 보여 줄 땐 상자도 글자에 맞춰 작게 (compact: 큰 상자 크기를 기억해 두지 않는다, 2026-10-19 사용자 지적)
-            lines = [l for l in hud if l.startswith(("다음 구매: ", "💰", "✅"))][:2] or hud[:1]
+            lines = [l for l in hud if l.startswith(("다음 구매", "💰", "✅"))][:2] or hud[:1]
             if mode == "auto":
                 tips = [l for l in hud if "→" in l and not l.startswith(("다음 구매", "💰", "✅", "🔁"))]
                 tip = next((l for k in DEAD_ADVICE for l in tips if k in l.split("→", 1)[1]), None)
@@ -303,7 +303,7 @@ def hud_fit(lines, detail=False):
     for line in lines[:HUD_MAX_LINES]:
         line = str(line)
         # 살 아이템이 들어 있는 조언 줄(→)은 자르지 않고 줄을 바꾼다 (이름이 '도미닉 경의 인사 또는 세릴…'로 잘렸다, 피드백 #20)
-        keep = len(line) <= HUD_MAX_CHARS or line.startswith("다음 구매: ") or "→" in line
+        keep = len(line) <= HUD_MAX_CHARS or line.startswith("다음 구매") or "→" in line
         out.append(line if keep else line[:HUD_MAX_CHARS - 1] + "…")
     return out
 
@@ -370,9 +370,10 @@ def hud_lines(lines):
     (작은 글자로 한 줄에 몰아 쓰면 줄이 꺾여 어디서 끊기는지 읽기 어려웠다, 2026-10-19 지적)"""
     out = []
     for line in lines:
-        if line.startswith("다음 구매: "):
+        if line.startswith("다음 구매"):
             out.append(("다음 구매", True))
-            out += [(f"{i}. {n}", False) for i, n in enumerate(line[len("다음 구매: "):].split(" > "), 1)]
+            # '다음 구매:' 뒤를 아이템마다 한 줄로. 머리글은 '다음 구매(증강 반영 전):' 처럼 길어질 수 있다 (v0.1.96 P5)
+            out += [(f"{i}. {n}", False) for i, n in enumerate(line.split(": ", 1)[-1].split(" > "), 1)]
         else:
             out.append((line, line.startswith(("💰", "✅"))))
     return out

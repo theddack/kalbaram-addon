@@ -1689,6 +1689,28 @@ test("카드를 누르면 게임 화면 카드 팁을 바로 지운다 (애드�
   assert.deepEqual(p.errors, []);
 });
 
+test("선택이 확정되기 전 아이템 추천은 '증강 반영 전'이라고 밝힌다 (v0.1.96 P5)", async () => {
+  // 팁은 클릭 그 순간 사라지는데 아이템 추천은 선택 확정 뒤에야 바뀐다 (15판 기록: 클릭 → 추천 가운데 2.5초·최대 11.8초).
+  // 그 사이 옛 증강 기준 추천을 '새 추천'으로 잘못 읽지 않게 머리글에만 밝힌다. 줄을 더하지 않아 상자 높이는 그대로다
+  const p = await loadPage({ simple: true });
+  const sent = [];
+  p.w.pywebview = { api: { set_overlay: (x) => sent.push(x) } };
+  p.w.applyLive({ enabled: true, inGame: true, champion: "Poppy", level: 6, items: ["3084"], gold: 900, aug: { shop: true } });
+  const offers = ["강타자", "점액 천지", "탱크 엔진"];
+  const buyLine = (h) => (h || []).find((l) => l.startsWith("다음 구매"));
+  p.w.applyAug({ offers, seq: 1, picked: null, pickSeq: 0, clicked: false });
+  const before = buyLine(sent.at(-1).hud);
+  assert.ok(before && before.startsWith("다음 구매: "), `평소엔 그대로: ${before}`);
+  p.w.applyAug({ offers, seq: 1, picked: null, pickSeq: 0, clicked: true });
+  const during = buyLine(sent.at(-1).hud);
+  assert.ok(during && during.startsWith("다음 구매(증강 반영 전): "), `확정 전에는 밝힌다: ${during}`);
+  assert.equal(sent.at(-1).hud.length, sent.at(-2).hud.length, "줄 수는 그대로 (상자 높이가 안 흔들린다)");
+  p.w.applyAug({ offers: null, seq: 1, picked: "강타자", pickedFrom: offers, pickSeq: 1, clicked: true });
+  const after = buyLine(sent.at(-1).hud);
+  assert.ok(!after || after.startsWith("다음 구매: "), `확정되면 뗀다: ${after}`);
+  assert.deepEqual(p.errors, []);
+});
+
 test("클릭으로 짐작한 고른 증강을 실제 능력치로 바로잡는다 (라이즈 판)", async () => {
   // 2026-11-01 라이즈 판: 보석 건틀릿(치명타 29%)을 골랐는데 클릭이 가운데 카드로 잡혀 죽음의 춤으로 계산했다.
   // 실제 치명타 29% 가 계산 0% 와 계속 달랐다 → 같은 선택지 중 모든 능력치가 맞는 하나(보석 건틀릿)로 바꾼다

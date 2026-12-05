@@ -1757,7 +1757,7 @@ function sendOverlay(src) {
       : sw0.review ? `✅ 6칸 완성 · 적 대응(${sw0.why})은 ${sw0.buy.name} · 지금 빌드도 잘 맞아 바꿀지는 선택`
       : `✅ 6칸 완성 · ${sw0.why ? `적 대응(${sw0.why})으로 바꾸면 좋아요` : "바꾸면 더 좋아요"}: ${sw0.sell.name} → ${sw0.buy.name}`);
   } else {
-    if (next.length) hud.push("다음 구매: " + next.join(" > "));
+    if (next.length) hud.push((state.augPending ? "다음 구매(증강 반영 전): " : "다음 구매: ") + next.join(" > "));
     if (state.nextChange) hud.push(state.nextChange);
     if (state.buyNowText) hud.push("💰 " + state.buyNowText);
   }
@@ -2428,10 +2428,16 @@ function applyAug(A) {
     state.offersClosed = true;
     offersOnly = true;
   }
+  // 누른 것이 아직 '무엇을 골랐나'로 확정되기 전: 아이템 추천은 그 전 증강 기준이다.
+  // 15판 기록으로 재 보면 클릭 → 아이템 추천까지 가운데 2.5초 · 평균 3.8초 · 최대 11.8초가 걸린다.
+  // 팁은 바로 사라지니 그 사이 추천을 '새 증강 기준'으로 잘못 읽기 쉬워서, 그 줄에 '증강 반영 전'을 붙인다.
+  // 줄을 더하지 않고 있는 줄 앞에만 붙여서 상자 줄 수·높이는 그대로다 (v0.1.96 P5)
+  state.augPending = !!A.clicked;
   augOpen = !!A.offers;
   let unreadSlot = null;  // 누른 칸은 아는데 이름을 못 읽은 칸 (안내 문구에 쓴다)
   if (A.pickSeq && A.pickSeq !== augPickSeq) {
     augPickSeq = A.pickSeq;
+    state.augPending = false;  // 무엇을 골랐는지 정해졌다 → 아이템 추천이 새 증강 기준으로 다시 나온다
     const a = byName(A.picked);
     if (a) {
       // 증강 칸 그림으로 확인했더니 클릭으로 짐작한 것과 달랐다 → 짐작한 것을 빼고 바꾼다
