@@ -131,7 +131,7 @@
         // 마나가 자원이 아닌 챔피언은 쓸 마나가 없어 0 이다 — 고치기 전에는 가렌·카타리나·리븐도 보호막 800 을 받아
         // 버티는 힘이 26% 부풀었다 (v0.1.96 P5). 최대 마나 비례 효과(정신 변환 등)와는 다른 칸이다
         if (k === "_effects") {
-          effects.push(...raw.filter((e) => (!e.needsItem || items.some((it) => it.name === e.needsItem))
+          effects.push(...raw.filter((e) => (!e.needsItem || [].concat(e.needsItem).some((n) => items.some((it) => it.name === n)))
             && (!e.needsMana || champ.partype === "마나")));
           continue;
         }

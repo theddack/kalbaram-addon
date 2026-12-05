@@ -994,7 +994,7 @@ def rule_effects(rules, aug_spells, out_augs, warn):
                 fx["needsAuto"] = True
             if spec.get("needsItem"):  # 그 아이템이 있어야 터지는 효과 (업그레이드 증강)
                 fx["needsItem"] = spec["needsItem"]
-            for k in ("sec", "hits"):  # 아군 강화 효과의 지속시간·발동 횟수 (바람전달자의 축복: 3초)
+            for k in ("sec", "hits", "cooldown"):  # 아군 강화 지속시간·발동 횟수(바람전달자의 축복 3초) · 재사용 대기시간(광휘의 검 업그레이드: 주문 검 1.5초)
                 if spec.get(k) is not None:
                     fx[k] = spec[k]
             if spec.get("needsMana"):  # 마나를 써야 나오는 효과 (푸른 방어막: '사용한 마나의 200~450%')
