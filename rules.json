@@ -560,6 +560,40 @@
       },
       "_why": "2026-12-05 v0.1.96 P5 Phase 5B: trigger 가 once 라 한타에 한 번만 셌다"
     },
+    "PressureCooker": {
+      "effects": [
+        {
+          "calc": "BleedDamageTooltip",
+          "kind": "magic",
+          "times": 2,
+          "trigger": {
+            "type": "time",
+            "sec": 1
+          },
+          "from": "매초 화상을 건다 (원본 영문 'Every second, apply an infinitely stacking Burn … dealing @BleedDamageTooltip@ magic damage per second for @BleedDuration@ seconds')"
+        }
+      ],
+      "basis": {
+        "calc": "화상이 계산에 아예 빠져 있었다 (효과 0개). 원본 영문 설명대로 1초마다 한 번씩 걸고, 한 겹이 초당 BleedDamageTooltip(= 내 최대 체력 1% × 0.5 = 0.5%) 마법 피해를 BleedDuration 2초 동안 준다. 1초마다 걸고 2초를 가므로 겹은 늘 2장 — times 2 로 초당 내 최대 체력의 1%. 한국어 설명에는 '매초'가 빠져 있어 영문 원문을 썼다",
+        "assume": [
+          {
+            "what": "퀘스트 1단계 수치(×0.5)로 센다",
+            "why": "퀘스트를 깨면 범위가 넓어지고 2단계 보상은 거는 속도가 두 배(×2)예요. 어디까지 깨는지는 판마다 달라서 가장 낮은 단계로 둬요 — 낮게 잡힌 값이에요",
+            "noData": true
+          },
+          {
+            "what": "상대가 늘 화상 범위(1단계 300) 안에 있다",
+            "why": "범위를 벗어난 시간은 원본에 없어요. 근접 챔피언에는 맞고 원거리 챔피언에는 높게 잡힌 쪽이에요",
+            "noData": true
+          },
+          {
+            "what": "흡혈(BurnVamp 5%)은 안 셌다",
+            "why": "화상 피해의 5%를 회복하지만 버티는 힘 계산에 넣을 자리가 아직 없어요 — 낮게 잡힌 쪽이에요",
+            "noData": false
+          }
+        ]
+      }
+    },
     "PinballSnowball": {
       "summonerTrigger": {
         "spell": "Mark",
