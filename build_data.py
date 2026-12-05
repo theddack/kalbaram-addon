@@ -955,14 +955,19 @@ def rule_effects(rules, aug_spells, out_augs, warn):
                 fx["needsAuto"] = True
             if spec.get("needsItem"):  # 그 아이템이 있어야 터지는 효과 (업그레이드 증강)
                 fx["needsItem"] = spec["needsItem"]
+            if spec.get("needsMana"):  # 마나를 써야 나오는 효과 (푸른 방어막: '사용한 마나의 200~450%')
+                fx["needsMana"] = True
             if spec.get("rangedScale") is not None:  # 원거리 챔피언은 값이 다른 효과 (해악의 숫자 3: 근접 6% · 원거리 3%, 위키)
                 fx["rangedScale"] = spec["rangedScale"]
             else:
                 apply_ranged_scale([fx], aug_spells[aid])
             # 설명에서 자동으로 뽑은 같은 효과(같은 계산식 이름·같은 발동 방식)가 있으면 규칙 것으로 바꾼다 (두 번 세지 않게).
             # 2026-11-14 간지럼 괴물: 적중 시 마법 피해 5~50 이 자동 추출 + 규칙으로 두 번 들어가 적중 피해가 2배였다 (전체 검증 P4)
+            # 2026-12-05 v0.1.96 P5: 발동 방식까지 같아야 바꾸게 돼 있어, 규칙이 '발동 방식을 고치려고' 쓴 경우
+            # (타오르는 새벽: once -> cast) 옛 효과가 남아 피해를 두 번 셌다. 같은 계산식 이름이면 발동 방식이
+            # 달라도 규칙 것이 이긴다. 규칙이 직접 넣은 것(added)끼리는 서로 지우지 않는다 (한 규칙에 onhit+cast 둘 다 쓰는 자리가 있다)
             by_id[aid]["effects"] = [x for x in by_id[aid]["effects"] if any(x is y for y in added)
-                                     or not (x.get("name") == fx["name"] and (x.get("trigger") or {}).get("type") == trig["type"])]
+                                     or x.get("name") != fx["name"]]
             by_id[aid]["effects"].append(fx)
             added.append(fx)
 
@@ -1417,6 +1422,10 @@ def configure(out=None, cache=None, refresh=None):
 
 
 def main():
+    # rules.json 은 챔피언 모드 능력치(mode)부터 증강·아이템 규칙까지 이 함수 곳곳에서 쓴다 → 맨 앞에서 한 번만 읽는다.
+    # 2026-12-03 ~ 12-05: 아래 modeStats 가 rules 를 먼저 쓰는데 읽기는 한참 뒤였다 → UnboundLocalError 로
+    # build_data.py 가 끝까지 못 돌았고, 근접 +15 방어력·마법 저항력(Phase 6 P0)이 web/data.json 에 못 들어갔다
+    rules = json.loads((ROOT / "rules.json").read_text(encoding="utf-8"))
     CACHE.mkdir(parents=True, exist_ok=True)
     for d in ("champion", "item", "augment"):
         (ICONS / d).mkdir(parents=True, exist_ok=True)
@@ -1981,7 +1990,6 @@ def main():
         a["icon"] = any((ICONS / "augment" / f"{a['id']}.{x}").exists() for x in ("png", "webp"))
         del a["_icon"], a["_cdragon"]
 
-    rules = json.loads((ROOT / "rules.json").read_text(encoding="utf-8"))
     aug_ids = {a["id"] for a in out_augs}
     item_names = {i["name"] for i in out_items}
     # 사용 효과가 있는 완성 아이템 (아이템 가속 증강 → items). 패치로 아이템이 바뀌어도 빌드할 때마다 다시 채운다
