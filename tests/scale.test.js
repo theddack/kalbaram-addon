@@ -106,6 +106,39 @@ test("아군 강화 아이템: 세는 시간이 설명 지속시간을 넘지 �
     "분류만 아군 지원인 챔피언(아군 공격 속도 버프뿐)은 향로를 못 터뜨린다");
 });
 
+// Phase 5B 공통 계산 구조 (v0.1.96 P5). 훑는 도구는 tools/aug_interact.js — 여기엔 '깨지면 계산이 틀리는 것'만 둔다
+test("증강 규칙의 구조: 없는 아이템을 가리키지 않고, 서로 지우는 능력치 변환은 화면이 충돌로 알린다", () => {
+  const d = require(path.join(WEB, "data.json"));
+  const rules = d.rules.augments || {};
+  const names = new Set([...d.items.map((i) => i.name), ...Object.values(d.parts || {}).map((p) => p.name)]);
+  const badItems = [];
+  for (const [id, r] of Object.entries(rules)) {
+    for (const k of ["items", "itemsAll", "itemsActive"]) {
+      for (const n of (Array.isArray(r[k]) ? r[k] : [])) if (!names.has(n)) badItems.push(`${id}.${k}: ${n}`);
+    }
+    for (const [f, t] of Object.entries(r.convert || {})) {
+      assert.notEqual((r.convert || {})[t], f, `${id}: 한 증강 안에서 ${f}↔${t} 변환이 서로를 지운다`);
+    }
+  }
+  assert.deepEqual(badItems, [], "증강 규칙이 가리키는 아이템 이름은 다 있어야 한다");
+  // 증강 둘의 변환이 서로를 지우는 짝은 화면이 '충돌'로 알려야 한다 (적응형 능력치 AD→AP + 마법사 AP→AD)
+  const conv = Object.entries(rules).filter(([, r]) => r.convert && Object.keys(r.convert).length);
+  let pairs = 0;
+  for (let i = 0; i < conv.length; i++) {
+    for (let j = i + 1; j < conv.length; j++) {
+      for (const [f, t] of Object.entries(conv[i][1].convert)) {
+        if (conv[j][1].convert[t] !== f) continue;
+        pairs++;
+        const A = d.augments.find((a) => a.id === conv[i][0]), B = d.augments.find((a) => a.id === conv[j][0]);
+        if (!A || !B) continue;
+        assert.ok(S.ruleConflict(A, [B], d.rules), `${A.name} + ${B.name}: 서로를 지우는데 충돌 알림이 없다`);
+        assert.ok(S.ruleConflict(B, [A], d.rules), `${B.name} + ${A.name}: 반대 방향도 알려야 한다`);
+      }
+    }
+  }
+  assert.ok(pairs >= 1, "서로 지우는 변환 짝을 적어도 하나는 보고 있다");
+});
+
 // v0.1.93 P3 E2: 데이터의 회복·보호막 특성(build_data.py ally_healshield_trait)이 엔진 계산으로 센 값과 같다
 test("아군 지원 챔피언 회복·보호막 특성 = 지원 수치가 나오는 스킬·패시브 수 × 0.4 (데이터 = 엔진 계산)", () => {
   const d = require(path.join(WEB, "data.json"));
