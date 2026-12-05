@@ -1166,6 +1166,19 @@ class AugOcr(unittest.TestCase):
         self.assertFalse(t.state["clicked"], "새로고침 = 아직 고르는 중")
         self.assertEqual(t._click, 1, "그 전 클릭은 그대로 (기존 규칙)")
 
+    def test_waiting_gets_shorter_after_a_sure_click_without_loosening_the_check(self):
+        """확실히 누른 뒤에는 다음 읽기까지 짧게 쉰다. 닫힘 판정 기준(연속 2번 못 읽기)은 그대로다 (v0.1.96 P5)"""
+        self.assertLess(self.o.CLICK_FAST, self.o.INTERVAL, "누른 뒤가 평소보다 짧아야 한다")
+        self.assertEqual(self.o.Tracker.CLOSE_AFTER, 2, "판정 기준은 안 바뀐다")
+        t = self.o.Tracker()
+        t.feed(["치명적 리듬", "영혼 흡수", "화염 낙인"])
+        t.click(1)
+        self.assertTrue(t.state["clicked"], "누른 뒤에는 빠른 주기 조건이 켜진다")
+        t.feed(None)
+        self.assertIsNone(t.state["picked"], "한 번 못 읽은 것으로는 아직 안 정한다")
+        t.feed(None)
+        self.assertEqual(t.state["picked"], "영혼 흡수", "두 번 연속 못 읽어야 정한다 — 기준 그대로")
+
     def test_unsure_click_does_not_hide_the_card_tip(self):
         """카드 자리가 아닌 곳을 눌렀을 때(짐작·새로고침 줄)는 팁을 지우지 않는다 — 아직 고르는 중일 수 있다"""
         t = self.o.Tracker()
