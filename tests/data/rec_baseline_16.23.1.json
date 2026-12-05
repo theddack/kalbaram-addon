@@ -1,7 +1,7 @@
 {
  "dataVersion": "16.23.8418428+branch.releases-16-23.content.release",
  "version": "16.23.1",
- "builtAt": "2026-12-06 01:33",
+ "builtAt": "2026-12-06 01:42",
  "engine": {
   "app": "0.1.96-dev2",
   "assumptions": "7ca0dca7dc"
@@ -20577,7 +20577,8 @@
     "enemyItems": 14,
     "enemyMagic": 0.4,
     "assumeAugs": [
-     "ARAM_Juiced"
+     "ARAM_Juiced",
+     "ARAM_InfernalSoul"
     ]
    }
   },
@@ -20685,7 +20686,8 @@
     "enemyItems": 20,
     "enemyMagic": 0.5,
     "assumeAugs": [
-     "ARAM_Juiced"
+     "ARAM_Juiced",
+     "ARAM_InfernalSoul"
     ]
    }
   },
