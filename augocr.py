@@ -380,6 +380,7 @@ class Tracker:
     """한 번 읽을 때마다 결과를 넣으면, 선택지·고른 증강을 정리해 state 로 내보낸다"""
 
     CLOSE_AFTER = 2  # 연속으로 이만큼 못 읽으면 선택 화면이 닫힌 걸로
+    TIP_BACK = 2.0   # 초. 눌렀는데도 선택 화면이 이만큼 그대로면 카드 팁을 도로 보여 준다 (v0.1.96 P5)
     PARTIAL_HOLD = 25  # 초. 잘린 이름만 보여도 열린 걸로 보는 최대 시간 (게임 중 비슷한 글자로 안 닫히는 일 없게)
     # 초. 카드를 안 누르고 닫혔으면 이만큼 기다렸다가 '못 정함'으로 (선택 화면을 잠깐 내렸다 다시 띄우는 경우.
     # 2026-10-17 우르곳 판: 첫 선택 화면이 8초 만에 사라졌다가 2초 뒤 같은 선택지로 다시 떠서 '못 정함'을 먼저 알렸다)
@@ -393,6 +394,7 @@ class Tracker:
         self._reroll_wait = set()  # 새로고침 버튼을 누른 칸: 새 이름을 읽기 전엔 옛 이름(평가)을 남기지 않는다
         self._reroll_old = {}  # 칸 → (새로고침 전 이름, 누른 시각)
         self._click = None  # 이번 선택 화면에서 처음 클릭한 카드 칸
+        self._clicked_at = None  # 그 클릭 시각 (카드 팁을 도로 보여 줄지 재는 데만 쓴다)
         self._guess = None  # 위치를 짐작한 클릭의 칸 (확실한 클릭이 없을 때만 씀)
         self._weak = None  # 가장 약한 근거: 누른 자리가 카드 아래 새로고침 줄이고 손만 카드 쪽으로 옮긴 클릭
         #                    (이번 선택 화면에 다른 클릭이 하나도 없을 때만 쓴다)
@@ -432,6 +434,7 @@ class Tracker:
             return
         if sure:
             self._click = slot
+            self._clicked_at = time.time()
             # 카드를 누른 그 순간 게임 화면 카드 팁을 지우라고 알린다. 실제 플레이 15판에서 누른 뒤 팁이 사라지기까지
             # 평균 2.3초, 최대 10.1초 걸렸는데 그 시간의 대부분(평균 1.7~2.0초)이 '선택 화면이 닫혔나'를 다시 보는
             # 주기를 기다린 것이었다 (화면 잡기 느림 0.2~0.3초 · 추천 다시 계산 0.1~0.4초). 고른 것을 정하는 길은 그대로다
@@ -456,6 +459,8 @@ class Tracker:
         self._reroll_wait.add(slot)
         rr = list(self.state.get("rerolled") or [False] * 3)
         rr[slot] = True
+        if self.state.get("clicked"):
+            self.state = {**self.state, "clicked": False}  # 새로고침 = 아직 고르는 중 → 카드 팁을 바로 되돌린다
         if self._last[slot] is not None:
             self._reroll_old[slot] = (self._last[slot], time.time())
             self._last = [None if i == slot else n for i, n in enumerate(self._last)]
@@ -508,6 +513,10 @@ class Tracker:
         if offers3:
             self._full_at = now
             self._miss = 0
+            # 눌렀는데도 선택 화면이 이만큼 지나도록 그대로 읽히면 = 그 클릭으로는 안 골라졌다 (새로고침·빗나간 클릭·인식 실패).
+            # 카드 팁을 도로 보여 준다. 팁을 지우는 것만 되돌리고 '무엇을 눌렀나'(_click)는 그대로 둔다 — 선택 확정 쪽은 안 건드린다
+            if self.state.get("clicked") and now - (self._clicked_at or 0) >= self.TIP_BACK:
+                self.state = {**self.state, "clicked": False}
             if pos and pos != self.state.get("pos"):
                 self.state = {**self.state, "pos": pos}
             rerolling = any(offers3[i] is None for i in self._reroll_wait)

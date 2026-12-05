@@ -1136,6 +1136,36 @@ class AugOcr(unittest.TestCase):
         t.feed(["궁극의 반복", "불여우", "쌍둥이 불꽃"])
         self.assertFalse(t.state["clicked"], "새 선택 화면: 카드 팁을 다시 보여 준다")
 
+    def test_card_tip_comes_back_when_the_pick_did_not_take(self):
+        """눌렀는데도 선택 화면이 그대로면 카드 팁을 도로 보여 준다 (빗나간 클릭·인식 실패).
+        팁을 지우는 것만 되돌리고 '무엇을 눌렀나'는 그대로 둔다 (v0.1.96 P5)"""
+        import time as _t
+        t = self.o.Tracker()
+        offers = ["치명적 리듬", "영혼 흡수", "화염 낙인"]
+        t.feed(offers)
+        t.click(1)
+        self.assertTrue(t.state["clicked"])
+        t.feed(offers)
+        self.assertTrue(t.state["clicked"], "바로 다음 화면까지는 지운 채로 (보통은 여기서 닫힌다)")
+        t._clicked_at = _t.time() - t.TIP_BACK - 0.1   # TIP_BACK 만큼 지났는데도 화면이 그대로
+        t.feed(offers)
+        self.assertFalse(t.state["clicked"], "팁을 도로 보여 준다")
+        self.assertEqual(t._click, 1, "무엇을 눌렀는지는 그대로 (선택 확정 쪽은 안 건드린다)")
+        # 그러고 나서 화면이 닫히면 고른 것은 원래대로 정해진다
+        t.feed(None)
+        t.feed(None)
+        self.assertEqual(t.state["picked"], "영혼 흡수")
+
+    def test_card_tip_comes_back_right_away_on_reroll(self):
+        """새로고침을 누르면 아직 고르는 중이니 카드 팁을 바로 되돌린다"""
+        t = self.o.Tracker()
+        t.feed(["궁극의 반복", "불여우", "쌍둥이 불꽃"])
+        t.click(1)
+        self.assertTrue(t.state["clicked"])
+        t.reroll(2)
+        self.assertFalse(t.state["clicked"], "새로고침 = 아직 고르는 중")
+        self.assertEqual(t._click, 1, "그 전 클릭은 그대로 (기존 규칙)")
+
     def test_unsure_click_does_not_hide_the_card_tip(self):
         """카드 자리가 아닌 곳을 눌렀을 때(짐작·새로고침 줄)는 팁을 지우지 않는다 — 아직 고르는 중일 수 있다"""
         t = self.o.Tracker()
