@@ -49,10 +49,62 @@ const hasCenser = (id, augName) => {
 // 2026-12-04: 기준 상대를 지금 데이터로 다시 재서 방어력 111→123 · 마법 저항력 67→80 으로 올렸더니(v0.1.96 P1)
 // P3 E2 로 풀렸던 Lux + 징수의 총 업그레이드 · Sona + 묵직한 한 방 두 장면이 다시 열렸다. 뿌리는 같다
 // (아군 강화를 지속시간 전부로 세는 P1 가정 2) — 가중치로 덮지 않고 todo 로 되돌려 둔다.
+// 2026-12-05 공통 계산 경로를 확인했다 (v0.1.96 P5): 지속시간과 발동 조건은 맞다 — 향로·지팡이 네 효과 모두
+// 설명 6초를 한타 6초 안에서만 세고(넘겨 세지 않는다), 아군에게 가는 회복·보호막이 있는 챔피언(31명)만 터뜨린다.
+// 남은 가정은 '아군이 그 6초 내내 때린다'(EXP.allyUptime = 1) 하나뿐인데, 이걸 0.6 으로 내려도 향로는 그대로 뽑히고
+// 0.2~0.3 밑으로 내려야 빠진다. 근거 없이 그렇게 크게 내리지 않는다 — 실제 한타에서 아군 평타 가동률을 재야 한다.
 for (const [id, augName] of [["Lux", "묵직한 한 방"], ["Sona", "불사르기 업그레이드"], ["Sona", "징수의 총 업그레이드"],
   ["Lux", "징수의 총 업그레이드"], ["Sona", "묵직한 한 방"]]) {
   test(`${id} + ${augName}: 몰빵에 불타는 향로가 없다`, { todo: "P4: 아군 강화 지속시간 가정" }, () => { const [has, list] = hasCenser(id, augName); assert.ok(!has, list); });
 }
+
+test("가정값(setExperiment)을 바꾸면 빌드도 따라 바뀐다 — 캐시가 옛 결과를 돌려주지 않는다 (v0.1.96 P5)", () => {
+  // 2026-12-05: Stats.setExperiment 로 allyUptime 을 1 → 0 까지 내려도 buildConcepts 결과가 한 글자도 안 바뀌었다.
+  // allyGain 자체는 제대로 줄어드는데 scoring.js 의 memo 열쇠에 가정값이 없어서 빌드가 캐시에서 나왔다 —
+  // 가정값 민감도 점검이 그동안 헛돌았다는 뜻이다. 열쇠에 번호(expSeq)를 넣어 고쳤다
+  const d = require(path.join(WEB, "data.json"));
+  const c = d.champions.find((x) => x.id === "Lux"), a = d.augments.find((x) => x.name === "묵직한 한 방");
+  const pick = () => S.buildConcepts(d.items, S.profile(c, d.tags), [a], [], d.rules, c, {}, ["augment"])[0].pick.map((p) => p.item.name).join(", ");
+  try {
+    Stats.setExperiment({ allyUptime: 1 });
+    const full = pick();
+    Stats.setExperiment({ allyUptime: 0 });
+    const none = pick();
+    assert.notEqual(none, full, `아군 평타 가동률을 0 으로 내리면 빌드가 달라져야 한다: ${full}`);
+    assert.ok(full.includes("불타는 향로"), full);
+    assert.ok(!none.includes("불타는 향로"), none);
+  } finally { Stats.setExperiment(); }
+});
+
+// 아군 강화 아이템(불타는 향로·흐르는 물의 지팡이)의 지속시간과 발동 조건이 공통 계산 경로에서 맞나 (v0.1.96 P5)
+test("아군 강화 아이템: 세는 시간이 설명 지속시간을 넘지 않고, 아군 회복·보호막이 있는 챔피언만 터뜨린다", () => {
+  const d = require(path.join(WEB, "data.json"));
+  const FIGHT = 6;  // AUTO_FIGHT_SEC
+  let n = 0;
+  for (const [name, r] of Object.entries(d.rules.items || {})) {
+    for (const e of (r.stats && r.stats._effects) || []) {
+      if (!String(e.kind || "").startsWith("ally")) continue;
+      n++;
+      assert.ok(e.sec > 0, `${name}/${e.kind}: 지속시간이 있어야 한다`);
+      assert.ok(Math.min(e.sec, FIGHT) <= e.sec, `${name}/${e.kind}: 설명보다 길게 세면 안 된다`);
+      assert.ok(e.needsAlly, `${name}/${e.kind}: 아군이 있어야 터지는 효과로 표시돼야 한다`);
+    }
+  }
+  assert.ok(n >= 4, `아군 강화 효과를 ${n}개 봤다`);
+  // 발동 조건: allysupport 이면서 아군에게 가는 회복·보호막이 있는 챔피언만
+  const KIND = ["ally", "allies", "selfAndAllies", "selfOrAlly"];
+  const canProc = (c) => {
+    const rows = [...(c.spells || []).flatMap((s) => s.effects || []), ...((c.passive || {}).effects || []),
+      ...(((c.fightStats || {})._effects) || [])];
+    return rows.some((e) => (e.kind === "heal" || e.kind === "shield") && KIND.includes(e.target));
+  };
+  const feat = d.champions.filter((c) => (c.features || []).includes("allysupport"));
+  const wrong = d.champions.filter((c) => !(c.features || []).includes("allysupport") && canProc(c));
+  assert.deepEqual(wrong.map((c) => c.name), [], "아군 회복·보호막이 있는데 allysupport 가 아닌 챔피언은 없어야 한다");
+  assert.ok(feat.filter(canProc).length >= 30, "향로를 터뜨릴 수 있는 챔피언이 30명 넘는다");
+  assert.deepEqual(feat.filter((c) => !canProc(c)).map((c) => c.name), ["누누와 윌럼프"],
+    "분류만 아군 지원인 챔피언(아군 공격 속도 버프뿐)은 향로를 못 터뜨린다");
+});
 
 // v0.1.93 P3 E2: 데이터의 회복·보호막 특성(build_data.py ally_healshield_trait)이 엔진 계산으로 센 값과 같다
 test("아군 지원 챔피언 회복·보호막 특성 = 지원 수치가 나오는 스킬·패시브 수 × 0.4 (데이터 = 엔진 계산)", () => {

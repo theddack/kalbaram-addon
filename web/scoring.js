@@ -1311,7 +1311,9 @@
       Boolean(champ && champ.officialItems), champ && champ.similarItems ? champ.similarItems.from.join() : null, ids(chosen), ids(fixed),
       w, statOpts, extra, objId(rules), [T.ARMOR, T.MR, T.HP, T.BONUS_HP, T.HEAL],
       // 아군도 열쇠에 (C9-B): 저항 감소 점수에 아군의 피해 유형·관통·이미 들고 있는 감소가 들어간다
-      (typeof Stats !== "undefined" && Stats.allyKey && Stats.allyKey()) || ""]);
+      (typeof Stats !== "undefined" && Stats.allyKey && Stats.allyKey()) || "",
+      // 가정값(setExperiment) 번호도 열쇠에: 없으면 민감도 점검이 바뀐 가정이 아니라 캐시를 읽는다 (v0.1.96 P5)
+      (typeof Stats !== "undefined" && Stats.expSeq && Stats.expSeq()) || 0]);
   }
   let memoHit = 0, memoMiss = 0;  // 적중률 확인용 (게임 중 성능 점검·테스트에서만 읽는다)
   function remember(key, fn) {

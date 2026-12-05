@@ -695,7 +695,12 @@
   //   allyUptime  아군 강화가 실제로 쓰이는 비율 (아군이 그 시간 동안 때리고 있을 비율). 기본 1 = 한타 내내 때린다는 지금 가정
   const EXP_DEFAULT = { autoUptime: 1, fightSec: AUTO_FIGHT_SEC, skillShare: SKILL_DPS_SHARE, allyUptime: 1 };
   const EXP = { ...EXP_DEFAULT };
-  function setExperiment(e) { Object.assign(EXP, EXP_DEFAULT, e || {}); }
+  // 가정값을 바꾸면 번호를 올린다. scoring.js 의 memo 열쇠에 이 번호가 들어가야 민감도 점검이 옛 결과를 돌려받지 않는다.
+  // 2026-12-05: 이게 없어서 setExperiment 로 allyUptime 을 1 → 0 까지 내려도 buildConcepts 결과가 한 글자도 안 바뀌었다
+  // (allyGain 자체는 제대로 줄어드는데 빌드가 캐시에서 나왔다). 지난 가정값 민감도 분석이 그래서 헛돌았을 수 있다 (v0.1.96 P5)
+  let EXP_SEQ = 0;
+  function setExperiment(e) { Object.assign(EXP, EXP_DEFAULT, e || {}); EXP_SEQ++; }
+  const expSeq = () => EXP_SEQ;
   const CAST_MIN_CD = 2; // '스킬 사용 시' 효과: 한 스킬은 최대 2초에 1번 (토글·충전형 스킬이 발동을 부풀리지 않게)
   const COMBO_WINDOW = 4; // 콤보 한 번(스킬 4개)에 걸리는 시간 가정(초): 쿨다운 있는 효과의 발동 횟수 상한
   // 주문 검(리치베인·삼위일체 …)처럼 '스킬 뒤 기본 공격'에 터지는 효과를 실제로 섞어 치는 비율.
@@ -1301,7 +1306,7 @@
     return { stats, m: metrics(champ, L, stats, opts) };
   }
 
-  const api = { SKILL_DPS_SHARE, setExperiment, ROWS, TARGET, DEFAULT_TARGET, ALLY, ALLY_TARGETS, allyGain, setAllies, allyKey, allyModel, shredCombine, shredFold, ASSUMPTIONS, setTarget, targetBelowShare, baseStats, computeStats, metrics, evaluate, ranksAt, mitigation, shredExpect };
+  const api = { SKILL_DPS_SHARE, setExperiment, expSeq, ROWS, TARGET, DEFAULT_TARGET, ALLY, ALLY_TARGETS, allyGain, setAllies, allyKey, allyModel, shredCombine, shredFold, ASSUMPTIONS, setTarget, targetBelowShare, baseStats, computeStats, metrics, evaluate, ranksAt, mitigation, shredExpect };
   if (typeof module !== "undefined") module.exports = api;
   else root.Stats = api;
 })(this);
