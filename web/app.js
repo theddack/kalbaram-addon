@@ -1777,9 +1777,13 @@ function sendOverlay(src) {
     .replace(/(적 회복 많음 \([^)]*\)|지금 평균 (?:마법 저항력|방어력) \d+)/g,
       (seg) => seg.replace(/(\d+)/g, (d) => (Number(d) >= 10 ? String(Math.round(Number(d) / 10) * 10) : d)));
   hud.push(...adv.filter((l) => !INFO_ONLY.test(l)).map(shortAdv));
+  // '산 아이템'·'고른 증강'은 확인용이라 '자세히'에서만 (v0.1.96 P5 UI: 게임 시야 확보 우선).
+  // 내 가방과 내 증강은 게임 화면에 이미 있고, 이 두 줄이 거의 모든 상자에 늘 있어 세로를 가장 많이 먹었다
+  // (15판 4,588개 상자: 고른 증강 4,410회 · 산 아이템 3,801회 → 평균 274px 중 81px). 애드온 창에는 그대로 남는다
+  const hudMore = [];
   const v = itemVerdicts();
-  if (v.length) hud.push("산 아이템: " + v.map((x) => `${x.item.name} ${x.mark}`).join(" · "));
-  if (state.chosen.length) hud.push("고른 증강: " + state.chosen.map((a) => a.name).join(", "));
+  if (v.length) hudMore.push("산 아이템: " + v.map((x) => `${x.item.name} ${x.mark}`).join(" · "));
+  if (state.chosen.length) hudMore.push("고른 증강: " + state.chosen.map((a) => a.name).join(", "));
   // 기록용: 적이 산 아이템으로 잡은 상대 능력치와 조언 (잘 돌아가는지 나중에 확인)
   const enemy = (state.enemyBuilds || []).length ? {
     auto: !state.target,
@@ -1810,7 +1814,7 @@ function sendOverlay(src) {
     why: src || null,  // 이 결과를 보낸 까닭
     calcWhy: state.calcSrc || null,  // 추천을 다시 계산한 까닭 (무엇이 바뀌어서인가 — 보낸 까닭과 다를 수 있다)
   };
-  api.set_overlay({ cards: overlayCards, hud, swap, recLog, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
+  api.set_overlay({ cards: overlayCards, hud, hudMore, swap, recLog, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
     calcMs: state.calcMs, calcSeq: state.calcSeq, calcSrc: state.calcSrc, statCheck: statCheck(), pickFix: state.pickFix || undefined,
     // 상점 창 안에서 자리를 찾아볼 아이템 (시험: 기록만). 다음 구매 위 3개 + 바꿀 때 살 것
     shopMarks: [...new Set([...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.id).filter(Boolean).slice(0, 3)

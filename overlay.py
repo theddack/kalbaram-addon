@@ -259,7 +259,8 @@ def layout(payload, w, h):
     picking = any(c for c in (payload.get("cards") or []))
     mode = payload.get("boxDetail") if payload.get("boxDetail") in ("simple", "detail") else "auto"  # 기본 '보통(자동)'
     detail = mode == "detail"
-    hud = hud_fit(payload.get("hud") or [], detail)
+    # 확인용 줄(산 아이템·고른 증강)은 '자세히'에서만 붙인다 — 평소에는 게임 화면을 덜 가린다
+    hud = hud_fit((payload.get("hud") or []) + ((payload.get("hudMore") or []) if detail else []), detail)
     shop = payload.get("shop")
     if hud and shop and not picking:
         pos_name = payload.get("boxPos") or "left-top"

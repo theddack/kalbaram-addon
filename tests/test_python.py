@@ -3406,6 +3406,18 @@ class BoxDetail(unittest.TestCase):
         picking = overlay.layout({"hud": self.HUD, "shop": "dead", "boxDetail": "detail", "cards": [{"name": "x"}, None, None]}, 1920, 1080)
         self.assertEqual([k for k, *_ in picking], ["card"], "증강 고를 땐 자세히여도 카드만")
 
+    def test_confirmation_lines_only_in_detail(self):
+        """산 아이템·고른 증강은 '자세히'에서만 (v0.1.96 P5: 게임 시야 확보)"""
+        import overlay
+        hud = self.HUD[:3]
+        more = ["산 아이템: 삼위일체 ✅", "고른 증강: 최상급 조준경 부착"]
+        pay = {"hud": hud, "hudMore": more, "shop": "dead"}
+        auto = overlay.layout({**pay}, 1920, 1080)[0][3][0]
+        detail = overlay.layout({**pay, "boxDetail": "detail"}, 1920, 1080)[0][3][0]
+        self.assertNotIn(more[0], auto, "평소에는 확인용 줄이 상자에 없다")
+        self.assertNotIn(more[1], auto)
+        self.assertEqual(detail, hud + more, "자세히에서는 뒤에 붙는다 (정보가 사라지지 않는다)")
+
     def test_setting_api(self):
         api = desktop.Api.__new__(desktop.Api)
         api._settings = desktop.Settings.__new__(desktop.Settings)
