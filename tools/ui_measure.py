@@ -11,6 +11,7 @@
   5 기록 용량: 판당 바이트와 이벤트 종류별 몫
 """
 import json
+import re
 import os
 import sys
 from pathlib import Path
@@ -40,6 +41,32 @@ def pct(a, q):
     return a[min(len(a) - 1, int(len(a) * q))] if a else None
 
 
+# ── v0.1.96 P5 수정 효과 되짚기 (옛 기록 × 지금 규칙) ─────────────────────────
+# 옛 판(수정 전)에 적힌 상자 글에 지금 규칙을 입혀, 같은 판이 지금 코드였다면 몇 번 흔들렸을지 센다.
+#   · 확인용 줄(산 아이템·고른 증강)은 기본 상자에서 빠진다 (자세히에서만)
+#   · 💰 줄에 가진 골드를 넣지 않는다 (1~2초마다 바뀌어 글이 계속 달라졌다)
+#   · 💰 줄은 살 것이 없어도 사라지지 않는다 (모으는 중 → …)
+#   · 적 조언의 비율은 거친 단위(10%)로
+# 새 판을 받지 않고도 고친 효과를 가늠하려는 것이다. 실제 값은 v0.1.96 판을 새로 기록해 다시 재야 한다.
+MORE_HEAD = ("산 아이템", "고른 증강")
+
+
+def as_now(box):
+    """옛 상자 글 한 벌을 지금 규칙대로 고친 모습으로"""
+    out = []
+    for line in box:
+        line = str(line)
+        if line.startswith(MORE_HEAD):
+            continue
+        if line.startswith("💰"):
+            line = re.sub(r"\s*[·(][^)]*기준\)?", "", line)
+        line = re.sub(r"(\d+)%", lambda m: "%d%%" % (round(int(m.group(1)) / 10) * 10), line)
+        out.append(line)
+    if not any(l.startswith("💰") for l in out):
+        out.append("💰 모으는 중")
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     since = None
@@ -59,12 +86,15 @@ def main():
     tips, buys, lags, backs = [], [], [], []
     first_tip, rest_tip = [], []
     sizes, by_kind = [], {}
+    was_box = now_box = was_line = now_line = 0
+    size_was, size_now = [], []
 
     for d, ev in games(base, since):
         n_games += 1
         sizes.append((d / "events.json").stat().st_size)
         prev_h = None
         prev_box = None
+        prev_raw = prev_now = None
         nth = 0
         has_boxchange = any(e.get("kind") == "boxchange" for e in ev)
         for e in ev:
@@ -84,6 +114,21 @@ def main():
                         line_changes += 1
                 if cur:
                     prev_box = cur
+            if k == "shown" and e.get("box"):
+                cur_n = [str(l) for l in e["box"]]
+                cur_w = as_now(cur_n)
+                if prev_now is not None:
+                    if cur_n != prev_raw:
+                        was_box += 1
+                    if cur_w != prev_now:
+                        now_box += 1
+                    if len(cur_n) != len(prev_raw):
+                        was_line += 1
+                    if len(cur_w) != len(prev_now):
+                        now_line += 1
+                size_was.append(len(cur_n))
+                size_now.append(len(cur_w))
+                prev_raw, prev_now = cur_n, cur_w
             elif k == "drawn" and e.get("where") and "카드" not in (e.get("kinds") or ""):
                 x0, y0, x1, y1 = e["where"]
                 widths.append(round((x1 - x0) * W))
@@ -138,6 +183,15 @@ def main():
     else:
         print("\n3) pickflow 기록이 없어요 (v0.1.96 P5 앞 판이거나 증강 선택 전)")
 
+    if size_was:
+        print(f"\n6) v0.1.96 P5 수정 효과 되짚기 (옛 기록 {len(size_was)}번 그림에 지금 규칙을 입혀 다시 셈)")
+        aw, an = sum(size_was) / len(size_was), sum(size_now) / len(size_now)
+        print(f"   기본 상자 줄 수: 평균 {aw:.2f} → {an:.2f}줄 ({(1 - an / aw) * 100:.1f}% 줄어듦) · 최대 {max(size_was)} → {max(size_now)}줄")
+        if was_box:
+            print(f"   상자 글 바뀜: {was_box} → {now_box}회 ({(1 - now_box / was_box) * 100:.1f}% 줄어듦)")
+        if was_line:
+            print(f"   줄 수 바뀜(높이가 움직임): {was_line} → {now_line}회 ({(1 - now_line / was_line) * 100:.1f}% 줄어듦)")
+        print("   옛 글에 지금 규칙을 입힌 값이다. 실제 값은 v0.1.96 판을 새로 기록해 다시 재야 한다")
     print(f"\n5) 기록 용량")
     print(f"   events.json 판당 가운데 {mid(sizes) / 1024:.0f}KB · 최대 {max(sizes) / 1024:.0f}KB")
     tot = sum(by_kind.values()) or 1
