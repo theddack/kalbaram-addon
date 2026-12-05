@@ -329,10 +329,12 @@ test("게임 화면 상자(상점 옆): 산 아이템 평가, 증강 TOP 은 넣
   p.w.sendOverlay();
   const hud = sent.at(-1).hud.join("\n");
   assert.doesNotMatch(hud, /첫 증강 추천/, "상점 옆 상자엔 증강 TOP 을 넣지 않는다 (게임을 덜 가리게)");
-  assert.match(hud, /산 아이템: 몰락한 왕의 검 (✅|👍)/);
+  // v0.1.96 P5: 확인용 줄(산 아이템·고른 증강)은 기본 안내에서 빼고 '자세히'로 (hudMore). 정보는 그대로 있다
+  assert.doesNotMatch(hud, /산 아이템:/, "기본 안내에는 확인용 줄이 없다 (게임 시야 확보)");
+  assert.match(sent.at(-1).hudMore.join("\n"), /산 아이템: 몰락한 왕의 검 (✅|👍)/);
   p.w.applyLive({ enabled: true, inGame: true, champion: "Irelia", level: 7, items: ["3153", "3089"] });  // 라바돈
   p.w.sendOverlay();
-  assert.match(sent.at(-1).hud.join("\n"), /라바돈의 죽음모자 ⚠️/, "물리 챔피언의 AP 아이템은 경고");
+  assert.match(sent.at(-1).hudMore.join("\n"), /라바돈의 죽음모자 ⚠️/, "물리 챔피언의 AP 아이템은 경고");
   assert.match(p.text("#chosen-items"), /라바돈의 죽음모자 물리 챔피언에겐 반대 유형이에요/);
   assert.deepEqual(p.errors, []);
 });
@@ -430,7 +432,7 @@ test("재생(미스 포츈): 증강 칸이 3개만 보여도 클릭으로 잡은
     assert.match(p.text("#chosen"), new RegExp(n), `선택 화면이 또 떠도 ${n} 가 남는다`);
   }
   for (const n of [...sure, ...clicked]) assert.match(p.text("#chosen"), new RegExp(n), `${n} 가 끝까지 남는다`);
-  const line = sent.at(-1).hud.find((x) => x.startsWith("고른 증강"));
+  const line = sent.at(-1).hudMore.find((x) => x.startsWith("고른 증강"));
   for (const n of [...sure, ...clicked]) assert.match(line, new RegExp(n), `추천에 ${n} 가 전달된다`);
   assert.deepEqual(p.errors, []);
 });
@@ -509,7 +511,7 @@ test("증강 6칸이 다 차도 칸을 눌러 빼고 다시 고를 수 있다", 
   const slot = [...p.doc.querySelectorAll("#chosen .slot[data-i]")].find((el) => /환영 무기/.test(el.textContent));
   slot.click();
   assert.doesNotMatch(p.text("#chosen"), /환영 무기/, "눌러서 뺐다");
-  const line2 = sent.at(-1).hud.find((x) => x.startsWith("고른 증강"));
+  const line2 = sent.at(-1).hudMore.find((x) => x.startsWith("고른 증강"));
   assert.doesNotMatch(line2, /환영 무기/, "추천에 전달되는 목록에서도 빠졌다");
   assert.match(line2, /조준경 부착/, "나머지 5개는 그대로");
   assert.deepEqual(p.errors, []);
@@ -1056,7 +1058,7 @@ test("사미라 판: 불러오는 중(능력치 0)엔 비교하지 않고, 증�
   p.w.applyLive({ enabled: true, inGame: true, champion: "Samira", level: 14, items: [collector] });
   p.w.applyAug({ offers: null, seq: 1, picked: "징수의 총 업그레이드", pickSeq: 1 });
   p.w.sendOverlay();
-  assert.match(sent.at(-1).hud.find((x) => x.startsWith("산 아이템")), /징수의 총 ✅/);
+  assert.match(sent.at(-1).hudMore.find((x) => x.startsWith("산 아이템")), /징수의 총 ✅/);
   assert.deepEqual(p.errors, []);
 });
 
@@ -1149,7 +1151,9 @@ test("게임 화면 상자는 다음 구매가 맨 위, 고른 증강은 맨 아
   p.w.sendOverlay();
   const hud = sent.at(-1).hud;
   assert.match(hud[0], /^다음 구매: /);
-  assert.match(hud.at(-1), /^고른 증강: /);
+  // v0.1.96 P5: '고른 증강'은 확인용이라 기본 안내에서 빼고 '자세히'(hudMore) 맨 끝으로 (게임 시야 확보)
+  assert.ok(!hud.some((l) => l.startsWith("고른 증강")), "기본 안내에는 없다");
+  assert.match(sent.at(-1).hudMore.at(-1), /^고른 증강: /);
   for (const id of ["reset-all", "update-data", "changelog-link", "sources-link", "verify-link"])
     assert.ok(p.w.document.querySelector(`#more-menu #${id}`), id);
   assert.deepEqual(p.errors, []);

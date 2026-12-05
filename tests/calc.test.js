@@ -506,7 +506,8 @@ test("반복 발동 증강 효과의 재사용 대기시간: rules effectCooldow
   const ids = Object.entries(d.rules.augments).filter(([id, r]) => r.effectCooldown && aug(id)).map(([id]) => id);
   assert.ok(ids.length >= 3, ids.join(","));  // 26.21 치명적 미사일 삭제 → 쌍둥이 불꽃·골드 강탈·지옥불 난사
   for (const id of ids) {
-    const rep = aug(id).effects.filter((e) => ["onhit", "attacks", "cast"].includes(e.trigger.type));
+    // cast* 는 갈래별 시전 빈도 (castCC·castHeal …, v0.1.96 Phase 5B 공통 계산 경로)
+    const rep = aug(id).effects.filter((e) => ["onhit", "attacks"].includes(e.trigger.type) || String(e.trigger.type).startsWith("cast"));
     assert.ok(rep.length && rep.every((e) => e.cooldown > 0), id);
   }
   // 골드 강탈 30초: 평타가 초당 2번이어도 초당 피해는 30초에 1번 꼴
