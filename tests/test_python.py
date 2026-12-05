@@ -1060,6 +1060,32 @@ class AugOcr(unittest.TestCase):
         t.feed(None)
         self.assertEqual((t.state["picked"], t.state["pickSeq"], t.state["offers"]), ("영혼 흡수", 1, None))
 
+    def test_click_hides_the_card_tip_without_deciding_the_pick(self):
+        """카드를 누르면 게임 화면 카드 팁은 바로 지우라고 알리되, 고른 증강은 기존대로 선택 화면이 닫힌 뒤에 정한다.
+        (2026-12-04 15판 측정: 누른 뒤 팁이 사라지기까지 첫 증강 평균 2.4초·최대 10.1초, 그 시간의 대부분이
+        '선택 화면이 닫혔나'를 다시 보는 주기를 기다린 것이었다. 클릭만으로 고른 것을 확정하지는 않는다, v0.1.96 P5)"""
+        t = self.o.Tracker()
+        offers = ["치명적 리듬", "영혼 흡수", "화염 낙인"]
+        t.feed(offers)
+        self.assertFalse(t.state["clicked"], "선택 화면이 막 떴을 땐 팁을 보여 준다")
+        t.click(1)
+        self.assertTrue(t.state["clicked"], "누른 그 순간 팁을 지우라고 알린다")
+        self.assertEqual((t.state["picked"], t.state["pickSeq"]), (None, 0), "고른 것은 아직 정하지 않는다")
+        t.feed(None)
+        self.assertEqual(t.state["pickSeq"], 0, "한 번 못 읽은 걸로는 닫힘 아님 (기존 길 그대로)")
+        t.feed(None)
+        self.assertEqual((t.state["picked"], t.state["pickSeq"]), ("영혼 흡수", 1))
+        # 다음 선택 화면에서는 다시 보여 준다
+        t.feed(["궁극의 반복", "불여우", "쌍둥이 불꽃"])
+        self.assertFalse(t.state["clicked"], "새 선택 화면: 카드 팁을 다시 보여 준다")
+
+    def test_unsure_click_does_not_hide_the_card_tip(self):
+        """카드 자리가 아닌 곳을 눌렀을 때(짐작·새로고침 줄)는 팁을 지우지 않는다 — 아직 고르는 중일 수 있다"""
+        t = self.o.Tracker()
+        t.feed(["치명적 리듬", "영혼 흡수", "화염 낙인"])
+        t.click(2, sure=False)
+        self.assertFalse(t.state["clicked"])
+
     def test_reroll_fill_keeps_click(self):
         """새로고침한 칸 이름이 뒤늦게 읽혀도, 그 전에 다른 칸을 누른 클릭을 잃지 않는다.
         (2026-11-17 파이크 판 9:36: 불여우(1번 칸) 클릭 0.3초 뒤 새로고침한 3번 칸 이름이 읽혀 클릭이 지워졌고,

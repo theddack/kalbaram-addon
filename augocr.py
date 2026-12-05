@@ -386,7 +386,9 @@ class Tracker:
     REOPEN_WAIT = 20
 
     def __init__(self):
-        self.state = {"offers": None, "picked": None, "seq": 0, "pickSeq": 0, "rerolled": [False] * 3}
+        # clicked: 이번 선택 화면에서 카드를 확실히 눌렀다. 게임 화면의 카드 팁을 바로 지우는 데만 쓴다 —
+        # '무엇을 골랐나'는 기존대로 선택 화면이 닫힌 뒤에 정한다 (클릭만으로 고른 것을 확정하지 않는다, v0.1.96 P5)
+        self.state = {"offers": None, "picked": None, "seq": 0, "pickSeq": 0, "rerolled": [False] * 3, "clicked": False}
         self._miss = 0
         self._reroll_wait = set()  # 새로고침 버튼을 누른 칸: 새 이름을 읽기 전엔 옛 이름(평가)을 남기지 않는다
         self._reroll_old = {}  # 칸 → (새로고침 전 이름, 누른 시각)
@@ -430,6 +432,10 @@ class Tracker:
             return
         if sure:
             self._click = slot
+            # 카드를 누른 그 순간 게임 화면 카드 팁을 지우라고 알린다. 실제 플레이 15판에서 누른 뒤 팁이 사라지기까지
+            # 평균 2.3초, 최대 10.1초 걸렸는데 그 시간의 대부분(평균 1.7~2.0초)이 '선택 화면이 닫혔나'를 다시 보는
+            # 주기를 기다린 것이었다 (화면 잡기 느림 0.2~0.3초 · 추천 다시 계산 0.1~0.4초). 고른 것을 정하는 길은 그대로다
+            self.state = {**self.state, "clicked": True}
         else:
             self._guess = slot
 
@@ -543,7 +549,8 @@ class Tracker:
                 if self._last is not None and not rerolling and sum(1 for a, b in zip(offers3, self._last) if a and b and a != b) == 3:
                     rr = [False] * 3  # 세 칸이 다 바뀐 다른 선택 화면 (다음 증강 레벨)
                 self._last, self._click, self._guess, self._weak = offers3, None, None, None
-                self.state = {**self.state, "offers": offers3, "seq": self.state["seq"] + 1, "rerolled": list(rr)}
+                self.state = {**self.state, "offers": offers3, "seq": self.state["seq"] + 1, "rerolled": list(rr),
+                              "clicked": False}  # 새 선택 화면: 카드 팁을 다시 보여 준다
             return
         if self._last is None:
             return

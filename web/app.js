@@ -2420,6 +2420,14 @@ function applyAug(A) {
     state.offersClosed = true;
     offersOnly = true;
   }
+  // 카드를 확실히 눌렀으면 게임 화면 카드 팁은 그 자리에서 지운다 (애드온 창 비교표는 그대로 남는다).
+  // 2026-12-04 15판 측정: 누른 뒤 팁이 사라지기까지 첫 증강 평균 2.4초(최대 10.1초) · 이후 증강 평균 2.3초(최대 9.1초)였고,
+  // 그 시간의 대부분이 '선택 화면이 닫혔나'를 다시 보는 주기를 기다린 것이었다 (계산은 평균 0.1~0.4초).
+  // 팁을 지우는 것과 '무엇을 골랐나'를 정하는 것은 다른 일이다 — 고른 증강은 기존 길(선택 화면이 닫힌 뒤 확인)로 간다 (v0.1.96 P5)
+  if (A.clicked && state.offers && !state.offersClosed) {
+    state.offersClosed = true;
+    offersOnly = true;
+  }
   augOpen = !!A.offers;
   let unreadSlot = null;  // 누른 칸은 아는데 이름을 못 읽은 칸 (안내 문구에 쓴다)
   if (A.pickSeq && A.pickSeq !== augPickSeq) {

@@ -1668,6 +1668,27 @@ test("상자의 적 조언 숫자는 거친 단위로 — 1%·몇 점씩 흔들�
   assert.ok(raw, `기록에는 원래 비율이 남는다: ${adv.join(" | ")}`);
 });
 
+test("카드를 누르면 게임 화면 카드 팁을 바로 지운다 (애드온 창 비교표는 남는다, v0.1.96 P5)", async () => {
+  // v0.1.95 실사용: 증강을 고른 뒤에도 카드 팁이 늦게 사라지고 아이템 추천이 바로 안 뜬다는 이야기.
+  // 15판 측정에서 누른 뒤 팁이 사라지기까지 첫 증강 평균 2.4초(최대 10.1초)였고, 그 대부분이
+  // '선택 화면이 닫혔나'를 다시 보는 주기를 기다린 것이었다 (추천 계산은 평균 0.1~0.4초)
+  const p = await loadPage({ simple: true });
+  const sent = [];
+  p.w.pywebview = { api: { set_overlay: (x) => sent.push(x) } };
+  p.w.applyLive({ enabled: true, inGame: true, champion: "Poppy", level: 6, items: ["3084"] });
+  const offers = ["강타자", "점액 천지", "탱크 엔진"];
+  p.w.applyAug({ offers, seq: 1, picked: null, pickSeq: 0, clicked: false });
+  assert.equal(sent.at(-1).cards.filter(Boolean).length, 3, "선택 화면: 카드 3장");
+  p.w.applyAug({ offers, seq: 1, picked: null, pickSeq: 0, clicked: true });
+  assert.equal(sent.at(-1).cards.filter(Boolean).length, 0, "누른 순간 게임 화면 카드 팁은 사라진다");
+  assert.deepEqual(p.qa("#offers input[type=search]").map((e) => e.value), offers, "애드온 창 비교표는 그대로");
+  // 고른 증강은 기존대로 선택 화면이 닫힌 뒤에 정해진다 (클릭만으로 확정하지 않는다)
+  assert.doesNotMatch(p.text("#chosen"), /강타자/);
+  p.w.applyAug({ offers: null, seq: 1, picked: "강타자", pickedFrom: offers, pickSeq: 1, clicked: false });
+  assert.match(p.text("#chosen"), /강타자/);
+  assert.deepEqual(p.errors, []);
+});
+
 test("클릭으로 짐작한 고른 증강을 실제 능력치로 바로잡는다 (라이즈 판)", async () => {
   // 2026-11-01 라이즈 판: 보석 건틀릿(치명타 29%)을 골랐는데 클릭이 가운데 카드로 잡혀 죽음의 춤으로 계산했다.
   // 실제 치명타 29% 가 계산 0% 와 계속 달랐다 → 같은 선택지 중 모든 능력치가 맞는 하나(보석 건틀릿)로 바꾼다
