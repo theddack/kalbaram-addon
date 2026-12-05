@@ -913,6 +913,56 @@ def prune_target_hp_tags(rules, out_augs):
             del a["tags"]["HP"]
 
 
+def summoner_cooldowns():
+    """이 모드에서 쓸 수 있는 소환사 주문의 재사용 대기시간 {이름: 초}.
+
+    칼바람 증강 모드(KIWI)의 표식(눈덩이) 80초 · 점멸 300초. 예전에는 소환사 주문 재사용 대기시간이
+    계산에 아예 없어서, '소환사 주문을 쓰면' 터지는 증강을 한타에 한 번씩 그냥 세고 있었다 (v0.1.96 Phase 5B).
+    """
+    try:
+        js = fetch_json(f"{CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells.json",
+                        "summoner-spells.json")
+    except Exception as e:
+        print("  [소환사 주문] 못 받음:", e)
+        return {}
+    out = {}
+    for s in js:
+        if MODE in (s.get("gameModes") or []) and s.get("cooldown"):
+            out.setdefault(s["name"], float(s["cooldown"]))
+    return out
+
+
+def rule_summoner_triggers(rules, aug_spells, out_augs, summoners, warn):
+    """rules.json summonerTrigger: '소환사 주문을 쓰면' 터지는 효과의 발동 간격 = 그 주문의 재사용 대기시간.
+
+    증강이 그 주문에 스킬 가속을 주면(핀볼 50 · 데굴데굴 눈덩이! 100) 그만큼 짧아진다.
+    발동 방식은 'time' 으로 적는다 — 쿨다운이 한타보다 길면 한타에는 한 번, 초당 피해는 그 간격으로 나뉜다.
+    """
+    by_id = {a["id"]: a for a in out_augs}
+    for aid, r in rules["augments"].items():
+        spec = r.get("summonerTrigger")
+        if not spec or aid not in by_id or aid not in aug_spells:
+            continue
+        cd = summoners.get(spec["spell"])
+        if not cd:
+            warn.append(f"{aid}: 소환사 주문 '{spec['spell']}' 재사용 대기시간을 못 찾음")
+            continue
+        haste = Calc(aug_spells[aid]).value(spec["haste"], 1) if spec.get("haste") else 0
+        if spec.get("haste") and not haste:
+            warn.append(f"{aid}: 소환사 주문 가속 값 '{spec['haste']}' 없음")
+        sec = round(cd * 100 / (100 + (haste or 0)), 2)
+        src = f"소환사 주문 '{spec['spell']}' 재사용 대기시간 {cd:g}초"
+        if haste:
+            src += f" · 이 증강의 가속 {haste:g} → {sec:g}초"
+        hit = 0
+        for e in by_id[aid]["effects"]:
+            if (e.get("trigger") or {}).get("type") in ("once", "time"):
+                e["trigger"] = {"type": "time", "sec": sec, "from": src}
+                hit += 1
+        if not hit:
+            warn.append(f"{aid}: summonerTrigger 를 걸 효과가 없음")
+
+
 def rule_effects(rules, aug_spells, out_augs, warn):
     """rules.json effects: 설명에서 자동으로 못 뽑은 피해 효과를 게임 계산식 이름으로 붙인다 (패치 수치를 따라감)"""
     by_id = {a["id"]: a for a in out_augs}
@@ -2003,9 +2053,12 @@ def main():
         for n in r.get("items", []):
             if n not in item_names:
                 print("  [규칙] 없는 아이템:", aid, n)
+    summoner_cds = summoner_cooldowns()
+    print(f"  소환사 주문 재사용 대기시간: {summoner_cds}")
     rule_warn = resolve_rule_stats(rules, aug_spells)
     rule_drop_effects(rules, out_augs, rule_warn)
     rule_effects(rules, aug_spells, out_augs, rule_warn)
+    rule_summoner_triggers(rules, aug_spells, out_augs, summoner_cds, rule_warn)  # 소환사 주문 간격
     rule_effect_counts(rules, aug_spells, out_augs, rule_warn)  # 발동 방식(effectTrigger)을 먼저 고치고
     rule_effect_cooldowns(rules, aug_spells, out_augs, rule_warn)  # 그 방식을 보고 쿨다운을 건다
     rule_effect_crit_below(rules, aug_spells, out_augs, rule_warn)
@@ -2080,7 +2133,7 @@ def main():
             "builtAt": time.strftime("%Y-%m-%d %H:%M"), "mode": MODE, "iconExt": icon_ext, "iconWebpOnly": webp_only,
             # 이 데이터가 어느 rules.json 으로 만들어졌는지 (tools/data_check.py 가 빌드 앞에서 본다).
             # 글자 차이·순서에 안 흔들리게 정규화해서 해시한다 (줄 끝 차이·git 체크아웃으로 오탐이 나지 않게)
-            "rulesHash": rules_fingerprint,
+            "rulesHash": rules_fingerprint, "summoners": summoner_cds,
             "format": DATA_FORMAT, "tags": TAGS, "rules": rules,
             "disabled": disabled,
             "wikiFallback": wiki_fb,

@@ -1,0 +1,153 @@
+#### 편향 잔여
+  [트럼펫 폭발] (BrassBlast)
+     데이터값: [('ConeStartRange', 700.0), ('MaxChargeTime', 2.5), ('ChargeTimeTT', 1.5), ('KnockbackDuration', 0.75), ('KnockBackDistanceMax', 500.0), ('SelfSlowPercent', 0.10000000149011612), ('KnockbackSpeed', 1300.0), ('KnockbackHeight', 250.0), ('MinChargeTimeTT', 0.25)]
+     계산식  : ['{3646cf34}', '{24319826}']
+     지금 효과: [('BrassBlastDamage_Max', 'once')]
+  [핀볼] (PinballSnowball)
+     데이터값: [('AbilityHaste', 50.0), ('CDRefundOnBounce', 0.30000001192092896), ('SizeAmp', 0.25), ('DamageAmp', 0.20000000298023224), ('CastRangeAmp', 0.10000000149011612), ('MaxLevel', 1.0)]
+     계산식  : ['TrueDamage']
+     지금 효과: [('TrueDamage', 'once')]
+  [끝없는 학살] (EndlessDecimation)
+     데이터값: [('BaseHealPercent', 0.18000000715255737), ('InnerRadiusDamageMod', 0.5), ('Cooldown', 8.0), ('WindupLength', 1.25), ('PreWindupWarningLength', 1.5), ('BaseCDRPercent', 0.10000000149011612)]
+     계산식  : ['FullDamage', '{8bda434b}']
+     지금 효과: [('FullDamage', 'time')]
+  [데굴데굴 눈덩이!] (BiggestSnowballEver)
+     데이터값: [('MoveSpeedMod', -0.20000000298023224), ('SlowDuration', 2.0), ('KnockUpDuration', 0.75), ('Haste', 100.0), ('MoveSpeedModTooltip', 0.20000000298023224), ('APRatio', 0.6000000238418579), ('bADRatio', 1.0)]
+     계산식  : ['SnowballDamage']
+     지금 효과: [('SnowballDamage', 'once')]
+  [앙파상] (ARAM_EndlessHunt)
+     데이터값: [('BaseVitalDamage', 0.05999999865889549), ('StackDamage', 0.014999999664723873), ('MSDuration', 2.0), ('VitalMaxHealthDamage', 0.05999999865889549), ('MS', 0.5), ('MissingHealthHeal', 0.05000000074505806)]
+     계산식  : ['VitalDamage', 'VitalHeal', 'MovementSpeed']
+     지금 효과: [('BaseVitalDamage', 'once'), ('VitalHeal', 'once')]
+  [바늘꽂이] (Overkill)
+     데이터값: [('MSPerStack', 10.0), ('ASPerStack', 0.05000000074505806)]
+     계산식  : ['DamagePerStack']
+     지금 효과: [('DamagePerStack', 'once')]
+#### 가동률
+  [빛의 인도자 결의] (ARAM_DawnbringersResolve)
+     데이터값: [('HealthThreshold', 0.5), ('HealAmount', 0.3499999940395355), ('Duration', 3.0), ('Cooldown', 45.0)]
+     계산식  : ['HealCalc']
+     지금 효과: [('HealAmount', 'once')]
+  [점멸탄] (ARAM_Flashbang)
+     데이터값: [('SlowAmount', 0.3499999940395355), ('SlowDuration', 1.25), ('Range', 300.0)]
+     계산식  : ['ExplosiveDamage']
+     지금 효과: [('ExplosiveDamage', 'once')]
+  [도주 계획] (EscapePlan)
+     데이터값: [('SizeMod', 0.20000000298023224), ('Duration', 5.0), ('MovespeedModEnhanced', 1.5), ('Cooldown', 75.0), ('HealthThreshold', 0.3499999940395355), ('ShieldRatio', 0.6499999761581421), ('MaxLevel', 1.0)]
+     계산식  : ['ShieldAmount']
+     지금 효과: [('ShieldAmount', 'once')]
+  [자연의 회복] (NatureIsHealing)
+     데이터값: [('BrushCooldown', 20.0), ('MaxLevel', 1.0)]
+     계산식  : ['MissingHealthHeal', 'FlatHeal']
+     지금 효과: [('FlatHeal', 'once')]
+  [연쇄 반응] (ChainReaction)
+     데이터값: [('WallStunDuration', 0.5), ('MinKnockUpHeight', 1.2300000190734863), ('MinKnockUpDuration', 0.75), ('MaxCooldown', 100.0), ('BuffDetectDuration', 1.0), ('CollisionRadius', 200.0), ('MaxKnockUpDuration', 1.100000023841858), ('WallCollisionDamage_Min', 150.0), ('WallCollisionDamage_Max', 800.0), ('EnemyHitDamage_Min', 100.0), ('EnemyHitDamage_Max', 400.0), ('ChampCollideKnockupDuration', 0.5)]
+     계산식  : ['WallCollisionDamage', 'EnemyHitDamage', '{166093f6}']
+     지금 효과: [('EnemyHitDamage', 'once'), ('WallCollisionDamage', 'once')]
+  [초월 의식] (ARAM_DivineDomain)
+     데이터값: [('Soul_Duration', 8.0), ('Windup_Duration', 1.25), ('Radius', 375.0), ('Move_Speed_Duration', 2.0), ('Soul_Attack_Range', 400.0), ('Kill_Track_Duration', 3.0), ('MaxLevel', 1.0)]
+     계산식  : ['Calc_Heal_Min', 'Calc_Heal_Max', 'Calc_Damage', 'Calc_Move_Speed']
+     지금 효과: [('Calc_Heal_Max', 'once')]
+  [죽음의 춤] (Totentanz)
+     데이터값: [('Buff_Duration', 5.0), ('Takedown_Window', 3.0), ('CastTime', 1.0), ('MinHealth', 25.0), ('Kill_Empower_Duration', 10.0)]
+     계산식  : ['Calc_Heal', '{8a7e6cfb}']
+     지금 효과: [('Calc_Heal', 'once')]
+  [말랑 찰싹 손] (SquishySlappyGrab)
+     데이터값: [('Cooldown', 30.0), ('Buff_Duration', 4.0), ('Cast_Radius', 450.0), ('Radius', 800.0), ('Shield_Duration', 2.5), ('Stun_Duration', 0.25), ('Cast_Delay', 1.5), ('Tether_Range', 950.0), ('Close_Pull_Range', 450.0), ('Long_Pull_Distance', 350.0)]
+     계산식  : ['Calc_Damage', 'Calc_Shield']
+     지금 효과: [('Calc_Damage', 'once'), ('Calc_Shield', 'once')]
+  [광대 대학] (ARAM_ClownCollege)
+     데이터값: [('StealthDuration', 3.0), ('PseudoCastTime', 0.125), ('ExtraAATime', 1.0), ('CastRange', 400.0), ('FearDuration', 1.0), ('FearRadius', 350.0), ('FearDamage', 0.25), ('EDITDECEIVEFORREALVALUES', 0), ('BaseDamage', 100.0)]
+     계산식  : ['TotalDamage', 'QCritDamageMod', 'BasicAttackDamage']
+     지금 효과: [('TotalDamage', 'once'), ('FearDamage', 'once')]
+  [신념을 통한 강화] (ARAM_EmpoweredByTheFaithful)
+     데이터값: [('Buff_Duration', 8.0), ('Devotion_Threshold', 50.0), ('Dot_Cooldown', 1.0)]
+     계산식  : ['Calc_Damage', 'Calc_Execute_Threshold']
+     지금 효과: [('Calc_Damage', 'once')]
+  [지옥불 난사 발동] (ARAM_InfernoTriggered)
+     데이터값: [('Style_Duration', 6.0), ('Cooldown', 5.0), ('Duration', 2.25), ('MinionDamageMod', 0.25)]
+     계산식  : ['Calc_Style_MS_Per_Stack', 'Calc_Damage_Per_Shot', 'Calc_Crit_Damage_Per_Shot', 'Calc_Crit_Threshold']
+     지금 효과: [('Calc_Damage_Per_Shot', 'cast'), ('Calc_Crit_Damage_Per_Shot', 'cast')]
+#### 구현 가능
+  [환영 무기] (ARAM_EtherealWeapon)
+     데이터값: [('Cooldown', 1.5)]
+     계산식  : []
+     지금 효과: []
+  [태풍] (ARAM_Typhoon)
+     데이터값: [('ADRatio', 0.30000001192092896)]
+     계산식  : ['Damage']
+     지금 효과: []
+  [바람전달자의 축복] (ARAM_WindspeakersBlessing)
+     데이터값: []
+     계산식  : ['Resists']
+     지금 효과: []
+#### 근사 필요
+  [작은 도움] (LittleExtraHelp)
+     데이터값: []
+     계산식  : ['RangeIncrease', 'ExtraAttackSpeed']
+     지금 효과: []
+  [영혼 폭탄] (ARAM_SpiritBomb)
+     데이터값: [('Radius', 475.0), ('Shield_Duration', 2.0), ('VFX_Breakpoint_1', 0.25), ('VFX_Breakpoint_2', 0.5), ('VFX_Breakpoint_3', 0.75), ('Cast_Delay', 1.100000023841858)]
+     계산식  : ['Calc_Heal', 'Calc_Shield', 'Stacks_Max']
+     지금 효과: []
+  [꽁!] (Bonk)
+     데이터값: [('DamageMultiplier', 0.30000001192092896), ('AoERange', 300.0)]
+     계산식  : []
+     지금 효과: []
+  [가속 추구] (ARAM_SpecializedRecursion)
+     데이터값: [('AbilityHastePer10CD', 1.0), ('AbilityHasteReward', 80.0), ('QuestNumerator', 625.0)]
+     계산식  : ['MaxAbilityHasteReward']
+     지금 효과: []
+  [열의] (ARAM_Hellbent)
+     데이터값: [('Revive_Duration', 4.0), ('Cooldown', 90.0), ('Buff_Duration', 15.0), ('Stacks_Duration', 6.0), ('Stacks_Max', 10.0), ('MaxLevel', 1.0)]
+     계산식  : ['Calc_Revive_Max_Health', '{7530a709}', 'Calc_AdaptiveForce', 'Calc_MoveSpeed', 'Calc_Omnivamp']
+     지금 효과: []
+  [존야 업그레이드] (ARAM_Upgrade_ZH)
+     데이터값: [('UpgradeCD', 45.0), ('UpgradeMS', 0.5)]
+     계산식  : []
+     지금 효과: []
+#### 정량화 어려움
+  [지옥불 영혼] (ARAM_InfernalSoul)
+     데이터값: []
+     계산식  : []
+     지금 효과: []
+  [대지의 영혼] (ARAM_MountainSoul)
+     데이터값: []
+     계산식  : []
+     지금 효과: []
+  [바다의 영혼] (ARAM_OceanSoul)
+     데이터값: []
+     계산식  : []
+     지금 효과: []
+  [소나타] (Sonata)
+     데이터값: [('Cooldown', 10.0), ('MaxLevel', 1.0)]
+     계산식  : []
+     지금 효과: []
+  [압력솥] (PressureCooker)
+     데이터값: [('Range', 300.0), ('Range2', 500.0), ('BurnVamp', 0.05000000074505806), ('BleedDuration', 2.0), ('Range3', 600.0)]
+     계산식  : ['{0a242b94}', 'BleedDamageTooltip', 'BleedDamageTooltip2']
+     지금 효과: []
+  [3연발] (SpellVolley)
+     데이터값: [('FuzzyRange', 150.0), ('BonusRadiusAroundPrimaryTarget', 0.5), ('Bolt', 2.0), ('AHMin', 10.0), ('AHMax', 50.0), ('ReducedDamageIndex', 0.800000011920929)]
+     계산식  : []
+     지금 효과: []
+  [주문 분산] (Missile_Split)
+     데이터값: [('DelayTime', 0.25), ('AHMin', 10.0), ('AHMax', 50.0), ('RecastDelay', 0.15000000596046448), ('DamageDeductionRatio', 0.30000001192092896)]
+     계산식  : []
+     지금 효과: []
+  [전장의 교향곡] (ARAM_SymphonyofWar)
+     데이터값: [('MinAdaptivePerStack', 3.0), ('MaxAdaptivePerStack', 5.5), ('MaxStacks', 12.0), ('BuffDuration', 5.0), ('TimeUntilNextStackFromSameSpell', 5.0), ('HealingPercent', 0.10000000149011612), ('RangedHealingPercent', 0.07999999821186066), ('Duration', 6.0), ('RangeBonus', 50.0), ('PerCastIDLockout', 10.0), ('ASCap', 10.0), ('StackCap', 6.0)]
+     계산식  : ['ASMelee', 'ASRanged', 'NoteDamage']
+     지금 효과: []
+  [다단 중첩] (ARAM_StackosaurusRex)
+     데이터값: [('StackModifier', 1.0)]
+     계산식  : []
+     지금 효과: []
+  [판도라의 상자] (ARAM_PandorasBox)
+     데이터값: []
+     계산식  : []
+     지금 효과: []
+  [나는 왕이다] (KingMe)
+     데이터값: [('MasterworkLevel', 13.0), ('BaseStatAmp', 0.10000000149011612), ('GameModeInteger', 1.0), ('UpgradeTotalGoldValue', 1000.0), ('UpgradeADEff', 35.0), ('UpgradeAPEff', 20.0), ('UpgradeHPEff', 2.6600000858306885), ('UpgradeAREff', 20.0), ('UpgradeMREff', 18.0), ('UpgradeAHEff', 31.25), ('UpgradeASEff', 30.0)]
+     계산식  : []
+     지금 효과: []

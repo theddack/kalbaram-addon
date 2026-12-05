@@ -560,6 +560,76 @@
       },
       "_why": "2026-12-05 v0.1.96 P5 Phase 5B: trigger 가 once 라 한타에 한 번만 셌다"
     },
+    "PinballSnowball": {
+      "summonerTrigger": {
+        "spell": "Mark",
+        "haste": "AbilityHaste",
+        "from": "소환사 주문(표식)을 쓸 때 (원본: '소환사 주문이 핀볼로 변경됩니다')"
+      },
+      "basis": {
+        "calc": "예전엔 trigger: once 라 한타에 한 번씩 그냥 셌다 (18레벨 한타 피해를 럭스 +78% 부풀렸다). 이제 표식 재사용 대기시간 80초에 이 증강이 주는 스킬 가속 50 을 적용해 53.3초마다 한 번으로 센다 — 한타 값은 그대로(쿨이 한타보다 길다)고 초당 피해만 제자리를 찾는다",
+        "assume": [
+          {
+            "what": "한타가 시작될 때 소환사 주문이 차 있다",
+            "why": "칼바람은 한타 간격이 쿨다운과 비슷해요. 그래서 한타 한 번에 한 번으로 둬요",
+            "noData": true
+          },
+          {
+            "what": "튕김으로 더 받는 몫(CDRefundOnBounce 30% · DamageAmp 20%)은 안 셌다",
+            "why": "몇 번 튕기는지가 원본에 없어요 — 적게 잡히는 쪽이에요"
+          }
+        ]
+      }
+    },
+    "BiggestSnowballEver": {
+      "summonerTrigger": {
+        "spell": "Mark",
+        "haste": "Haste",
+        "from": "소환사 주문(표식)을 쓸 때 (원본: '소환사 주문이 거대한 눈덩이로 변경됩니다')"
+      },
+      "basis": {
+        "calc": "원본의 '눈덩이 가속 100' 을 이제 센다 — 표식 재사용 대기시간 80초가 40초가 된다. 예전엔 가속을 아예 안 세고 한타 1회로만 봤다",
+        "assume": [
+          {
+            "what": "한타가 시작될 때 소환사 주문이 차 있다",
+            "why": "칼바람은 한타 간격이 쿨다운과 비슷해요",
+            "noData": true
+          }
+        ]
+      }
+    },
+    "ARAM_Flashbang": {
+      "summonerTrigger": {
+        "spell": "Flash",
+        "from": "점멸을 쓸 때 (원본: '점멸 사용 시')"
+      },
+      "basis": {
+        "calc": "조건이 '점멸을 쓸 때' 인데 한타에 한 번으로 셌다. 점멸 재사용 대기시간은 300초라 초당 피해가 300초에 한 번 꼴로 내려간다",
+        "assume": [
+          {
+            "what": "한타가 시작될 때 점멸이 차 있다",
+            "why": "한타 값은 그대로 둬요 — 점멸을 쓴 한타만 터지는 것이라 실제로는 더 적어요",
+            "noData": true
+          }
+        ]
+      }
+    },
+    "BrassBlast": {
+      "summonerTrigger": {
+        "spell": "Mark",
+        "from": "소환사 주문(트럼펫 폭발)을 쓸 때 (원본: '소환사 주문이 트럼펫 폭발로 변경됩니다')"
+      },
+      "basis": {
+        "calc": "소환사 주문을 바꾸는 증강이라 발동 간격은 표식 재사용 대기시간 80초다. 피해는 지금처럼 최대 충전값(200~600 + 주문력 80% + 추가 공격력 115%)을 쓴다",
+        "assume": [
+          {
+            "what": "늘 최대까지 충전한다",
+            "why": "원본은 0.25~1.5초 충전에 따라 최소(120~140 + 주문력 50% + 추가 공격력 70%)에서 최대까지라고만 해요. 어디를 쓸지는 플레이 습관이라 근거가 없어요 — 지금은 높게 잡힌 쪽이에요",
+            "noData": true
+          }
+        ]
+      }
+    },
     "ARAM_SonicBoom": {
       "requires": "allysupport",
       "effectTrigger": {"type": "castHeal", "from": "아군에게 회복·보호막을 주는 스킬을 쓸 때 (원본: '아군에게 이로운 효과, 체력 회복, 보호막을 부여하면')"},
@@ -1982,8 +2052,29 @@
             "sec": "Cooldown"
           },
           "from": "8초마다 자동 사용"
+        },
+        {
+          "calc": "BaseHealPercent",
+          "dvBase": "BaseHealPercent",
+          "pctOf": "SELF_MISSINGHP",
+          "kind": "heal",
+          "trigger": {
+            "type": "time",
+            "sec": "Cooldown"
+          },
+          "from": "8초마다 잃은 체력 18% 회복 (게임 데이터 BaseHealPercent)"
         }
-      ]
+      ],
+      "basis": {
+        "calc": "원본은 '8초마다 피해 + 잃은 체력 18% 회복' 인데 피해만 세고 있었다. 회복은 게임 데이터 BaseHealPercent 0.18 에 내 잃은 체력을 곱한다 (v0.1.96 Phase 5B 내 체력 기준 공통 경로)",
+        "assume": [
+          {
+            "what": "내 현재 체력 70%",
+            "why": "상대 현재 체력과 같은 손잡이(ASSUMPTIONS)를 써요 — 한타가 한창일 때 기준이에요",
+            "noData": true
+          }
+        ]
+      }
     },
     "ARAM_FanTheHammer": {
       "tags": {
