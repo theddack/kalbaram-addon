@@ -428,6 +428,63 @@ class Desktop(unittest.TestCase):
         self.assertEqual(sm["max"], 60)
         self.assertIsNone(api.calc_summary(), "부르면 비운다")
 
+    def _flow_api(self):
+        """증강 선택 흐름(pickflow)을 재는 Api + 기록 스텁"""
+        api = desktop.Api(Settings_stub())
+        got = []
+
+        class Rec:
+            dir = "g1"
+
+            def event(self, kind, data=None, dedupe=False):
+                got.append((kind, data))
+
+        class Reader:
+            state = {}
+            shop_targets = []
+        api._rec, api._reader = Rec(), Reader()
+        return api, got, Reader
+
+    def test_pickflow_times_tip_and_item_rec_separately(self):
+        """클릭 → 팁 사라짐 → 선택 확정 → 아이템 추천을 따로 잰다 (v0.1.96 P5).
+        예전엔 둘이 한 번에 묶여 '팁만 빨리 사라지고 아이템 추천은 그대로 늦는지'를 못 가렸다"""
+        api, got, R = self._flow_api()
+        card = {"name": "강타자", "label": "추천"}
+        buy0 = ["크라켄 학살자", "구인수의 격노검"]
+        R.state = {"clicked": False, "pickSeq": 0}
+        api.set_overlay({"cards": [card, card, card], "recLog": {"nextBuy": buy0}})
+        R.state = {"clicked": True, "pickSeq": 0}            # 카드를 눌렀다
+        api.set_overlay({"cards": [card, card, card], "recLog": {"nextBuy": buy0}})
+        api.set_overlay({"cards": [None, None, None], "recLog": {"nextBuy": buy0}})  # 팁이 사라졌다
+        R.state = {"clicked": True, "pickSeq": 1}            # 고른 증강이 정해졌다
+        api.set_overlay({"cards": [None, None, None], "recLog": {"nextBuy": buy0}})
+        api.set_overlay({"cards": [None, None, None], "recLog": {"nextBuy": ["몰락한 왕의 검"]}})  # 아이템 추천이 바뀌었다
+        flows = [d for k, d in got if k == "pickflow"]
+        self.assertEqual(len(flows), 1, got)
+        fl = flows[0]
+        self.assertIsNotNone(fl["tip"], "팁이 사라진 시각")
+        self.assertIsNotNone(fl["pick"], "선택이 확정된 시각")
+        self.assertIsNotNone(fl["buy"], "아이템 추천이 간 시각")
+        self.assertIsNotNone(fl["lag"], "팁 사라짐 → 아이템 추천 사이")
+        self.assertLessEqual(fl["tip"], fl["buy"], "팁이 아이템 추천보다 먼저")
+        self.assertEqual(fl["back"], 0, "리롤·선택 실패가 없었다")
+        self.assertEqual(fl["nth"], 1)
+
+    def test_pickflow_counts_the_tip_coming_back_on_reroll(self):
+        """리롤·선택 실패로 선택 화면이 다시 뜨면 팁이 돌아온 것을 센다 (팁이 영영 사라지지 않았는지)"""
+        api, got, R = self._flow_api()
+        card = {"name": "강타자", "label": "추천"}
+        R.state = {"clicked": False, "pickSeq": 0}
+        api.set_overlay({"cards": [card, card, card]})
+        R.state = {"clicked": True, "pickSeq": 0}
+        api.set_overlay({"cards": [card, card, card]})
+        api.set_overlay({"cards": [None, None, None]})       # 팁이 사라졌다
+        api.set_overlay({"cards": [card, card, card]})       # 선택이 안 됐다 → 다시 떴다
+        api.set_overlay({"cards": [None, None, None]})       # 다시 사라졌다
+        api.set_overlay({"cards": [card, card, card]})       # 또 떴다
+        self.assertEqual(api._flow["back"], 2, "팁이 두 번 돌아왔다")
+        self.assertNotIn("pick", api._flow, "고른 것은 아직 안 정해졌다")
+
     def test_parse_live_real_game_snapshots(self):
         # 실제 경기 기록(베인 판, 이름 가린 것)이 그대로 읽힌다: 챔피언·레벨·아이템·실제 능력치·적 5명
         folder = ROOT / "tests" / "data" / "games" / "vayne_20261015"
@@ -3655,11 +3712,21 @@ class ReleaseCheck(unittest.TestCase):
         self.assertEqual(len(rc.version_problems("v0.1.91", desk, md, "<h2>v0.1.90</h2>")), 3)
         self.assertTrue(rc.version_problems("v0.1.90", desk, md, "<h2>v0.1.89</h2>"), "changelog.html 안 만듦")
         self.assertTrue(rc.version_problems("0.1.90", desk, md, ""), "태그 형식")
-        # 지금 저장소의 세 곳은 서로 같아야 한다 (태그는 마지막 릴리스)
+        # 개발 버전(-dev)은 정식 릴리스로 못 나간다고 그 말로 알려 준다 (v0.1.96 P5)
+        dev = 'APP_VERSION = "0.1.96-dev1"  # 태그와 같아야'
+        self.assertEqual(rc.version_problems("v0.1.96-dev1", dev, md, ""),
+                         ["개발 버전이에요: v0.1.96-dev1 — 정식 릴리스 전에 desktop.py APP_VERSION 의 꼬리표를 떼세요"])
+        # 지금 저장소의 세 곳은 서로 같아야 한다 (태그는 마지막 릴리스).
+        # 개발 버전으로 올려 둔 동안은 '꼬리표를 떼라'는 한 줄만 나오는 게 맞다
         cur = "v" + rc.app_version((ROOT / "desktop.py").read_text(encoding="utf-8"))
-        self.assertEqual(rc.version_problems(cur, (ROOT / "desktop.py").read_text(encoding="utf-8"),
-                                             (ROOT / "업데이트내역.md").read_text(encoding="utf-8"),
-                                             (ROOT / "web" / "changelog.html").read_text(encoding="utf-8")), [])
+        got = rc.version_problems(cur, (ROOT / "desktop.py").read_text(encoding="utf-8"),
+                                  (ROOT / "업데이트내역.md").read_text(encoding="utf-8"),
+                                  (ROOT / "web" / "changelog.html").read_text(encoding="utf-8"))
+        if "-" in cur:
+            self.assertEqual(len(got), 1, got)
+            self.assertIn("개발 버전", got[0])
+        else:
+            self.assertEqual(got, [])
 
 
 class ItemRuleScope(unittest.TestCase):

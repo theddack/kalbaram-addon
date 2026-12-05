@@ -24,6 +24,10 @@ def top_changelog_version(text):
 def version_problems(tag, desktop_text, changelog_md, changelog_html):
     """버전 세 곳이 태그와 같은지 (git 없이 확인할 수 있는 부분)"""
     out = []
+    # 개발 버전(0.1.96-dev1 …)은 중간 실사용 검증용이라 정식 릴리스로 못 나간다. '왜 못 나가는가'를
+    # 형식 오류가 아니라 그 말로 돌려준다 — 꼬리표를 떼라는 뜻이다 (v0.1.96 P5)
+    if re.fullmatch(r"v\d+\.\d+\.\d+-\w+", tag or ""):
+        return [f"개발 버전이에요: {tag} — 정식 릴리스 전에 desktop.py APP_VERSION 의 꼬리표를 떼세요"]
     if not re.fullmatch(r"v\d+\.\d+\.\d+", tag or ""):
         return [f"태그 형식이 vX.Y.Z 가 아니에요: {tag}"]
     if f"v{app_version(desktop_text)}" != tag:

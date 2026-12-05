@@ -38,7 +38,11 @@ import overlay
 
 APP = "AramAugment"  # 사용자 폴더 이름 (설정 유지를 위해 바꾸지 않는다)
 TITLE = "칼바람 증강 Addon"
-APP_VERSION = "0.1.95"  # 릴리스 태그(v0.1.5)와 같아야 한다 (빌드 워크플로가 확인)
+# 개발 버전 (중간 실사용 검증용, 정식 릴리스 아님). -dev 꼬리표는 화면·진단·판 기록에 그대로 남아
+# 기록을 보면 어느 쪽으로 한 판인지 바로 갈린다. 숫자만 읽는 version_tuple 에는 영향이 없어
+# 새 버전 알림(0.1.95 < 0.1.96)도 안 뜬다. 정식 릴리스로 태그를 달기 전에 '-dev1' 을 떼야 한다
+# (빌드 워크플로가 태그 = APP_VERSION 을 확인한다). 기존 배포본(v0.1.95)은 그대로 두고 따로 쓴다
+APP_VERSION = "0.1.96-dev1"  # 릴리스 태그(v0.1.96)와 같아야 한다 (빌드 워크플로가 확인)
 RELEASES_API = "https://api.github.com/repos/theddack/kalbaram-addon/releases/latest"
 RELEASES_PAGE = "https://github.com/theddack/kalbaram-addon/releases/latest"
 
@@ -952,6 +956,7 @@ class Api:
         self._settings = settings
         self._reader = reader
         self._rec = None  # 한 판 기록 (gamelog.GameRecorder)
+        self._flow, self._flow_clicked, self._flow_n = None, False, 1  # 증강 선택 흐름 재기 (v0.1.96 P5)
         self._update = None  # 데이터 받기 별도 실행 (subprocess.Popen)
         self._window = None
         self._watcher = watcher
@@ -1041,6 +1046,7 @@ class Api:
                 self._pickfix_key = key
                 self._rec.event("pickfix", fix)
         if self._rec:
+            now = time.time()
             # 보여 준 것 (카드 평가·상자 글) — 추천이 상황에 맞았는지 나중에 보려고. 같은 내용은 한 번만
             cards = [c and f"{c.get('name')}: {c.get('label')}" for c in (payload.get("cards") or [])]
             # 카드 밑 이유(연계·재미 픽·쓰는 법 문장)도: 체감과 맞았는지 나중에 대조
@@ -1066,6 +1072,41 @@ class Api:
                         "src": payload.get("src"),         # 화면의 어느 갱신이 보냈나
                         "box": payload.get("box"),         # 띄운 까닭 (shop·dead·start) / 없으면 숨김
                         "show": bool(hud_now)})
+            # 증강 선택 흐름: 클릭 → 카드 팁 사라짐 → 선택 확정 → 아이템 추천까지를 단계마다 따로 잰다 (v0.1.96 P5).
+            # 예전엔 팁이 사라지는 시각과 아이템 추천이 뜨는 시각이 한 번에 묶여 있어 '팁만 빨리 사라지고
+            # 아이템 추천은 그대로 늦는지'를 가릴 수 없었다. 리롤·선택 실패로 팁이 돌아온 것(tipBack)도 센다
+            rst = (self._reader.state if self._reader else None) or {}
+            clicked = bool(rst.get("clicked"))
+            pseq = rst.get("pickSeq")
+            cards_empty = not any(payload.get("cards") or [])
+            next_buy = (payload.get("recLog") or {}).get("nextBuy") or None
+            fl = getattr(self, "_flow", None)
+            was_clicked = getattr(self, "_flow_clicked", False)
+            self._flow_clicked = clicked
+            if clicked and not was_clicked:  # 클릭이 막 잡힌 순간부터 잰다 (같은 선택 화면에서 한 번만)
+                fl = self._flow = {"t0": now, "seq": pseq, "buy0": next_buy, "back": 0}
+            if fl is not None:
+                if cards_empty and "tip" not in fl:
+                    fl["tip"] = now                      # 게임 화면 카드 팁이 실제로 사라진 순간
+                elif not cards_empty and "tip" in fl and "pick" not in fl:
+                    fl["back"] += 1                      # 리롤·선택 실패로 선택 화면이 다시 떠 팁이 돌아왔다
+                    fl.pop("tip")
+                if pseq != fl["seq"] and "pick" not in fl:
+                    fl["pick"] = now                     # 무엇을 골랐는지 확정된 순간
+                if "pick" in fl and next_buy and next_buy != fl["buy0"] and "buy" not in fl:
+                    fl["buy"] = now                      # 그 증강을 넣고 다시 뽑은 아이템 추천이 화면에 간 순간
+                done = "buy" in fl or now - fl["t0"] > 40
+                if done:
+                    rel = lambda k: round(fl[k] - fl["t0"], 2) if k in fl else None
+                    self._rec.event("pickflow", {
+                        "tip": rel("tip"),     # 클릭 → 팁 사라짐 (초)
+                        "pick": rel("pick"),   # 클릭 → 선택 확정
+                        "buy": rel("buy"),     # 클릭 → 아이템 추천 표시
+                        "lag": (round(fl["buy"] - fl["tip"], 2) if "buy" in fl and "tip" in fl else None),
+                        "back": fl["back"],    # 그 사이 팁이 되돌아온 횟수 (리롤·선택 실패)
+                        "nth": self._flow_n})
+                    self._flow_n += 1
+                    self._flow = None
             # 추천 자체(증강 Top3·순위·다음 구매·빌드·엔진 판)도 바뀔 때만 (v0.1.96 P1 §11.4).
             # '무엇을 권했나'를 되짚으려면 화면 글(cards)만으로는 모자라고 순위·근거가 있어야 한다
             if payload.get("recLog"):
@@ -1734,6 +1775,7 @@ def main():
         except Exception as e:
             diag.write(f"화면 엔진 우선순위 바꾸기 실패: {str(e)[:100]}")
         api._hud_last = None  # 새 판: 안내 상자 바뀜(boxchange)을 지난 판 글과 견주지 않게
+        api._flow, api._flow_clicked, api._flow_n = None, False, 1  # 증강 선택 흐름(pickflow) 재기 초기화
         rec.start(st.get("champion"), {"mode": st.get("gameMode"), "enemies": st.get("enemies"), "version": APP_VERSION,
                                        "wall": round(time.time(), 1)})  # 기록 시각(t)의 기준 (윈도우 재현 도구가 지연을 잰다)
 
