@@ -112,4 +112,65 @@ for (const nm of (ALL ? silent : silent.slice(0, 8))) console.log("    - " + nm)
 if (!ALL && silent.length > 8) console.log("    … 외 " + (silent.length - 8) + "종 (--all 로 전부)");
 if (ALL) { console.log("  (화면이 밝히고 있는 것)"); for (const nm of told) console.log("    - " + nm); }
 
+// --- 수치 점검: 구조가 아니라 '겹쳤을 때 값이 맞나' (v0.1.96 P5) ---
+// 구조 점검만으로는 증강끼리 겹쳤을 때 상한·곱연산·조건이 지켜지는지 알 수 없다.
+const St = global.Stats;
+const num = [], numOk = [];
+const champOf = (id) => d.champions.find((c) => c.id === id);
+const OPTS = { aram: true };
+const totOf = (c, augs) => St.computeStats(c, 18, [], S.augStatsOf(augs, d.rules, c), OPTS).total;
+const ruleHas = (a, k) => ((ruleOf(a).statsResolved || {})[k] != null);
+
+// 1 공격 속도 상한: 공격 속도를 주는 증강을 전부 겹쳐도 모드 상한을 넘지 않아야 한다
+{
+  const c = champOf("Caitlyn") || d.champions[0];
+  const asAugs = d.augments.filter((a) => ruleHas(a, "AS") || ruleHas(a, "ASmult"));
+  const cap = (c.modeStats || {}).asCap || 2.5;
+  const t = totOf(c, asAugs);
+  (t.AS <= cap + 1e-6 ? numOk : num).push("공격 속도 상한: " + c.name + " + 공속 증강 " + asAugs.length
+    + "종 -> " + t.AS.toFixed(2) + " (상한 " + cap + ")");
+}
+// 2 관통력 %: 두 개를 겹치면 더하기가 아니라 곱하기여야 한다 (35%+35% = 57.75%)
+{
+  const c = champOf("Lux") || d.champions[0];
+  const pen = d.augments.filter((a) => ruleHas(a, "MPENP")).slice(0, 2);
+  if (pen.length === 2) {
+    const a1 = totOf(c, [pen[0]]).MPENP, a2 = totOf(c, [pen[1]]).MPENP, both = totOf(c, pen).MPENP;
+    const want = 1 - (1 - a1) * (1 - a2);
+    (Math.abs(both - want) < 1e-6 ? numOk : num).push("관통력 %: " + pen[0].name + " " + (a1 * 100).toFixed(1)
+      + "% + " + pen[1].name + " " + (a2 * 100).toFixed(1) + "% -> " + (both * 100).toFixed(1)
+      + "% (곱연산이면 " + (want * 100).toFixed(1) + "%)");
+  }
+}
+// 3 아이템이 있어야 터지는 효과: 그 아이템이 없으면 0 이어야 한다
+{
+  const c = champOf("Lux") || d.champions[0];
+  let n = 0, miss = 0;
+  for (const a of d.augments) {
+    if (!(a.effects || []).some((e) => e.needsItem)) continue;
+    n++;
+    const t = totOf(c, [a]);
+    if ((t.effects || []).some((r) => r.src === a.name && r.hit > 0)) miss++;
+  }
+  (miss === 0 ? numOk : num).push("아이템이 있어야 터지는 효과 " + n + "종: 아이템 없이 값이 나오는 것 " + miss + "종");
+}
+// 4 마나를 써야 나오는 효과: 마나가 자원이 아닌 챔피언에게는 0 이어야 한다
+{
+  const noMana = d.champions.filter((c) => c.partype !== "마나").slice(0, 3);
+  let n = 0; const bad2 = [];
+  for (const a of d.augments) {
+    if (!(a.effects || []).some((e) => e.needsMana)) continue;
+    n++;
+    for (const c of noMana) {
+      const b = St.evaluate(c, 18, [], [], OPTS).m, m = St.evaluate(c, 18, [], S.augStatsOf([a], d.rules, c), OPTS).m;
+      if (Math.abs(m.ehp - b.ehp) > 1 || Math.abs(m.combo - b.combo) > 1) bad2.push(a.name + "/" + c.name);
+    }
+  }
+  (bad2.length === 0 ? numOk : num).push("마나를 써야 나오는 효과 " + n + "종: 무자원 챔피언에게 값이 붙는 것 "
+    + bad2.length + "건 " + bad2.join(", "));
+}
+console.log("\n== 수치 점검 (겹쳤을 때) ==");
+console.log(num.length ? num.map((b) => "  !! " + b).join("\n") : "  이상 없음");
+for (const o of numOk) console.log("  ok " + o);
+
 console.log(`\n설명에 있는데 계산·근거 어디에도 없는 자리: ${gaps}건 · 구조 이상: ${bad.length}건`);
