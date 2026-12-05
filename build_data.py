@@ -1421,11 +1421,19 @@ def configure(out=None, cache=None, refresh=None):
         REFRESH = refresh
 
 
+def rules_hash(rules):
+    """rules.json 내용의 지문. 칸 순서·줄 끝이 달라도 같은 내용이면 같은 값"""
+    return hashlib.sha256(json.dumps(rules, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+
+
 def main():
     # rules.json 은 챔피언 모드 능력치(mode)부터 증강·아이템 규칙까지 이 함수 곳곳에서 쓴다 → 맨 앞에서 한 번만 읽는다.
     # 2026-12-03 ~ 12-05: 아래 modeStats 가 rules 를 먼저 쓰는데 읽기는 한참 뒤였다 → UnboundLocalError 로
     # build_data.py 가 끝까지 못 돌았고, 근접 +15 방어력·마법 저항력(Phase 6 P0)이 web/data.json 에 못 들어갔다
     rules = json.loads((ROOT / "rules.json").read_text(encoding="utf-8"))
+    # 지문은 '읽은 그대로'에서 뜬다. 아래에서 rules 에 계산한 칸(statsResolved 등)을 채워 넣기 때문에
+    # 나중에 뜨면 rules.json 과 안 맞는다 (tools/data_check.py 가 그 둘을 견준다)
+    rules_fingerprint = rules_hash(rules)
     CACHE.mkdir(parents=True, exist_ok=True)
     for d in ("champion", "item", "augment"):
         (ICONS / d).mkdir(parents=True, exist_ok=True)
@@ -2078,6 +2086,9 @@ def main():
     sources = build_sources(FETCHED, pn_url if patch else None)
     data = {"version": version, "dataVersion": cd_version, "sources": sources, "patchNotes": patch,
             "builtAt": time.strftime("%Y-%m-%d %H:%M"), "mode": MODE, "iconExt": icon_ext, "iconWebpOnly": webp_only,
+            # 이 데이터가 어느 rules.json 으로 만들어졌는지 (tools/data_check.py 가 빌드 앞에서 본다).
+            # 글자 차이·순서에 안 흔들리게 정규화해서 해시한다 (줄 끝 차이·git 체크아웃으로 오탐이 나지 않게)
+            "rulesHash": rules_fingerprint,
             "format": DATA_FORMAT, "tags": TAGS, "rules": rules,
             "disabled": disabled,
             "wikiFallback": wiki_fb,
