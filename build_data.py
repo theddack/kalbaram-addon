@@ -794,8 +794,10 @@ def resolve_rule_stats(rules, aug_spells):
                 if e is None:
                     warn.append(f"{aid}.{key}: 계산식 '{v['calc']}' 해석 실패")
                     continue
-                if v.get("scale", 1) != 1:
-                    e = e.scale(v["scale"])
+                # scale = 단위 맞추기, times = 가정 배수(최대 중첩 수 등 — 이유는 basis 에)
+                mul = v.get("scale", 1) * v.get("times", 1)
+                if mul != 1:
+                    e = e.scale(mul)
                 # 능력치 계수(ratios)가 있으면 화면이 최종 능력치로 계산한다 (stats.js 늦은 능력치).
                 # 계수는 작을 수 있어 자릿수를 넉넉히 (범람: 최대 마나 1당 0.00005 가 소수 넷째 자리 반올림으로 0 이 됐다)
                 out[key] = {"base": [round(e.base, 8)], **({"lvl": [round(x, 8) for x in e.lvl]} if e.lvl else {}),

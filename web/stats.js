@@ -1087,10 +1087,12 @@
     // "스킬로 적을 이동 불가로 만들면" 같은 조건은 예전엔 '네 스킬 전부'로 셌다 (굶주린 속박·잔혹 행위 …).
     // 이제 그 갈래에 드는 스킬만 센다 — 빈도를 세는 규칙(한 스킬 최대 CAST_MIN_CD 초에 1번)은 cast 와 똑같다.
     // 갈래 가리기의 근거: cc(설명에 적힌 군중 제어 시간) · feats(설명 열쇠말, rules.json 의 requires 와 같은 자리).
-    //   둘 다 설명 글에서 뽑은 것이라 빠지는 스킬이 있다 (예: 자르반 R 대격변) — 적게 잡히는 쪽이라 과대 계산은 안 난다.
+    //   둘 다 설명 글에서 뽑은 것이라 빠지는 스킬이 있다 — 적게 잡히는 쪽이라 과대 계산은 안 난다.
+    //   2026-12-06 v0.1.96: 넉백·에어본도 군중 제어라 castCC 에 넣었다 (그레이브즈 E·칼리스타 R·퀸 E·트런들 R 등).
+    //   그래도 설명에 시간도 열쇠말도 없는 스킬은 못 잡는다 — 사미라·케넨은 군중 제어 스킬이 있는데도 castCC 가 0 이다.
     const CAST_KIND = {
       cast: () => true,
-      castCC: (s) => (s.cc || 0) > 0 || (s.feats || []).includes("immobilize"),
+      castCC: (s) => (s.cc || 0) > 0 || (s.feats || []).includes("immobilize") || (s.feats || []).includes("knockback"),
       castKnock: (s) => (s.feats || []).includes("knockback"),
       castHeal: (s) => (s.heal || 0) > 0 || (s.shield || 0) > 0,  // 아군에게 가는 몫만 (자기 회복은 selfHeal 로 따로 있다)
       castDmg: (s) => (s.dmg || 0) > 0,
