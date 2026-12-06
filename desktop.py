@@ -43,7 +43,7 @@ TITLE = "칼바람 증강 Addon"
 # 기록을 보면 어느 쪽으로 한 판인지 바로 갈린다. 숫자만 읽는 version_tuple 에는 영향이 없어
 # 새 버전 알림(0.1.95 < 0.1.96)도 안 뜬다. 정식 릴리스로 태그를 달기 전에 '-dev1' 을 떼야 한다
 # (빌드 워크플로가 태그 = APP_VERSION 을 확인한다). 기존 배포본(v0.1.95)은 그대로 두고 따로 쓴다
-APP_VERSION = "0.1.96-dev2"  # 릴리스 태그(v0.1.96)와 같아야 한다 (빌드 워크플로가 확인)
+APP_VERSION = "0.1.96-dev3"  # 릴리스 태그(v0.1.96)와 같아야 한다 (빌드 워크플로가 확인)
 RELEASES_API = "https://api.github.com/repos/theddack/kalbaram-addon/releases/latest"
 RELEASES_PAGE = "https://github.com/theddack/kalbaram-addon/releases/latest"
 
