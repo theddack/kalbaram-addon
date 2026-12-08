@@ -461,6 +461,16 @@ class Tracker:
         세 칸을 다 새로고침한 뒤 '처형 시간'을 골랐는데 옛 이름 '마법 명사수'로 기록, 한 판 내내 틀린 증강으로 계산)"""
         if self._last is None or slot is None:
             return
+        # 그 칸을 새로고침했다 = 그 칸은 안 골랐다. 카드를 고르면 선택 화면이 바로 닫히므로, 고른 칸을 새로고침할 수는 없다.
+        # 그 칸을 가리킨 앞선 클릭(빗나감·눌렀지만 안 골라짐)은 근거가 아니다 → 지운다. 다른 칸을 가리킨 클릭은 그대로 둔다
+        # (2026-12-06 스몰더 판 26.0초: 0번 칸(광휘의 검 업그레이드)을 눌렀지만 안 골라져 0.9초 뒤 그 칸을 새로고침했는데,
+        #  그 클릭이 남아 있다가 화면이 닫힐 때 0번 칸의 **새 이름** 축소 엔진을 고른 증강으로 기록했다. 정답은 전부 다 무너뜨려였다, v0.1.96 P0)
+        if self._click == slot:
+            self._click = None
+        if self._guess == slot:
+            self._guess = None
+        if self._weak == slot:
+            self._weak = None
         self._reroll_wait.add(slot)
         rr = list(self.state.get("rerolled") or [False] * 3)
         rr[slot] = True

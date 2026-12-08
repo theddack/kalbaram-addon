@@ -37,15 +37,24 @@ def first(ev, kind):
 
 
 def augment_section(games, detail=False):
+    """자리 기준과 묶음 기준을 따로 센다.
+
+    자리 기준: 경기 결과 n번째 칸 ↔ 기록 n번째 칸. 한 칸만 밀려도 전부 어긋남으로 세어진다.
+    묶음 기준: 그 판에서 고른 증강들의 모임끼리. 추천 계산은 묶음만 쓰므로 이쪽이 실제 영향이다
+    (2026-12-07 스몰더 판: 네 개를 다 맞혔는데 한 칸 돌아가 자리 기준으로는 0/4 였다, v0.1.96 P0)."""
     print("\n## 1. 증강 선택 인식")
     ok = 0
     bad = []
+    s_ok = s_wrong = s_miss = s_blank = 0  # 묶음 기준: 맞음 · 오인식 · 누락 · 미확정(빈칸)
+    g_pos = g_set = g_rot = g_all = 0      # 판 단위: 자리까지 맞음 · 묶음이 맞음 · 자리만 밀림 · 맞춰 본 판
     for g, ev in games:
         eog = first(ev, "eog")
         if not eog:
             print(f"  {g.name}: 경기 결과가 없어 맞춰 볼 수 없음")
             continue
         real, rec = eog.get("augments") or [], eog.get("picked") or []
+        g_all += 1
+        n_bad0 = len(bad)
         for i in range(max(len(real), len(rec))):
             a = real[i] if i < len(real) else None
             b = rec[i] if i < len(rec) else None
@@ -53,19 +62,53 @@ def augment_section(games, detail=False):
                 ok += 1
             else:
                 bad.append((g, ev, i, a, b))
-    print(f"  실제 고른 증강 {ok + len(bad)}개 중 맞음 {ok} · 어긋남 {len(bad)}")
+        # 묶음 기준: 같은 이름을 몇 개나 짚었나 (빈칸은 '미확정'으로 따로 센다)
+        left = collections.Counter(n for n in real if n)
+        blank = sum(1 for n in rec if not n)
+        hit = wrongs = 0
+        for n in rec:
+            if not n:
+                continue
+            if left[n] > 0:
+                left[n] -= 1
+                hit += 1
+            else:
+                wrongs += 1
+        s_ok += hit
+        s_wrong += wrongs
+        s_blank += blank
+        s_miss += max(0, sum(left.values()) - blank)  # 빈칸으로 설명되지 않는 누락
+        if len(bad) == n_bad0:
+            g_pos += 1
+            g_set += 1
+        elif wrongs == 0 and blank == 0 and sum(left.values()) == 0:
+            g_set += 1
+            g_rot += 1
+            print(f"    {first(ev, 'start').get('champion'):12} 자리만 밀림 — 묶음은 다 맞음 (오인식이 아니다)")
+    print(f"  [자리 기준] 실제 고른 증강 {ok + len(bad)}개 중 맞음 {ok} · 어긋남 {len(bad)}")
     wrong = [x for x in bad if x[4] is not None]
     miss = [x for x in bad if x[4] is None]
     print(f"    오인식(다른 증강으로 기록) {len(wrong)} · 누락(빈칸으로 기록) {len(miss)}")
+    print(f"  [묶음 기준] 증강 {s_ok + s_wrong + s_miss + s_blank}개 중 맞음 {s_ok} · 오인식 {s_wrong} · 누락 {s_miss} · 미확정(빈칸) {s_blank}")
+    print(f"  [판 단위] 맞춰 본 {g_all}판 중 자리까지 맞음 {g_pos} · 묶음이 맞음 {g_set} (그중 자리만 밀린 판 {g_rot})")
     for g, ev, i, a, b in bad:
         print(f"    {first(ev, 'start').get('champion'):12} {i+1}번  실제 '{a}' ↔ 기록 '{b}'")
-    # 증강 칸 확인(verify)이 실제로 얼마나 도는지
+    # 증강 칸 확인(verify)이 실제로 얼마나 도는지 + 못 돈 까닭 (hudskip·hudmiss)
     vr = collections.Counter()
+    why = collections.Counter()
     for _, ev in games:
         for x in ev:
-            if x.get("kind") == "verify":
+            k = x.get("kind")
+            if k == "verify":
                 vr[x.get("result")] += 1
+            elif k == "hudskip":
+                why[f"격자가 안 보여 건너뜀 (선 세기 {x.get('line')} < {x.get('need')})"] += 1
+            elif k == "hudmiss":
+                near = (x.get("near") or [[None, 0]])[0]
+                why[f"아이콘이 문턱에 못 미침 (가장 닮은 것 {near[1]} < {x.get('need')})"] += 1
     print(f"  증강 칸 확인 결과: {dict(vr)}")
+    if why:
+        print(f"    증강 칸을 못 읽은 까닭: {dict(why)}")
     if detail:
         for g, ev, i, a, b in bad:
             print("\n" + "=" * 90)

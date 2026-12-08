@@ -1166,6 +1166,35 @@ class AugOcr(unittest.TestCase):
         self.assertFalse(t.state["clicked"], "새로고침 = 아직 고르는 중")
         self.assertEqual(t._click, 1, "그 전 클릭은 그대로 (기존 규칙)")
 
+    def test_rerolling_a_slot_drops_an_earlier_click_on_that_same_slot(self):
+        """그 칸을 새로고침했다 = 그 칸은 안 골랐다. 앞선 클릭을 지워 새 카드 이름이 고른 증강이 되지 않게 (v0.1.96 P0).
+
+        2026-12-06 스몰더 판: 0번 칸을 눌렀지만 안 골라져 0.9초 뒤 그 칸을 새로고침했는데, 남아 있던 클릭이
+        화면이 닫힐 때 0번 칸의 새 이름(축소 엔진)을 고른 증강으로 기록했다. 정답은 전부 다 무너뜨려였다"""
+        t = self.o.Tracker()
+        t.feed(["광휘의 검 업그레이드", "치명적 리듬", "붐 앤 베이스"])
+        t.click(0)
+        self.assertEqual(t._click, 0)
+        t.reroll(0)
+        self.assertIsNone(t._click, "새로고침한 칸을 가리키던 클릭은 지운다")
+        t.feed(["축소 엔진", "치명적 리듬", "붐 앤 베이스"])
+        t.click(2)  # 그 뒤에 진짜로 고른 카드
+        t.feed(None)
+        t.feed(None)
+        self.assertEqual(t.state["picked"], "붐 앤 베이스", "뒤에 온 진짜 클릭이 쓰인다")
+
+    def test_rerolling_one_slot_keeps_a_click_on_another_slot(self):
+        """다른 칸을 가리킨 클릭은 새로고침과 상관없다 — 그대로 둔다 (2026-11-17 파이크 판 규칙을 지킨다)"""
+        t = self.o.Tracker()
+        t.feed(["불여우", "치명적 리듬", "붐 앤 베이스"])
+        t.click(0)
+        t.reroll(2)
+        self.assertEqual(t._click, 0, "다른 칸 새로고침은 그 클릭을 건드리지 않는다")
+        t.feed(["불여우", "치명적 리듬", "대지의 영혼"])
+        t.feed(None)
+        t.feed(None)
+        self.assertEqual(t.state["picked"], "불여우")
+
     def test_waiting_gets_shorter_after_a_sure_click_without_loosening_the_check(self):
         """확실히 누른 뒤에는 다음 읽기까지 짧게 쉰다. 닫힘 판정 기준(연속 2번 못 읽기)은 그대로다 (v0.1.96 P5)"""
         self.assertLess(self.o.CLICK_FAST, self.o.INTERVAL, "누른 뒤가 평소보다 짧아야 한다")
