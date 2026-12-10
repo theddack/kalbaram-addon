@@ -8,14 +8,14 @@
  },
  "env": {
   "root": "E:\\Downloads\\07.Etc\\AI_PROJECT\\kalbaram-addon",
-  "git": "6b5bad3",
+  "git": "b011abc",
   "hash": {
    "stats": "c722f2d6003e6bf5",
    "scoring": "00b52e15622fc91b",
    "data": "be810faeddf4d042",
    "rules": "81df025e9000ba73"
   },
-  "pid": 10808,
+  "pid": 16876,
   "node": "v24.20.0",
   "loaded": [
    "E:\\Downloads\\07.Etc\\AI_PROJECT\\kalbaram-addon\\web\\stats.js",
@@ -32,7 +32,7 @@
    "SHIELD": 0
   },
   "targetIsDefault": true,
-  "setTargetCalls": 0
+  "setTargetCalls": 52
  },
  "scenes": {
   "solo:Garen": {
@@ -18595,59 +18595,59 @@
    "top": [
     {
      "name": "삼위일체",
-     "score": 3.2184,
+     "score": 3.2186,
      "tag": 4.428,
      "parts": {
-      "combo": 0.3351,
-      "dps": 0.529,
+      "combo": 0.3361,
+      "dps": 0.528,
       "ehp": 0.1159,
       "mobility": 0.0395
      }
     },
     {
      "name": "정수 약탈자",
-     "score": 2.9802,
+     "score": 2.9785,
      "tag": 3.837,
      "parts": {
-      "combo": 0.296,
-      "dps": 0.5879
+      "combo": 0.2965,
+      "dps": 0.5862
      }
     },
     {
      "name": "월식",
-     "score": 2.7296,
+     "score": 2.7308,
      "tag": 4.474,
      "parts": {
-      "combo": 0.2084,
-      "dps": 0.3607,
+      "combo": 0.2107,
+      "dps": 0.3589,
       "ehp": 0.0388
      }
     },
     {
      "name": "마나무네",
-     "score": 2.7202,
+     "score": 2.7164,
      "tag": 4.516,
      "parts": {
-      "combo": 0.1617,
-      "dps": 0.4004
+      "combo": 0.1613,
+      "dps": 0.3984
      }
     },
     {
      "name": "도미닉 경의 인사",
-     "score": 2.6361,
+     "score": 2.6358,
      "tag": 3.216,
      "parts": {
-      "combo": 0.3293,
-      "dps": 0.4892
+      "combo": 0.3291,
+      "dps": 0.4893
      }
     },
     {
      "name": "무한의 대검",
-     "score": 2.5126,
+     "score": 2.5104,
      "tag": 3.3,
      "parts": {
-      "combo": 0.2088,
-      "dps": 0.5251
+      "combo": 0.2082,
+      "dps": 0.5243
      }
     }
    ],
@@ -18673,59 +18673,65 @@
      "Kayn"
     ],
     "enemyItems": 0,
-    "enemyMagic": 0.4
+    "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 110,
+     "MR": 70,
+     "HP": 3300,
+     "bonusHP": 300
+    }
    }
   },
   "game:jhin_20261018:303": {
    "top": [
     {
      "name": "정수 약탈자",
-     "score": 1.7837,
+     "score": 1.7725,
      "tag": 0.5649,
      "parts": {
-      "combo": 0.3085,
-      "dps": 0.5926
+      "combo": 0.3083,
+      "dps": 0.5855
      },
      "link": true
     },
     {
      "name": "도미닉 경의 인사",
-     "score": 1.6763,
+     "score": 1.7675,
      "tag": 0.4997,
      "parts": {
-      "combo": 0.3321,
-      "dps": 0.4972
+      "combo": 0.3567,
+      "dps": 0.5217
      },
      "link": true
     },
     {
      "name": "삼위일체",
-     "score": 1.5854,
+     "score": 1.575,
      "tag": 0.1499,
      "parts": {
-      "combo": 0.3344,
-      "dps": 0.5174,
+      "combo": 0.3341,
+      "dps": 0.5111,
       "ehp": 0.1159,
       "mobility": 0.0395
      }
     },
     {
      "name": "무한의 대검",
-     "score": 1.5047,
+     "score": 1.4944,
      "tag": 0.5085,
      "parts": {
-      "combo": 0.2154,
-      "dps": 0.5636
+      "combo": 0.2156,
+      "dps": 0.5565
      },
      "link": true
     },
     {
      "name": "루난의 허리케인",
-     "score": 1.4198,
+     "score": 1.4105,
      "tag": 1.6338,
      "parts": {
-      "combo": 0.0456,
-      "dps": 0.46,
+      "combo": 0.0457,
+      "dps": 0.4538,
       "mobility": 0.0434
      },
      "link": true,
@@ -18733,11 +18739,11 @@
     },
     {
      "name": "세릴다의 원한",
-     "score": 1.469,
+     "score": 1.4593,
      "tag": 0.1915,
      "parts": {
-      "combo": 0.294,
-      "dps": 0.4891,
+      "combo": 0.2927,
+      "dps": 0.4847,
       "control": 0.0833
      },
      "tie": "점수 비슷 → 라이엇 추천 우선"
@@ -18767,60 +18773,67 @@
      "Kayn"
     ],
     "enemyItems": 5,
-    "enemyMagic": 0.4
+    "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 110,
+     "MR": 65,
+     "HP": 3500,
+     "bonusHP": 500
+    }
    }
   },
   "game:jhin_20261018:604": {
    "top": [
     {
      "name": "도미닉 경의 인사",
-     "score": 2.6115,
+     "score": 3.1552,
      "tag": 0.4909,
      "parts": {
-      "combo": 0.3095,
-      "dps": 0.4031
+      "combo": 0.3908,
+      "dps": 0.488
      },
-     "link": true
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "정수 약탈자",
-     "score": 2.1767,
+     "score": 2.1423,
      "tag": 0.5324,
      "parts": {
-      "combo": 0.2205,
-      "dps": 0.3652
+      "combo": 0.2204,
+      "dps": 0.3603
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "필멸자의 운명",
-     "score": 2.1207,
+     "score": 2.0904,
      "tag": 0.4909,
      "parts": {
-      "combo": 0.2404,
-      "dps": 0.3286
+      "combo": 0.2394,
+      "dps": 0.3255
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "세릴다의 원한",
-     "score": 2.2307,
+     "score": 2.1969,
      "tag": 0.1651,
      "parts": {
-      "combo": 0.2634,
-      "dps": 0.373,
+      "combo": 0.2622,
+      "dps": 0.3698,
       "control": 0.0833
      }
     },
     {
      "name": "루난의 허리케인",
-     "score": 2.1016,
+     "score": 2.0604,
      "tag": 1.4776,
      "parts": {
-      "combo": 0.0514,
-      "dps": 0.4212,
+      "combo": 0.0515,
+      "dps": 0.4149,
       "mobility": 0.0385
      },
      "link": true,
@@ -18828,11 +18841,11 @@
     },
     {
      "name": "무한의 대검",
-     "score": 2.0651,
+     "score": 2.0291,
      "tag": 0.4916,
      "parts": {
-      "combo": 0.1817,
-      "dps": 0.3812
+      "combo": 0.1818,
+      "dps": 0.3758
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
@@ -18869,6 +18882,12 @@
     ],
     "enemyItems": 9,
     "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 110,
+     "MR": 65,
+     "HP": 3950,
+     "bonusHP": 950
+    },
     "assumeAugs": [
      "ARAM_DontBlink",
      "ARAM_StatsOnStats"
@@ -18879,77 +18898,75 @@
    "top": [
     {
      "name": "도미닉 경의 인사",
-     "score": 3.8004,
+     "score": 4.9568,
      "tag": 0.3675,
      "parts": {
-      "combo": 0.3085,
-      "dps": 0.4254
+      "combo": 0.4301,
+      "dps": 0.555
      },
      "link": true
     },
     {
      "name": "루난의 허리케인",
-     "score": 3.6161,
+     "score": 3.4086,
      "tag": 1.0793,
      "parts": {
-      "combo": 0.0641,
-      "dps": 0.5807,
+      "combo": 0.0648,
+      "dps": 0.5576,
       "mobility": 0.0209
      },
      "link": true
     },
     {
+     "name": "세릴다의 원한",
+     "score": 3.1947,
+     "tag": 0.1601,
+     "parts": {
+      "combo": 0.2674,
+      "dps": 0.3713,
+      "control": 0.0833
+     },
+     "link": true
+    },
+    {
      "name": "필멸자의 운명",
-     "score": 3.0758,
+     "score": 3.1484,
      "tag": 0.3675,
      "parts": {
-      "combo": 0.2399,
-      "dps": 0.3487
+      "combo": 0.2543,
+      "dps": 0.3613
      },
      "link": true
     },
     {
      "name": "정수 약탈자",
-     "score": 3.0423,
+     "score": 2.9494,
      "tag": 0.4074,
      "parts": {
-      "combo": 0.2244,
-      "dps": 0.3545
+      "combo": 0.2219,
+      "dps": 0.3506
      },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.0148,
-     "tag": 0.1524,
-     "parts": {
-      "combo": 0.2352,
-      "dps": 0.3586
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
+     "link": true
     },
     {
      "name": "굶주린 히드라",
-     "score": 2.9885,
+     "score": 2.8928,
      "tag": 0.1727,
      "parts": {
-      "combo": 0.2747,
-      "dps": 0.31,
-      "ehp": 0.0442
+      "combo": 0.27,
+      "dps": 0.3062,
+      "ehp": 0.0389
      },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
+     "link": true
     }
    ],
    "raw": [
     "도미닉 경의 인사",
     "루난의 허리케인",
-    "필멸자의 운명",
     "세릴다의 원한",
+    "필멸자의 운명",
     "정수 약탈자",
-    "불경한 히드라"
+    "굶주린 히드라"
    ],
    "input": {
     "champ": "Jhin",
@@ -18976,6 +18993,12 @@
     ],
     "enemyItems": 16,
     "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 140,
+     "MR": 65,
+     "HP": 4100,
+     "bonusHP": 1100
+    },
     "assumeAugs": [
      "ARAM_DontBlink",
      "ARAM_StatsOnStats",
@@ -18987,80 +19010,80 @@
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 6.0832,
+     "score": 6.5099,
      "tag": 0.7812,
      "parts": {
-      "combo": 0.065,
-      "dps": 0.5877,
-      "ehp": 0.0096,
+      "combo": 0.0651,
+      "dps": 0.559,
+      "ehp": 0.0091,
       "mobility": 0.0209
      },
      "link": true
     },
     {
      "name": "불경한 히드라",
-     "score": 5.041,
+     "score": 5.2108,
      "tag": 0.1275,
      "parts": {
-      "combo": 0.2662,
-      "dps": 0.3414,
-      "ehp": 0.0147
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 4.5274,
-     "tag": 0.1436,
-     "parts": {
-      "combo": 0.3025,
-      "dps": 0.254,
-      "ehp": 0.0833
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 4.2282,
-     "tag": 0.3126,
-     "parts": {
-      "combo": 0.2148,
-      "dps": 0.284,
-      "ehp": 0.0139
+      "combo": 0.249,
+      "dps": 0.3113,
+      "ehp": 0.0127
      },
      "link": true
     },
     {
      "name": "필멸자의 운명",
-     "score": 4.1743,
+     "score": 5.163,
      "tag": 0.2638,
      "parts": {
-      "combo": 0.2023,
-      "dps": 0.2899,
-      "ehp": 0.0209
+      "combo": 0.229,
+      "dps": 0.3169,
+      "ehp": 0.0217
      },
      "link": true
     },
     {
-     "name": "발걸음 분쇄기",
-     "score": 3.8992,
-     "tag": 0.0776,
+     "name": "세릴다의 원한",
+     "score": 5.0724,
+     "tag": 0.1311,
      "parts": {
-      "combo": 0.2852,
-      "dps": 0.2004,
-      "ehp": 0.1352
+      "combo": 0.2364,
+      "dps": 0.3058,
+      "ehp": 0.0177,
+      "control": 0.0833
      },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 4.941,
+     "tag": 0.1436,
+     "parts": {
+      "combo": 0.3015,
+      "dps": 0.2416,
+      "ehp": 0.0783
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 4.6112,
+     "tag": 0.3126,
+     "parts": {
+      "combo": 0.2143,
+      "dps": 0.2723,
+      "ehp": 0.0131
+     },
+     "link": true
     }
    ],
    "raw": [
     "루난의 허리케인",
     "불경한 히드라",
-    "굶주린 히드라",
-    "정수 약탈자",
     "필멸자의 운명",
-    "세릴다의 원한"
+    "세릴다의 원한",
+    "굶주린 히드라",
+    "정수 약탈자"
    ],
    "input": {
     "champ": "Jhin",
@@ -19089,6 +19112,12 @@
     ],
     "enemyItems": 24,
     "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 155,
+     "MR": 90,
+     "HP": 4250,
+     "bonusHP": 1250
+    },
     "assumeAugs": [
      "ARAM_DontBlink",
      "ARAM_StatsOnStats",
@@ -19100,80 +19129,80 @@
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 6.0832,
+     "score": 6.4921,
      "tag": 0.7812,
      "parts": {
-      "combo": 0.065,
-      "dps": 0.5877,
-      "ehp": 0.0096,
+      "combo": 0.0651,
+      "dps": 0.5602,
+      "ehp": 0.009,
       "mobility": 0.0209
      },
      "link": true
     },
     {
      "name": "불경한 히드라",
-     "score": 5.041,
+     "score": 5.1915,
      "tag": 0.1275,
      "parts": {
-      "combo": 0.2662,
-      "dps": 0.3414,
-      "ehp": 0.0147
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 4.5274,
-     "tag": 0.1436,
-     "parts": {
-      "combo": 0.3025,
-      "dps": 0.254,
-      "ehp": 0.0833
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 4.2282,
-     "tag": 0.3126,
-     "parts": {
-      "combo": 0.2148,
-      "dps": 0.284,
-      "ehp": 0.0139
+      "combo": 0.249,
+      "dps": 0.3117,
+      "ehp": 0.0127
      },
      "link": true
     },
     {
      "name": "필멸자의 운명",
-     "score": 4.1743,
+     "score": 5.1413,
      "tag": 0.2638,
      "parts": {
-      "combo": 0.2023,
-      "dps": 0.2899,
-      "ehp": 0.0209
+      "combo": 0.229,
+      "dps": 0.3171,
+      "ehp": 0.0216
      },
      "link": true
     },
     {
-     "name": "발걸음 분쇄기",
-     "score": 3.8992,
-     "tag": 0.0776,
+     "name": "세릴다의 원한",
+     "score": 5.0511,
+     "tag": 0.1311,
      "parts": {
-      "combo": 0.2852,
-      "dps": 0.2004,
-      "ehp": 0.1352
+      "combo": 0.2364,
+      "dps": 0.306,
+      "ehp": 0.0176,
+      "control": 0.0833
      },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 4.9239,
+     "tag": 0.1436,
+     "parts": {
+      "combo": 0.3015,
+      "dps": 0.2422,
+      "ehp": 0.078
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 4.5955,
+     "tag": 0.3126,
+     "parts": {
+      "combo": 0.2143,
+      "dps": 0.2728,
+      "ehp": 0.013
+     },
+     "link": true
     }
    ],
    "raw": [
     "루난의 허리케인",
     "불경한 히드라",
-    "굶주린 히드라",
-    "정수 약탈자",
     "필멸자의 운명",
-    "세릴다의 원한"
+    "세릴다의 원한",
+    "굶주린 히드라",
+    "정수 약탈자"
    ],
    "input": {
     "champ": "Jhin",
@@ -19202,6 +19231,12 @@
     ],
     "enemyItems": 25,
     "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 155,
+     "MR": 90,
+     "HP": 4200,
+     "bonusHP": 1200
+    },
     "assumeAugs": [
      "ARAM_DontBlink",
      "ARAM_StatsOnStats",
@@ -19213,62 +19248,64 @@
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 4.3685,
+     "score": 4.2736,
      "tag": 2.2375,
      "parts": {
-      "combo": 0.1449,
-      "dps": 1.6209,
-      "ehp": 0.0346
+      "combo": 0.1473,
+      "dps": 1.5718,
+      "ehp": 0.035
      }
     },
     {
      "name": "삼위일체",
-     "score": 3.7427,
+     "score": 3.7993,
      "tag": 2.7845,
      "parts": {
-      "combo": 1.1086,
-      "dps": 0.4838,
+      "combo": 1.1394,
+      "dps": 0.4896,
       "ehp": 0.1259,
       "mobility": 0.0395
      }
     },
     {
      "name": "내셔의 이빨",
-     "score": 3.4494,
+     "score": 3.444,
      "tag": 4.9585,
      "parts": {
-      "combo": 0.0971,
-      "dps": 0.6557,
+      "combo": 0.0987,
+      "dps": 0.6518,
       "ehp": 0.0304
-     }
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
     },
     {
      "name": "정수 약탈자",
-     "score": 3.4098,
+     "score": 3.4606,
      "tag": 2.917,
      "parts": {
-      "combo": 0.8517,
-      "dps": 0.4944,
+      "combo": 0.8744,
+      "dps": 0.5032,
       "ehp": 0.0285
      }
     },
     {
      "name": "리안드리의 고통",
-     "score": 3.1209,
+     "score": 3.0568,
      "tag": 3.4125,
      "parts": {
-      "combo": 0.8327,
-      "dps": 0.253,
+      "combo": 0.8,
+      "dps": 0.2447,
       "ehp": 0.1177
-     }
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
     },
     {
      "name": "루덴의 메아리",
-     "score": 2.9651,
+     "score": 2.9661,
      "tag": 4.515,
      "parts": {
-      "combo": 0.4408,
-      "dps": 0.2518,
+      "combo": 0.4467,
+      "dps": 0.248,
       "ehp": 0.038
      },
      "tie": "점수 비슷 → 라이엇 추천 우선"
@@ -19277,10 +19314,10 @@
    "raw": [
     "몰락한 왕의 검",
     "삼위일체",
-    "내셔의 이빨",
     "정수 약탈자",
-    "리안드리의 고통",
-    "윤 탈 야생화살"
+    "내셔의 이빨",
+    "윤 탈 야생화살",
+    "크라켄 학살자"
    ],
    "input": {
     "champ": "Kaisa",
@@ -19296,73 +19333,79 @@
      "Rakan"
     ],
     "enemyItems": 0,
-    "enemyMagic": 0.6
+    "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 105,
+     "MR": 65,
+     "HP": 3000,
+     "bonusHP": 300
+    }
    }
   },
   "game:kaisa_20261017:310": {
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 4.4801,
+     "score": 4.3553,
      "tag": 2.2375,
      "parts": {
-      "combo": 0.1449,
-      "dps": 1.5294,
-      "ehp": 0.0369
+      "combo": 0.1473,
+      "dps": 1.4683,
+      "ehp": 0.0373
      }
     },
     {
      "name": "삼위일체",
-     "score": 3.8522,
+     "score": 3.913,
      "tag": 2.7845,
      "parts": {
-      "combo": 1.1086,
-      "dps": 0.4913,
+      "combo": 1.1394,
+      "dps": 0.4975,
       "ehp": 0.1259,
       "mobility": 0.0395
      }
     },
     {
      "name": "정수 약탈자",
-     "score": 3.6025,
+     "score": 3.661,
      "tag": 2.917,
      "parts": {
-      "combo": 0.9109,
-      "dps": 0.4995,
+      "combo": 0.9354,
+      "dps": 0.5089,
       "ehp": 0.0285
      },
      "link": true
     },
     {
      "name": "윤 탈 야생화살",
-     "score": 3.2714,
+     "score": 3.3015,
      "tag": 2.8425,
      "parts": {
-      "combo": 0.1811,
-      "dps": 0.8467,
+      "combo": 0.1842,
+      "dps": 0.8568,
       "ehp": 0.0285
      },
      "link": true
     },
     {
      "name": "크라켄 학살자",
-     "score": 3.2185,
+     "score": 3.2541,
      "tag": 2.603,
      "parts": {
-      "combo": 0.163,
-      "dps": 0.8767,
+      "combo": 0.1657,
+      "dps": 0.8894,
       "ehp": 0.0256,
       "mobility": 0.0353
      }
     },
     {
      "name": "굶주린 히드라",
-     "score": 2.9874,
+     "score": 3.0289,
      "tag": 2.688,
      "parts": {
-      "combo": 0.5011,
-      "dps": 0.53,
-      "ehp": 0.0545
+      "combo": 0.5129,
+      "dps": 0.54,
+      "ehp": 0.055
      }
     }
    ],
@@ -19390,83 +19433,88 @@
      "Rakan"
     ],
     "enemyItems": 2,
-    "enemyMagic": 0.6
+    "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 105,
+     "MR": 65,
+     "HP": 2950,
+     "bonusHP": 250
+    }
    }
   },
   "game:kaisa_20261017:612": {
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 5.8599,
+     "score": 5.9904,
      "tag": 0.2129,
      "parts": {
-      "combo": 0.0685,
-      "dps": 0.8284,
-      "ehp": 0.0481
+      "combo": 0.0666,
+      "dps": 0.8338,
+      "ehp": 0.0489
      }
     },
     {
      "name": "루난의 허리케인",
-     "score": 4.7798,
+     "score": 4.9245,
      "tag": 0.7393,
      "parts": {
-      "dps": 0.6672,
+      "dps": 0.6768,
       "mobility": 0.0405
      },
      "link": true
     },
     {
-     "name": "경계",
-     "score": 4.0415,
-     "tag": 0.2113,
+     "name": "도미닉 경의 인사",
+     "score": 4.2372,
+     "tag": 0.1409,
      "parts": {
-      "combo": 0.1633,
-      "dps": 0.5141,
-      "ehp": 0.1106
+      "combo": 0.2624,
+      "dps": 0.4985,
+      "ehp": 0.0173
      }
     },
     {
      "name": "윤 탈 야생화살",
-     "score": 3.8309,
+     "score": 3.9238,
      "tag": 0.2534,
      "parts": {
-      "combo": 0.0856,
-      "dps": 0.5172,
+      "combo": 0.0833,
+      "dps": 0.5227,
       "ehp": 0.0247
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
-     "name": "도미닉 경의 인사",
-     "score": 3.9837,
-     "tag": 0.1409,
+     "name": "경계",
+     "score": 4.0498,
+     "tag": 0.2113,
      "parts": {
-      "combo": 0.2471,
-      "dps": 0.4766,
-      "ehp": 0.0173
+      "combo": 0.1623,
+      "dps": 0.5066,
+      "ehp": 0.1106
      }
     },
     {
      "name": "정수 약탈자",
-     "score": 3.6609,
+     "score": 3.7556,
      "tag": 0.818,
      "parts": {
-      "combo": 0.4308,
-      "dps": 0.3078,
+      "combo": 0.4374,
+      "dps": 0.3129,
       "ehp": 0.0247
      },
-     "link": true,
-     "tie": "점수 비슷 → 고른 증강에 필요 우선"
+     "link": true
     }
    ],
    "raw": [
     "몰락한 왕의 검",
     "루난의 허리케인",
-    "경계",
     "도미닉 경의 인사",
+    "경계",
     "윤 탈 야생화살",
-    "구인수의 격노검"
+    "정수 약탈자"
    ],
    "input": {
     "champ": "Kaisa",
@@ -19489,82 +19537,85 @@
      "Rakan"
     ],
     "enemyItems": 8,
-    "enemyMagic": 0.6
+    "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 105,
+     "MR": 75,
+     "HP": 3150,
+     "bonusHP": 450
+    }
    }
   },
   "game:kaisa_20261017:914": {
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 7.4375,
+     "score": 7.7804,
      "tag": 0.7003,
      "parts": {
-      "dps": 0.7022,
+      "dps": 0.7141,
       "mobility": 0.0405
      },
      "link": true
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 7.1466,
+     "score": 7.3272,
      "tag": 0.2012,
      "parts": {
-      "combo": 0.0631,
-      "dps": 0.6723,
-      "ehp": 0.066
+      "combo": 0.0609,
+      "dps": 0.6705,
+      "ehp": 0.0674
      }
     },
     {
      "name": "도미닉 경의 인사",
-     "score": 5.6286,
+     "score": 5.9637,
      "tag": 0.137,
      "parts": {
-      "combo": 0.2352,
-      "dps": 0.4734,
+      "combo": 0.2459,
+      "dps": 0.4887,
       "ehp": 0.0169
      }
     },
     {
      "name": "무한의 대검",
-     "score": 5.2277,
+     "score": 5.4531,
      "tag": 0.1594,
      "parts": {
-      "combo": 0.1183,
-      "dps": 0.4691,
+      "combo": 0.1142,
+      "dps": 0.4783,
       "ehp": 0.0362
      },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
+     "link": true
     },
     {
      "name": "경계",
-     "score": 5.341,
+     "score": 5.3867,
      "tag": 0.1977,
      "parts": {
-      "combo": 0.158,
-      "dps": 0.4645,
+      "combo": 0.1586,
+      "dps": 0.4554,
       "ehp": 0.1102
      }
     },
     {
-     "name": "정수 약탈자",
-     "score": 4.5162,
-     "tag": 0.8125,
+     "name": "불경한 히드라",
+     "score": 4.9505,
+     "tag": 0.2616,
      "parts": {
-      "combo": 0.4226,
-      "dps": 0.279,
-      "ehp": 0.0241
-     },
-     "link": true,
-     "tie": "점수 비슷 → 고른 증강에 필요 우선"
+      "combo": 0.2391,
+      "dps": 0.3893,
+      "ehp": 0.0266
+     }
     }
    ],
    "raw": [
     "루난의 허리케인",
     "몰락한 왕의 검",
     "도미닉 경의 인사",
-    "경계",
     "무한의 대검",
+    "경계",
     "불경한 히드라"
    ],
    "input": {
@@ -19589,81 +19640,87 @@
      "Rakan"
     ],
     "enemyItems": 13,
-    "enemyMagic": 0.6
+    "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 105,
+     "MR": 80,
+     "HP": 3100,
+     "bonusHP": 400
+    }
    }
   },
   "game:kayle_20261015:2": {
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 3.1795,
+     "score": 3.1775,
      "tag": 1.1155,
      "parts": {
-      "combo": 0.0751,
-      "dps": 1.7695,
-      "ehp": 0.0127
+      "combo": 0.0754,
+      "dps": 1.7678,
+      "ehp": 0.0128
      }
     },
     {
      "name": "고속 연사포",
-     "score": 2.488,
+     "score": 2.4889,
      "tag": 3.836,
      "parts": {
-      "dps": 0.6434,
+      "dps": 0.644,
       "mobility": 0.0353
      },
      "tie": "점수 비슷 → 라이엇 추천 우선"
     },
     {
-     "name": "내셔의 이빨",
-     "score": 2.506,
-     "tag": 2.568,
-     "parts": {
-      "combo": 0.1126,
-      "dps": 0.872,
-      "ehp": 0.0067,
-      "support": 0.0412
-     }
-    },
-    {
      "name": "리치베인",
-     "score": 2.5045,
+     "score": 2.5098,
      "tag": 2.4975,
      "parts": {
-      "combo": 0.5433,
-      "dps": 0.3953,
+      "combo": 0.5454,
+      "dps": 0.3966,
       "ehp": 0.0084,
-      "support": 0.0516,
+      "support": 0.0511,
       "mobility": 0.0529
      }
     },
     {
+     "name": "내셔의 이빨",
+     "score": 2.5094,
+     "tag": 2.568,
+     "parts": {
+      "combo": 0.113,
+      "dps": 0.8738,
+      "ehp": 0.0067,
+      "support": 0.0409
+     }
+    },
+    {
      "name": "크라켄 학살자",
-     "score": 2.2633,
+     "score": 2.2601,
      "tag": 1.4442,
      "parts": {
-      "combo": 0.0845,
-      "dps": 1.0456,
+      "combo": 0.0848,
+      "dps": 1.043,
       "mobility": 0.0353
      }
     },
     {
      "name": "구인수의 격노검",
-     "score": 2.1912,
+     "score": 2.1935,
      "tag": 1.0376,
      "parts": {
-      "combo": 0.0985,
-      "dps": 1.0937,
+      "combo": 0.0989,
+      "dps": 1.0949,
       "ehp": 0.0025,
-      "support": 0.0155
+      "support": 0.0153
      },
      "tie": "점수 비슷 → 라이엇 추천 우선"
     }
    ],
    "raw": [
     "몰락한 왕의 검",
-    "내셔의 이빨",
     "리치베인",
+    "내셔의 이빨",
     "고속 연사포",
     "크라켄 학살자",
     "스태틱의 단검"
@@ -19682,30 +19739,36 @@
      "Kalista"
     ],
     "enemyItems": 0,
-    "enemyMagic": 0.7
+    "enemyMagic": 0.7,
+    "target": {
+     "ARMOR": 110,
+     "MR": 65,
+     "HP": 3200,
+     "bonusHP": 300
+    }
    }
   },
   "game:kayle_20261015:302": {
    "top": [
     {
      "name": "내셔의 이빨",
-     "score": 2.7467,
+     "score": 2.7704,
      "tag": 0.3843,
      "parts": {
-      "combo": 0.1517,
-      "dps": 0.8186,
+      "combo": 0.1521,
+      "dps": 0.8235,
       "ehp": 0.0066,
-      "support": 0.0249
+      "support": 0.0247
      },
      "link": true
     },
     {
      "name": "삼위일체",
-     "score": 2.5921,
+     "score": 2.5631,
      "tag": 0.7731,
      "parts": {
-      "combo": 0.3696,
-      "dps": 0.4871,
+      "combo": 0.3606,
+      "dps": 0.4824,
       "ehp": 0.1105,
       "mobility": 0.0418
      },
@@ -19713,44 +19776,44 @@
     },
     {
      "name": "경계",
-     "score": 2.4962,
+     "score": 2.499,
      "tag": 0.2601,
      "parts": {
-      "combo": 0.1065,
-      "dps": 0.7778,
+      "combo": 0.1054,
+      "dps": 0.7766,
       "ehp": 0.0999
      }
     },
     {
      "name": "스태틱의 단검",
-     "score": 2.3489,
+     "score": 2.3517,
      "tag": 0.9213,
      "parts": {
-      "combo": 0.1389,
-      "dps": 0.6021,
+      "combo": 0.1393,
+      "dps": 0.6003,
       "ehp": 0.0037,
-      "support": 0.014,
+      "support": 0.0139,
       "mobility": 0.0353
      }
     },
     {
      "name": "라바돈의 죽음모자",
-     "score": 2.3016,
+     "score": 2.3237,
      "tag": 0.1087,
      "parts": {
-      "combo": 0.3774,
-      "dps": 0.479,
+      "combo": 0.3784,
+      "dps": 0.4839,
       "ehp": 0.0165,
-      "support": 0.062
+      "support": 0.0614
      }
     },
     {
      "name": "정수 약탈자",
-     "score": 2.1532,
+     "score": 2.1262,
      "tag": 0.7681,
      "parts": {
-      "combo": 0.2858,
-      "dps": 0.4178
+      "combo": 0.2797,
+      "dps": 0.4115
      },
      "link": true
     }
@@ -19783,6 +19846,12 @@
     ],
     "enemyItems": 3,
     "enemyMagic": 0.7,
+    "target": {
+     "ARMOR": 115,
+     "MR": 65,
+     "HP": 3450,
+     "bonusHP": 550
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd"
     ]
@@ -19791,71 +19860,70 @@
   "game:kayle_20261015:604": {
    "top": [
     {
+     "name": "라바돈의 죽음모자",
+     "score": 4.2488,
+     "tag": 1.2474,
+     "parts": {
+      "combo": 0.392,
+      "dps": 0.553,
+      "ehp": 0.0193,
+      "support": 0.0655
+     }
+    },
+    {
      "name": "삼위일체",
-     "score": 3.9597,
+     "score": 3.8145,
      "tag": 3.6359,
      "parts": {
-      "combo": 0.2989,
-      "dps": 0.3146,
+      "combo": 0.2702,
+      "dps": 0.302,
       "ehp": 0.1102,
       "mobility": 0.0275
+     },
+     "link": true
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 3.6099,
+     "tag": 1.1261,
+     "parts": {
+      "combo": 0.3555,
+      "dps": 0.4379,
+      "ehp": 0.0082,
+      "support": 0.0279
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 3.3502,
+     "tag": 1.4224,
+     "parts": {
+      "combo": 0.3902,
+      "dps": 0.2745,
+      "ehp": 0.1045,
+      "support": 0.0176
+     }
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.1314,
+     "tag": 3.1378,
+     "parts": {
+      "combo": 0.2111,
+      "dps": 0.2614
      },
      "link": true,
      "tie": "점수 비슷 → 고른 증강에 필요 우선"
     },
     {
-     "name": "라바돈의 죽음모자",
-     "score": 4.1603,
-     "tag": 1.2474,
-     "parts": {
-      "combo": 0.3934,
-      "dps": 0.5398,
-      "ehp": 0.0193,
-      "support": 0.0646
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 3.4941,
-     "tag": 1.1261,
-     "parts": {
-      "combo": 0.351,
-      "dps": 0.4214,
-      "ehp": 0.0082,
-      "support": 0.0275
-     }
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.2607,
-     "tag": 3.1378,
-     "parts": {
-      "combo": 0.2312,
-      "dps": 0.2794
-     },
-     "link": true
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 3.1593,
-     "tag": 1.1708,
-     "parts": {
-      "combo": 0.3557,
-      "dps": 0.3155,
-      "ehp": 0.0078,
-      "support": 0.0261,
-      "mobility": 0.0317
-     }
-    },
-    {
      "name": "황혼과 새벽",
-     "score": 3.1593,
+     "score": 3.1971,
      "tag": 1.9985,
      "parts": {
-      "combo": 0.2809,
-      "dps": 0.2892,
+      "combo": 0.2798,
+      "dps": 0.2941,
       "ehp": 0.146,
-      "support": 0.0174
+      "support": 0.0176
      }
     }
    ],
@@ -19863,9 +19931,9 @@
     "라바돈의 죽음모자",
     "삼위일체",
     "공허의 지팡이",
-    "정수 약탈자",
-    "폭풍 쇄도",
-    "황혼과 새벽"
+    "리안드리의 고통",
+    "황혼과 새벽",
+    "폭풍 쇄도"
    ],
    "input": {
     "champ": "Kayle",
@@ -19890,6 +19958,12 @@
     ],
     "enemyItems": 8,
     "enemyMagic": 0.7,
+    "target": {
+     "ARMOR": 140,
+     "MR": 70,
+     "HP": 3650,
+     "bonusHP": 750
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd",
      "ARAM_MadScientist"
@@ -19900,79 +19974,81 @@
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 5.0436,
+     "score": 5.6859,
      "tag": 1.0367,
      "parts": {
-      "combo": 0.0331,
-      "dps": 0.6813,
-      "ehp": 0.048
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 4.7812,
-     "tag": 3.4219,
-     "parts": {
-      "combo": 0.3083,
-      "dps": 0.2641,
-      "ehp": 0.1098,
-      "mobility": 0.0225
+      "combo": 0.0332,
+      "dps": 0.7074,
+      "ehp": 0.0424
      },
      "link": true
     },
     {
      "name": "구인수의 격노검",
-     "score": 4.4847,
+     "score": 4.974,
      "tag": 1.0056,
      "parts": {
-      "combo": 0.0703,
-      "dps": 0.5716,
+      "combo": 0.0705,
+      "dps": 0.5847,
       "ehp": 0.0026,
-      "support": 0.0073
+      "support": 0.0072
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "라바돈의 죽음모자",
-     "score": 4.7013,
+     "score": 5.2265,
      "tag": 1.1476,
      "parts": {
-      "combo": 0.3588,
-      "dps": 0.3598,
+      "combo": 0.3597,
+      "dps": 0.3874,
       "ehp": 0.0204,
-      "support": 0.0572
+      "support": 0.0565
      }
     },
     {
-     "name": "정수 약탈자",
-     "score": 4.1471,
-     "tag": 2.8699,
+     "name": "삼위일체",
+     "score": 4.6526,
+     "tag": 3.4219,
      "parts": {
-      "combo": 0.2531,
-      "dps": 0.2571
+      "combo": 0.2586,
+      "dps": 0.2498,
+      "ehp": 0.1098,
+      "mobility": 0.0225
      },
-     "link": true
+     "link": true,
+     "tie": "점수 비슷 → 고른 증강에 필요 우선"
     },
     {
      "name": "경계",
-     "score": 4.1313,
+     "score": 4.6768,
      "tag": 0.9017,
      "parts": {
-      "combo": 0.0981,
-      "dps": 0.4913,
+      "combo": 0.1039,
+      "dps": 0.5145,
       "ehp": 0.0967
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 4.6213,
+     "tag": 1.0469,
+     "parts": {
+      "combo": 0.3435,
+      "dps": 0.3227,
+      "ehp": 0.0082,
+      "support": 0.0227
      }
     }
    ],
    "raw": [
     "몰락한 왕의 검",
-    "삼위일체",
     "라바돈의 죽음모자",
     "구인수의 격노검",
-    "정수 약탈자",
-    "경계"
+    "경계",
+    "삼위일체",
+    "공허의 지팡이"
    ],
    "input": {
     "champ": "Kayle",
@@ -20000,6 +20076,12 @@
     ],
     "enemyItems": 15,
     "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 185,
+     "MR": 75,
+     "HP": 3900,
+     "bonusHP": 950
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd",
      "ARAM_MadScientist",
@@ -20011,60 +20093,60 @@
    "top": [
     {
      "name": "삼위일체",
-     "score": 4.011,
+     "score": 4.0008,
      "tag": 1.8856,
      "parts": {
-      "combo": 0.8235,
-      "dps": 0.7196,
+      "combo": 0.8204,
+      "dps": 0.719,
       "ehp": 0.1162,
       "mobility": 0.0395
      }
     },
     {
      "name": "정수 약탈자",
-     "score": 3.7779,
+     "score": 3.7702,
      "tag": 2.1316,
      "parts": {
-      "combo": 0.6711,
-      "dps": 0.8007
+      "combo": 0.6689,
+      "dps": 0.8001
      }
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 3.6316,
+     "score": 3.6656,
      "tag": 1.4834,
      "parts": {
-      "combo": 0.1712,
-      "dps": 1.9237,
-      "ehp": 0.0138
+      "combo": 0.1711,
+      "dps": 1.9499,
+      "ehp": 0.0139
      }
     },
     {
      "name": "굶주린 히드라",
-     "score": 3.2121,
+     "score": 3.2079,
      "tag": 2.3718,
      "parts": {
-      "combo": 0.457,
-      "dps": 0.7474,
-      "ehp": 0.0171
+      "combo": 0.4559,
+      "dps": 0.7469,
+      "ehp": 0.0172
      }
     },
     {
      "name": "그림자 검",
-     "score": 3.0403,
+     "score": 3.0352,
      "tag": 2.2081,
      "parts": {
-      "combo": 0.4782,
-      "dps": 0.625
+      "combo": 0.4765,
+      "dps": 0.6253
      }
     },
     {
      "name": "무한의 대검",
-     "score": 2.7551,
+     "score": 2.7528,
      "tag": 1.7888,
      "parts": {
-      "combo": 0.3211,
-      "dps": 0.8636
+      "combo": 0.3207,
+      "dps": 0.863
      },
      "tie": "점수 비슷 → 라이엇 추천 우선"
     }
@@ -20093,59 +20175,55 @@
      "Quinn"
     ],
     "enemyItems": 3,
-    "enemyMagic": 0.6
+    "enemyMagic": 0.6,
+    "target": {
+     "ARMOR": 110,
+     "MR": 65,
+     "HP": 3250,
+     "bonusHP": 300
+    }
    }
   },
   "game:samira_20261017:592": {
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 5.178,
+     "score": 5.5968,
      "tag": 1.1162,
      "parts": {
-      "combo": 0.0849,
-      "dps": 0.9156,
-      "ehp": 0.0309
+      "combo": 0.0853,
+      "dps": 1.0134,
+      "ehp": 0.0296
+     },
+     "link": true
+    },
+    {
+     "name": "도미닉 경의 인사",
+     "score": 5.2201,
+     "tag": 1.1211,
+     "parts": {
+      "combo": 0.3158,
+      "dps": 0.6262
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "정수 약탈자",
-     "score": 4.5556,
+     "score": 4.4878,
      "tag": 1.7176,
      "parts": {
-      "combo": 0.3329,
-      "dps": 0.3971
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "도미닉 경의 인사",
-     "score": 4.6077,
-     "tag": 1.1211,
-     "parts": {
-      "combo": 0.2625,
-      "dps": 0.5545
+      "combo": 0.3288,
+      "dps": 0.3965
      }
     },
     {
-     "name": "불경한 히드라",
-     "score": 4.2499,
-     "tag": 1.6315,
-     "parts": {
-      "combo": 0.2362,
-      "dps": 0.4673
-     },
-     "link": true
-    },
-    {
      "name": "세릴다의 원한",
-     "score": 4.0775,
+     "score": 4.1172,
      "tag": 1.4311,
      "parts": {
-      "combo": 0.2496,
-      "dps": 0.428,
+      "combo": 0.2538,
+      "dps": 0.4384,
       "control": 0.1333
      },
      "link": true,
@@ -20153,12 +20231,21 @@
     },
     {
      "name": "굶주린 히드라",
-     "score": 4.2411,
+     "score": 4.1917,
      "tag": 1.908,
      "parts": {
-      "combo": 0.2682,
-      "dps": 0.3974,
-      "ehp": 0.0378
+      "combo": 0.2661,
+      "dps": 0.3968,
+      "ehp": 0.0363
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 4.1584,
+     "tag": 1.6315,
+     "parts": {
+      "combo": 0.2313,
+      "dps": 0.4611
      }
     }
    ],
@@ -20166,8 +20253,8 @@
     "몰락한 왕의 검",
     "도미닉 경의 인사",
     "정수 약탈자",
-    "불경한 히드라",
     "굶주린 히드라",
+    "불경한 히드라",
     "세릴다의 원한"
    ],
    "input": {
@@ -20193,6 +20280,12 @@
     ],
     "enemyItems": 8,
     "enemyMagic": 0.5,
+    "target": {
+     "ARMOR": 120,
+     "MR": 65,
+     "HP": 3650,
+     "bonusHP": 700
+    },
     "assumeAugs": [
      "TrustyWeapon"
     ]
@@ -20202,76 +20295,77 @@
    "top": [
     {
      "name": "도미닉 경의 인사",
-     "score": 6.182,
+     "score": 8.096,
      "tag": 1.0692,
      "parts": {
-      "combo": 0.2381,
-      "dps": 0.4134,
-      "ehp": 0.0228
-     }
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 5.5718,
-     "tag": 1.5363,
-     "parts": {
-      "combo": 0.239,
-      "dps": 0.3308,
-      "ehp": 0.0122
+      "combo": 0.3269,
+      "dps": 0.5171,
+      "ehp": 0.0251
      },
      "link": true
     },
     {
-     "name": "정수 약탈자",
-     "score": 5.1693,
-     "tag": 1.6237,
-     "parts": {
-      "combo": 0.3086,
-      "dps": 0.2335,
-      "ehp": 0.0147
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
      "name": "경계",
-     "score": 5.273,
+     "score": 5.6698,
      "tag": 0.8009,
      "parts": {
-      "combo": 0.1586,
-      "dps": 0.3893,
-      "ehp": 0.1035
+      "combo": 0.1634,
+      "dps": 0.4033,
+      "ehp": 0.1027
      }
     },
     {
-     "name": "필멸자의 운명",
-     "score": 4.9965,
-     "tag": 1.0692,
+     "name": "세릴다의 원한",
+     "score": 5.6134,
+     "tag": 1.3558,
      "parts": {
-      "combo": 0.1798,
-      "dps": 0.3352,
-      "ehp": 0.0197
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
+      "combo": 0.2339,
+      "dps": 0.3294,
+      "ehp": 0.014,
+      "control": 0.1333
+     }
     },
     {
-     "name": "루난의 허리케인",
-     "score": 4.9683,
-     "tag": 0.5262,
+     "name": "불경한 히드라",
+     "score": 5.3251,
+     "tag": 1.5363,
      "parts": {
-      "dps": 0.4895,
-      "ehp": 0.0112,
-      "mobility": 0.0405
+      "combo": 0.2258,
+      "dps": 0.3009,
+      "ehp": 0.0107
      },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
+     "link": true
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 5.0604,
+     "tag": 0.9259,
+     "parts": {
+      "combo": 0.0626,
+      "dps": 0.4093,
+      "ehp": 0.0095
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "필멸자의 운명",
+     "score": 5.315,
+     "tag": 1.0692,
+     "parts": {
+      "combo": 0.1876,
+      "dps": 0.3436,
+      "ehp": 0.0188
+     }
     }
    ],
    "raw": [
     "도미닉 경의 인사",
-    "불경한 히드라",
     "경계",
     "세릴다의 원한",
-    "정수 약탈자",
-    "필멸자의 운명"
+    "불경한 히드라",
+    "필멸자의 운명",
+    "구인수의 격노검"
    ],
    "input": {
     "champ": "Samira",
@@ -20298,6 +20392,12 @@
     ],
     "enemyItems": 16,
     "enemyMagic": 0.5,
+    "target": {
+     "ARMOR": 135,
+     "MR": 60,
+     "HP": 3900,
+     "bonusHP": 950
+    },
     "assumeAugs": [
      "TrustyWeapon"
     ]
@@ -20307,60 +20407,59 @@
    "top": [
     {
      "name": "몰락한 왕의 검",
-     "score": 6.5439,
+     "score": 6.4866,
      "tag": 1.8325,
      "parts": {
-      "combo": 0.1156,
-      "dps": 1.2601,
-      "ehp": 0.0293
+      "combo": 0.1155,
+      "dps": 1.2474,
+      "ehp": 0.0295
      }
     },
     {
      "name": "루난의 허리케인",
-     "score": 4.4734,
+     "score": 4.472,
      "tag": 1.9712,
      "parts": {
-      "combo": 0.0227,
-      "dps": 0.8176,
+      "combo": 0.0225,
+      "dps": 0.8174,
       "mobility": 0.0428
      }
     },
     {
      "name": "윤 탈 야생화살",
-     "score": 4.0143,
+     "score": 4.013,
      "tag": 1.9826,
      "parts": {
-      "combo": 0.1717,
-      "dps": 0.6582
+      "combo": 0.1715,
+      "dps": 0.658
      }
     },
     {
      "name": "도미닉 경의 인사",
-     "score": 3.8859,
+     "score": 3.9219,
      "tag": 1.5864,
      "parts": {
-      "combo": 0.2471,
-      "dps": 0.6362
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
+      "combo": 0.252,
+      "dps": 0.6424
+     }
     },
     {
      "name": "경계",
-     "score": 3.8953,
+     "score": 3.8945,
      "tag": 1.7237,
      "parts": {
-      "combo": 0.1918,
-      "dps": 0.6438,
+      "combo": 0.1902,
+      "dps": 0.6442,
       "ehp": 0.0891
      }
     },
     {
-     "name": "정수 약탈자",
-     "score": 3.6588,
-     "tag": 2.0868,
+     "name": "무한의 대검",
+     "score": 3.6559,
+     "tag": 1.597,
      "parts": {
-      "combo": 0.5412,
-      "dps": 0.4282
+      "combo": 0.2577,
+      "dps": 0.5796
      }
     }
    ],
@@ -20368,9 +20467,9 @@
     "몰락한 왕의 검",
     "루난의 허리케인",
     "윤 탈 야생화살",
-    "경계",
     "도미닉 경의 인사",
-    "정수 약탈자"
+    "경계",
+    "무한의 대검"
    ],
    "input": {
     "champ": "Tristana",
@@ -20390,69 +20489,75 @@
      "Twitch"
     ],
     "enemyItems": 3,
-    "enemyMagic": 0.4
+    "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 110,
+     "MR": 65,
+     "HP": 3150,
+     "bonusHP": 350
+    }
    }
   },
   "game:tristana_20261017:605": {
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 12.5725,
+     "score": 12.5687,
      "tag": 2.1771,
      "parts": {
-      "combo": 0.0228,
-      "dps": 0.8745,
+      "combo": 0.0223,
+      "dps": 0.8708,
       "mobility": 0.0481
      },
      "link": true
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 11.3628,
+     "score": 11.114,
      "tag": 0.3376,
      "parts": {
-      "combo": 0.1026,
-      "dps": 0.8274,
-      "ehp": 0.0651
+      "combo": 0.1022,
+      "dps": 0.8056,
+      "ehp": 0.0639
      },
      "link": true
     },
     {
      "name": "무한의 대검",
-     "score": 8.4205,
+     "score": 8.4241,
      "tag": 0.4482,
      "parts": {
-      "combo": 0.2551,
-      "dps": 0.5817
+      "combo": 0.2532,
+      "dps": 0.58
      },
      "link": true
     },
     {
      "name": "도미닉 경의 인사",
-     "score": 7.5886,
+     "score": 7.652,
      "tag": 0.4507,
      "parts": {
-      "combo": 0.2453,
-      "dps": 0.5206
+      "combo": 0.2445,
+      "dps": 0.5234
      }
     },
     {
      "name": "경계",
-     "score": 7.0955,
+     "score": 7.189,
      "tag": 0.3389,
      "parts": {
-      "combo": 0.1825,
-      "dps": 0.4955,
+      "combo": 0.1816,
+      "dps": 0.5007,
       "ehp": 0.0891
      }
     },
     {
      "name": "필멸자의 운명",
-     "score": 6.3633,
+     "score": 6.4114,
      "tag": 0.4507,
      "parts": {
-      "combo": 0.1931,
-      "dps": 0.4362
+      "combo": 0.1923,
+      "dps": 0.4382
      }
     }
    ],
@@ -20487,6 +20592,12 @@
     ],
     "enemyItems": 6,
     "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 115,
+     "MR": 65,
+     "HP": 3100,
+     "bonusHP": 300
+    },
     "assumeAugs": [
      "ARAM_Juiced"
     ]
@@ -20496,62 +20607,63 @@
    "top": [
     {
      "name": "무한의 대검",
-     "score": 26.2105,
+     "score": 26.7298,
      "tag": 0.2569,
      "parts": {
-      "combo": 0.2608,
-      "dps": 0.6364
+      "combo": 0.2576,
+      "dps": 0.6343
      },
      "link": true
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 22.2653,
+     "score": 22.5154,
      "tag": 0.2659,
      "parts": {
-      "combo": 0.0974,
-      "dps": 0.5476,
-      "ehp": 0.1312
+      "combo": 0.0967,
+      "dps": 0.5408,
+      "ehp": 0.1258
      },
      "link": true
     },
     {
      "name": "불경한 히드라",
-     "score": 17.3686,
+     "score": 17.3422,
      "tag": 0.2163,
      "parts": {
-      "combo": 0.3179,
-      "dps": 0.4124
+      "combo": 0.3066,
+      "dps": 0.4027
      },
      "link": true
     },
     {
      "name": "경계",
-     "score": 15.8481,
+     "score": 16.7037,
      "tag": 0.2458,
      "parts": {
-      "combo": 0.1687,
-      "dps": 0.3831,
+      "combo": 0.1702,
+      "dps": 0.3948,
       "ehp": 0.0891
      },
      "link": true
     },
     {
-     "name": "그림자 검",
-     "score": 14.2238,
-     "tag": 0.2398,
+     "name": "세릴다의 원한",
+     "score": 14.8822,
+     "tag": 0.1489,
      "parts": {
-      "combo": 0.3305,
-      "dps": 0.3328
+      "combo": 0.1978,
+      "dps": 0.3496,
+      "control": 0.1
      }
     },
     {
      "name": "구인수의 격노검",
-     "score": 13.4524,
+     "score": 13.955,
      "tag": 0.2072,
      "parts": {
-      "combo": 0.1322,
-      "dps": 0.326
+      "combo": 0.1318,
+      "dps": 0.3306
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
@@ -20562,8 +20674,8 @@
     "몰락한 왕의 검",
     "불경한 히드라",
     "경계",
-    "그림자 검",
-    "세릴다의 원한"
+    "세릴다의 원한",
+    "그림자 검"
    ],
    "input": {
     "champ": "Tristana",
@@ -20591,6 +20703,12 @@
     ],
     "enemyItems": 14,
     "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 125,
+     "MR": 65,
+     "HP": 3150,
+     "bonusHP": 400
+    },
     "assumeAugs": [
      "ARAM_Juiced"
     ]
@@ -20600,78 +20718,77 @@
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 42.8928,
+     "score": 43.7693,
      "tag": 1.5625,
      "parts": {
-      "combo": 0.0211,
-      "dps": 1.0683,
+      "combo": 0.0208,
+      "dps": 1.0508,
       "mobility": 0.0481
      },
      "link": true
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 23.2004,
+     "score": 23.4603,
      "tag": 0.3262,
      "parts": {
-      "combo": 0.0751,
-      "dps": 0.5771,
-      "ehp": 0.2219
-     },
-     "link": true
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 18.0242,
-     "tag": 0.2285,
-     "parts": {
-      "combo": 0.3424,
-      "dps": 0.4236
+      "combo": 0.0739,
+      "dps": 0.5627,
+      "ehp": 0.1929
      },
      "link": true
     },
     {
      "name": "경계",
-     "score": 16.2602,
+     "score": 18.4249,
      "tag": 0.3079,
      "parts": {
-      "combo": 0.1559,
-      "dps": 0.3946,
+      "combo": 0.1598,
+      "dps": 0.433,
       "ehp": 0.0915
      },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 17.2467,
+     "tag": 0.2285,
+     "parts": {
+      "combo": 0.3053,
+      "dps": 0.3931
+     },
+     "link": true
     },
     {
      "name": "발걸음 분쇄기",
-     "score": 14.0127,
+     "score": 14.1397,
      "tag": 0.2569,
      "parts": {
-      "combo": 0.4294,
-      "dps": 0.3137,
+      "combo": 0.3947,
+      "dps": 0.3092,
       "ehp": 0.1622
      },
      "link": true
     },
     {
-     "name": "굶주린 히드라",
-     "score": 13.586,
-     "tag": 0.312,
+     "name": "구인수의 격노검",
+     "score": 13.7164,
+     "tag": 0.2693,
      "parts": {
-      "combo": 0.4975,
-      "dps": 0.2961,
-      "ehp": 0.2644
+      "combo": 0.1004,
+      "dps": 0.3236
      },
-     "link": true
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
     }
    ],
    "raw": [
     "루난의 허리케인",
     "몰락한 왕의 검",
-    "불경한 히드라",
     "경계",
+    "불경한 히드라",
     "발걸음 분쇄기",
-    "굶주린 히드라"
+    "세릴다의 원한"
    ],
    "input": {
     "champ": "Tristana",
@@ -20700,6 +20817,12 @@
     ],
     "enemyItems": 20,
     "enemyMagic": 0.5,
+    "target": {
+     "ARMOR": 150,
+     "MR": 60,
+     "HP": 3150,
+     "bonusHP": 400
+    },
     "assumeAugs": [
      "ARAM_Juiced"
     ]
@@ -20709,53 +20832,53 @@
    "top": [
     {
      "name": "정수 약탈자",
-     "score": 3.459,
+     "score": 3.4692,
      "tag": 1.9521,
      "parts": {
-      "combo": 1.0008,
-      "dps": 0.3779
+      "combo": 1.0056,
+      "dps": 0.3783
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "삼위일체",
-     "score": 3.5441,
+     "score": 3.5556,
      "tag": 0.9355,
      "parts": {
-      "combo": 1.1478,
-      "dps": 0.4791,
+      "combo": 1.1533,
+      "dps": 0.4794,
       "ehp": 0.1259,
       "mobility": 0.0395
      }
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 2.5913,
+     "score": 2.5986,
      "tag": 0.8715,
      "parts": {
-      "combo": 0.1043,
-      "dps": 1.1299,
-      "ehp": 0.0136
+      "combo": 0.1048,
+      "dps": 1.1333,
+      "ehp": 0.0137
      }
     },
     {
      "name": "루난의 허리케인",
-     "score": 2.041,
+     "score": 2.0418,
      "tag": 2.0495,
      "parts": {
-      "dps": 0.6749,
+      "dps": 0.6753,
       "mobility": 0.0434
      },
      "link": true
     },
     {
      "name": "폭풍갈퀴",
-     "score": 1.9746,
+     "score": 1.9741,
      "tag": 1.8627,
      "parts": {
-      "combo": 0.1303,
-      "dps": 0.5292,
+      "combo": 0.131,
+      "dps": 0.5281,
       "mobility": 0.1129
      },
      "link": true,
@@ -20763,11 +20886,11 @@
     },
     {
      "name": "윤 탈 야생화살",
-     "score": 2.0201,
+     "score": 2.022,
      "tag": 1.0259,
      "parts": {
-      "combo": 0.1303,
-      "dps": 0.7499
+      "combo": 0.131,
+      "dps": 0.7502
      }
     }
    ],
@@ -20795,49 +20918,55 @@
      "Kaisa"
     ],
     "enemyItems": 2,
-    "enemyMagic": 0.4
+    "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 110,
+     "MR": 70,
+     "HP": 3200,
+     "bonusHP": 250
+    }
    }
   },
   "game:vayne_20261015:600": {
    "top": [
     {
-     "name": "루난의 허리케인",
-     "score": 4.7018,
-     "tag": 1.6252,
-     "parts": {
-      "dps": 0.6945,
-      "mobility": 0.0481
-     },
-     "link": true
-    },
-    {
      "name": "정수 약탈자",
-     "score": 4.6777,
+     "score": 4.5255,
      "tag": 1.845,
      "parts": {
-      "combo": 1.218,
-      "dps": 0.259
+      "combo": 1.1953,
+      "dps": 0.248
      },
      "link": true
     },
     {
      "name": "몰락한 왕의 검",
-     "score": 4.5223,
+     "score": 4.5161,
      "tag": 0.6205,
      "parts": {
-      "combo": 0.1095,
-      "dps": 0.6958,
-      "ehp": 0.049
+      "combo": 0.1074,
+      "dps": 0.7167,
+      "ehp": 0.0481
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 4.4499,
+     "tag": 1.6252,
+     "parts": {
+      "dps": 0.6712,
+      "mobility": 0.0481
      },
      "link": true
     },
     {
      "name": "삼위일체",
-     "score": 4.3655,
+     "score": 4.2394,
      "tag": 0.6564,
      "parts": {
-      "combo": 1.3171,
-      "dps": 0.2503,
+      "combo": 1.2926,
+      "dps": 0.2442,
       "ehp": 0.1259,
       "mobility": 0.04
      },
@@ -20845,29 +20974,29 @@
     },
     {
      "name": "도미닉 경의 인사",
-     "score": 3.5853,
+     "score": 3.6887,
      "tag": 1.6555,
      "parts": {
-      "combo": 0.3219,
-      "dps": 0.3916
+      "combo": 0.346,
+      "dps": 0.4134
      },
      "link": true
     },
     {
      "name": "무한의 대검",
-     "score": 3.4723,
+     "score": 3.2952,
      "tag": 1.6796,
      "parts": {
-      "combo": 0.2053,
-      "dps": 0.4106
+      "combo": 0.2015,
+      "dps": 0.3931
      },
      "link": true
     }
    ],
    "raw": [
-    "루난의 허리케인",
     "정수 약탈자",
     "몰락한 왕의 검",
+    "루난의 허리케인",
     "삼위일체",
     "도미닉 경의 인사",
     "무한의 대검"
@@ -20894,6 +21023,12 @@
     ],
     "enemyItems": 6,
     "enemyMagic": 0.4,
+    "target": {
+     "ARMOR": 115,
+     "MR": 65,
+     "HP": 3500,
+     "bonusHP": 550
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd"
     ]
@@ -20903,11 +21038,11 @@
    "top": [
     {
      "name": "삼위일체",
-     "score": 7.2971,
+     "score": 6.7434,
      "tag": 1.0869,
      "parts": {
       "combo": 1.0908,
-      "dps": 0.2218,
+      "dps": 0.2132,
       "ehp": 0.1259,
       "mobility": 0.04
      },
@@ -20915,55 +21050,55 @@
     },
     {
      "name": "정수 약탈자",
-     "score": 7.1487,
+     "score": 6.6003,
      "tag": 2.0651,
      "parts": {
       "combo": 1.0262,
-      "dps": 0.1931
+      "dps": 0.1806
      }
     },
     {
-     "name": "루난의 허리케인",
-     "score": 6.2842,
-     "tag": 1.2479,
+     "name": "몰락한 왕의 검",
+     "score": 6.0015,
+     "tag": 1.0995,
      "parts": {
-      "combo": 0.0271,
-      "dps": 0.7114,
-      "mobility": 0.0481
+      "combo": 0.0963,
+      "dps": 0.6799,
+      "ehp": 0.0999
      },
      "link": true
     },
     {
-     "name": "몰락한 왕의 검",
-     "score": 6.1403,
-     "tag": 1.0995,
+     "name": "루난의 허리케인",
+     "score": 5.7119,
+     "tag": 1.2479,
      "parts": {
-      "combo": 0.0963,
-      "dps": 0.66,
-      "ehp": 0.1085
+      "combo": 0.0271,
+      "dps": 0.6731,
+      "mobility": 0.0481
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "굶주린 히드라",
-     "score": 5.9971,
+     "score": 5.5026,
      "tag": 1.6233,
      "parts": {
       "combo": 0.6504,
-      "dps": 0.2902,
-      "ehp": 0.1324
+      "dps": 0.2715,
+      "ehp": 0.1218
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
      "name": "불경한 히드라",
-     "score": 5.7646,
+     "score": 5.0722,
      "tag": 1.3646,
      "parts": {
-      "combo": 0.4778,
-      "dps": 0.3761
+      "combo": 0.4584,
+      "dps": 0.3381
      },
      "link": true
     }
@@ -20971,8 +21106,8 @@
    "raw": [
     "삼위일체",
     "정수 약탈자",
-    "루난의 허리케인",
     "몰락한 왕의 검",
+    "루난의 허리케인",
     "굶주린 히드라",
     "불경한 히드라"
    ],
@@ -21001,6 +21136,12 @@
     ],
     "enemyItems": 17,
     "enemyMagic": 0.5,
+    "target": {
+     "ARMOR": 145,
+     "MR": 75,
+     "HP": 3600,
+     "bonusHP": 700
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd",
      "CriticalRhythm"
@@ -21011,79 +21152,81 @@
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 13.0283,
+     "score": 10.7529,
      "tag": 0.9096,
      "parts": {
       "combo": 0.0202,
-      "dps": 0.7192,
-      "ehp": 0.021,
+      "dps": 0.6576,
+      "ehp": 0.0179,
       "mobility": 0.0481
      },
      "link": true
     },
     {
-     "name": "불경한 히드라",
-     "score": 8.9728,
-     "tag": 1.1864,
-     "parts": {
-      "combo": 0.4921,
-      "dps": 0.3032,
-      "ehp": 0.0415
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
      "name": "삼위일체",
-     "score": 9.2054,
+     "score": 7.8052,
      "tag": 0.9215,
      "parts": {
       "combo": 0.9303,
-      "dps": 0.1578,
-      "ehp": 0.1354,
+      "dps": 0.1502,
+      "ehp": 0.1341,
       "mobility": 0.04
      }
     },
     {
      "name": "굶주린 히드라",
-     "score": 8.7387,
+     "score": 7.2899,
      "tag": 1.3563,
      "parts": {
       "combo": 0.7246,
-      "dps": 0.198,
-      "ehp": 0.2299
+      "dps": 0.178,
+      "ehp": 0.1968
      },
      "link": true
     },
     {
      "name": "발걸음 분쇄기",
-     "score": 8.539,
+     "score": 7.1835,
      "tag": 0.8321,
      "parts": {
       "combo": 0.6437,
-      "dps": 0.2292,
-      "ehp": 0.1728
+      "dps": 0.213,
+      "ehp": 0.1724
      },
      "link": true
     },
     {
-     "name": "정수 약탈자",
-     "score": 8.2306,
-     "tag": 1.626,
+     "name": "불경한 히드라",
+     "score": 6.902,
+     "tag": 1.1864,
      "parts": {
-      "combo": 0.8675,
-      "dps": 0.1098,
-      "ehp": 0.0247
-     }
+      "combo": 0.457,
+      "dps": 0.2516,
+      "ehp": 0.0318
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "경계",
+     "score": 6.6465,
+     "tag": 0.7519,
+     "parts": {
+      "combo": 0.1812,
+      "dps": 0.3424,
+      "ehp": 0.1353
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
     }
    ],
    "raw": [
     "루난의 허리케인",
     "삼위일체",
-    "불경한 히드라",
     "굶주린 히드라",
     "발걸음 분쇄기",
-    "정수 약탈자"
+    "정수 약탈자",
+    "불경한 히드라"
    ],
    "input": {
     "champ": "Vayne",
@@ -21112,6 +21255,12 @@
     ],
     "enemyItems": 25,
     "enemyMagic": 0.5,
+    "target": {
+     "ARMOR": 180,
+     "MR": 80,
+     "HP": 3800,
+     "bonusHP": 850
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd",
      "CriticalRhythm"
@@ -21122,79 +21271,81 @@
    "top": [
     {
      "name": "루난의 허리케인",
-     "score": 13.0283,
+     "score": 9.9461,
      "tag": 0.9096,
      "parts": {
       "combo": 0.0202,
-      "dps": 0.7192,
-      "ehp": 0.021,
+      "dps": 0.626,
+      "ehp": 0.0174,
       "mobility": 0.0481
      },
      "link": true
     },
     {
-     "name": "불경한 히드라",
-     "score": 8.9728,
-     "tag": 1.1864,
+     "name": "삼위일체",
+     "score": 7.4926,
+     "tag": 0.9215,
      "parts": {
-      "combo": 0.4921,
-      "dps": 0.3032,
-      "ehp": 0.0415
+      "combo": 0.9303,
+      "dps": 0.1464,
+      "ehp": 0.1338,
+      "mobility": 0.04
+     }
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 6.8283,
+     "tag": 0.8321,
+     "parts": {
+      "combo": 0.6437,
+      "dps": 0.2047,
+      "ehp": 0.1724
      },
      "link": true,
      "tie": "점수 비슷 → 증강 연계 우선"
     },
     {
-     "name": "삼위일체",
-     "score": 9.2054,
-     "tag": 0.9215,
-     "parts": {
-      "combo": 0.9303,
-      "dps": 0.1578,
-      "ehp": 0.1354,
-      "mobility": 0.04
-     }
-    },
-    {
      "name": "굶주린 히드라",
-     "score": 8.7387,
+     "score": 6.9061,
      "tag": 1.3563,
      "parts": {
       "combo": 0.7246,
-      "dps": 0.198,
-      "ehp": 0.2299
-     },
-     "link": true
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 8.539,
-     "tag": 0.8321,
-     "parts": {
-      "combo": 0.6437,
-      "dps": 0.2292,
-      "ehp": 0.1728
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 8.2306,
-     "tag": 1.626,
-     "parts": {
-      "combo": 0.8675,
-      "dps": 0.1098,
-      "ehp": 0.0247
+      "dps": 0.1677,
+      "ehp": 0.1907
      }
+    },
+    {
+     "name": "경계",
+     "score": 6.54,
+     "tag": 0.7519,
+     "parts": {
+      "combo": 0.1898,
+      "dps": 0.3459,
+      "ehp": 0.1352
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 6.4963,
+     "tag": 0.884,
+     "parts": {
+      "combo": 0.0749,
+      "dps": 0.3799,
+      "ehp": 0.0287
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
     }
    ],
    "raw": [
     "루난의 허리케인",
     "삼위일체",
-    "불경한 히드라",
     "굶주린 히드라",
     "발걸음 분쇄기",
-    "정수 약탈자"
+    "정수 약탈자",
+    "경계"
    ],
    "input": {
     "champ": "Vayne",
@@ -21223,6 +21374,12 @@
     ],
     "enemyItems": 27,
     "enemyMagic": 0.5,
+    "target": {
+     "ARMOR": 205,
+     "MR": 80,
+     "HP": 4200,
+     "bonusHP": 1250
+    },
     "assumeAugs": [
      "ARAM_FromBeginningToEnd",
      "CriticalRhythm"

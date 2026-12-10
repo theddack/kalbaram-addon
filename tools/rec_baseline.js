@@ -98,6 +98,39 @@ function enemyMagicOf(d, enemies) {
   return Math.round((0.5 + (mag / wsum - 0.5) * 0.6) * 10) / 10;
 }
 
+// 화면(app.js enemyTarget·avgSlotBonus)과 같은 '예상 상대': 적들을 18레벨 + 지금 산 아이템으로 세우고
+// 빈 칸은 전 챔피언 평균이 기본 기준 상대에 모자란 만큼으로 메운 뒤, 방어력·마저·체력을 평균한다.
+// 왜 필요한가: 이 값을 안 넣으면 실게임 장면이 그 판의 상대가 아니라 기본 기준 상대(체력 3190)로 계산된다
+// (v0.1.96 Step 4-A 에서 setTargetCalls 가 263장면 내내 0 이었다). 구원처럼 상대 최대 체력에 비례하는
+// 효과는 이 값 하나로 점수가 크게 달라진다.
+let _slotBonus = null;
+function avgSlotBonus(d) {
+  if (_slotBonus) return _slotBonus;
+  const sum = { ARMOR: 0, MR: 0, HP: 0 };
+  const list = d.champions.filter((c) => c.spells);
+  for (const c of list) {
+    const t = global.Stats.computeStats(c, 18, [], [], OPTS).total;
+    for (const k of Object.keys(sum)) sum[k] += t[k] / list.length;
+  }
+  const D = global.Stats.DEFAULT_TARGET;
+  _slotBonus = Object.fromEntries(Object.keys(sum).map((k) => [k, Math.max(0, (D[k] - sum[k]) / S.SLOTS)]));
+  _slotBonus.bonusHP = _slotBonus.HP;  // 아이템이 올리는 체력은 전부 추가 체력
+  return _slotBonus;
+}
+function enemyTargetOf(d, enemies) {
+  if (!enemies || !enemies.length) return null;
+  const sb = avgSlotBonus(d);
+  const sum = { ARMOR: 0, MR: 0, HP: 0, bonusHP: 0 };
+  for (const e of enemies) {
+    const t = global.Stats.computeStats(e.champ, 18, e.items, [], OPTS).total;
+    const empty = Math.max(0, S.SLOTS - e.items.length);
+    for (const k of Object.keys(sum)) sum[k] += ((k === "bonusHP" ? t.bonusHP : t[k]) + empty * sb[k]) / enemies.length;
+  }
+  const r5 = (v) => Math.round(v / 5) * 5;
+  // 적 회복·보호막은 적의 증강을 모르는 기록이라 넣지 않는다 (화면은 enemyHealRows 로 넣는다) — 미반영으로 남긴다
+  return { ARMOR: r5(sum.ARMOR), MR: r5(sum.MR), HP: Math.round(sum.HP / 50) * 50, bonusHP: Math.round(sum.bonusHP / 50) * 50 };
+}
+
 function build(d, c, chosen, key) {
   const w = S.profile(c, d.tags);
   const b = S.buildConcepts(d.items, w, chosen, [], d.rules, c, OPTS, [key])[0];
@@ -129,7 +162,7 @@ function gameScenes(d) {
       const enemies = (raw.allPlayers || []).filter((p) => p.team !== me.team).map((p) => ({ champ: champOf(p), kills: (p.scores || {}).kills || 0,
         items: (p.items || []).map((i) => d.items.find((x) => x.id === String(i.itemID))).filter(Boolean) })).filter((e) => e.champ);
       const enemyMagic = enemyMagicOf(d, enemies);
-      out.push({ key: `game:${name}:${t}`, champ: c.id, level: ap.level, items: fixed.map((i) => i.name), augs: chosen.map((a) => a.id),
+      out.push({ key: `game:${name}:${t}`, champ: c.id, level: ap.level, items: fixed.map((i) => i.name), augs: chosen.map((a) => a.id), enemyObjs: enemies,
         gold: Math.round(ap.currentGold || 0), enemies: enemies.map((e) => e.champ.id), enemyItems: enemies.reduce((n, e) => n + e.items.filter((i) => i.kind === "legendary").length, 0),
         enemyMagic, c, chosen, fixed });
     }
@@ -169,10 +202,14 @@ function snapshot(d) {
   for (const g of gameScenes(d)) {
     // 게임 중 화면처럼 적 구성(받는 마법 비율)을 넣는다. 레벨·골드는 순위 계산에 안 쓰여(18레벨 완성 기준) 기록만 한다
     const opts = g.enemyMagic != null ? { ...OPTS, enemyMagic: g.enemyMagic } : OPTS;
+    // 그 판의 실제 상대를 넣고 잰 뒤 반드시 기본값으로 되돌린다 (값이 다음 장면으로 새면 안 된다)
+    const tgt = enemyTargetOf(d, g.enemyObjs);
+    if (tgt) { global.Stats.setTarget(tgt); S.clearMemo(); }
     const r = ranking(d, g.c, g.chosen, g.fixed, opts);
+    if (tgt) { global.Stats.setTarget(null); S.clearMemo(); }
     const assume = g.chosen.filter((a) => ((d.rules.augments[a.id] || {}).basis || {}).assume).map((a) => a.id);
     scenes[g.key] = { ...r, input: { champ: g.champ, level: g.level, items: g.items, augs: g.augs, gold: g.gold,
-      enemies: g.enemies, enemyItems: g.enemyItems, enemyMagic: g.enemyMagic, ...(assume.length ? { assumeAugs: assume } : {}) } };
+      enemies: g.enemies, enemyItems: g.enemyItems, enemyMagic: g.enemyMagic, ...(tgt ? { target: tgt } : {}), ...(assume.length ? { assumeAugs: assume } : {}) } };
   }
   // 엔진 버전: 프로그램 버전 + 계산 전체 가정값(기준 상대·ASSUMPTIONS)의 지문. 가정이 바뀌면 지문이 바뀐다
   const ver = (fs.readFileSync(path.join(__dirname, "..", "desktop.py"), "utf8").match(/APP_VERSION = "([^"]+)"/) || [])[1];
