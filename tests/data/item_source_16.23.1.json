@@ -1,0 +1,5177 @@
+{
+ "patch": {
+  "ours": "16.23.1",
+  "oursData": "16.23.8418428+branch.releases-16-23.content.release",
+  "ddragon": "16.23.1",
+  "cdragon": "16.23.8418428+branch.releases-16-23.content.release"
+ },
+ "builtAt": "2026-11-26 11:48",
+ "count": 118,
+ "items": [
+  {
+   "id": "2065",
+   "name": "슈렐리아의 군가",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2200,
+    "ddragon": 2200,
+    "combine": 400,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HASTE",
+     "MSP",
+     "MP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 50 스킬 가속 15 이동 속도 4% 기본 마나 재생 125% 고무적인 연설 4초 동안 주변 아군의 이동 속도를 30% 상승시킵니다.",
+   "source": {
+    "dataValues": {
+     "ActiveMoveSpeed": 0.3,
+     "BuffDuration": 4,
+     "ActiveCooldown": 75,
+     "ItemRange": 1000,
+     "PerChampCD": 4,
+     "Cooldown": 75
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2065Active": 0
+    },
+    "cooldownValues": [
+     "ActiveCooldown=75",
+     "Cooldown=75"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2501",
+   "name": "지배자의 피갑옷",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3300,
+    "ddragon": 3300,
+    "combine": 1000,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HP"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 40 체력 550 폭정 추가 체력 의 2.5%에 해당하는 공격력 을 얻습니다. 응징 잃은 체력에 비례해 공격력 이 10%까지 증가합니다.",
+   "source": {
+    "dataValues": {
+     "HPToADPercentage": 0.025,
+     "MissingHealthAD": 0.1,
+     "MissingHealthThreshold": 0.7
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "지배자의 피갑옷",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2502",
+   "name": "끝없는 절망",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 400 방어력 50 스킬 가속 15 고뇌 챔피언과 전투 중일 때 4초마다 주변 적 챔피언에게 마법 피해 를 입히고 피해량의 250%만큼 체력을 회복 합니다.",
+   "source": {
+    "dataValues": {
+     "DrainRange": 650,
+     "Cooldown": 4,
+     "BonusHealthDrainPercentage": 0.03,
+     "HealMultiplier": 2.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=4"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "끝없는 절망",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "2503",
+   "name": "어둠불꽃 횃불",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 80 마나 600 스킬 가속 20 악의의 불길 스킬로 적에게 피해를 입히면 3초 동안 추가 마법 피해 를 입힙니다. 어둠불꽃 악의의 불길 에 영향을 받는 적 챔피언, 에픽 몬스터, 대형 몬스터 하나당 주문력이 4% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "BurnFlatDamagePerSecond": 20,
+     "APRatio": 0.02,
+     "BurnDuration": 3,
+     "MonsterDamageBonus": 20,
+     "TickFrequency": 0.5,
+     "APPerStack": 0.04,
+     "MinionDPS": 20,
+     "MinionAP": 0.02,
+     "MonsterDPS": 40,
+     "MonsterAP": 0.02
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "어둠불꽃 횃불",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "2504",
+   "name": "케이닉 루컨",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "MR",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 400 마법 저항력 80 기본 체력 재생 100% 마법사의 파멸 15초 동안 마법 피해를 받지 않으면 마법 보호막 을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "ShieldAmount": 0.15,
+     "OutOfCombatDuration": 15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "2510",
+   "name": "황혼과 새벽",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 300,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "AP",
+     "HASTE",
+     "AS"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 300 주문력 60 스킬 가속 20 공격 속도 20% 주문 검 (0초) 스킬을 사용하고 나면 다음 기본 공격 시 0의 추가 마법 피해 를 입히고 0의 체력을 회복 하며( 적중 시 ) 적중 시 효과를 추가로 1회 적용합니다.",
+   "source": {
+    "dataValues": {
+     "SpellbladeCooldown": 1.5,
+     "Cooldown": 1.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2510Buff": 0
+    },
+    "cooldownValues": [
+     "SpellbladeCooldown=1.5",
+     "Cooldown=1.5"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 2
+   }
+  },
+  {
+   "id": "2512",
+   "name": "악마사냥꾼의 화살",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 850,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AS",
+     "CRIT",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격 속도 45% 치명타 확률 25% 이동 속도 4% 한밤 경계 궁극기 가속이 30 증가합니다. 폭격 개시 궁극기를 사용하고 나면 8초 동안 다음 3회의 기본 공격 시 공격 속도가 50% 증가하고 치명타가 적용되어 일반적인 치명타 피해량의 80%만큼 피해를 입힙니다. 기본 공격에 이미 치명타가 적용된 경우, 대신 15%의 추가 고정 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "UltimateHaste": 30,
+     "Cooldown": 45,
+     "Duration": 8,
+     "BonusTrueDamage": 0.15,
+     "BonusAS": 0.5,
+     "NumberOfAttacks": 3,
+     "CritModifier": 0.8
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2512_Buff": 0
+    },
+    "cooldownValues": [
+     "Cooldown=45"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "악마사냥꾼의 화살",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2517",
+   "name": "끝없는 갈망",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 825,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "OMNIVAMP",
+     "TENACITY"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 65 모든 피해 흡혈 5% 강인함 20% 기근 추가 공격력에 따라 스킬 가속이 증가합니다. 만찬 최근 피해를 입힌 챔피언이 죽으면 잠시 모든 피해 흡혈을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "OmnivampOnTakedown": 0.15,
+     "OmnivampDuration": 8,
+     "TakedownWindow": 3
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2517_Buff": 0
+    },
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2522",
+   "name": "실체화 장비",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 90 마나 300 스킬 가속 10 마나 실현 (0초) 8초 동안 마나가 강화됩니다. 강화된 동안 스킬이 마나를 100% 더 소모하지만 스킬 피해량, 보호막 흡수량, 체력 회복량이 0 증가하고 기본 스킬 재사용 대기시간이 30% 더 빠르게 흐릅니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 60,
+     "Duration": 8,
+     "ManaCostIncrease": 1,
+     "CooldownTick": 0.3,
+     "OverflowAddition": 3,
+     "OverflowRevert": 1
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2522Active": 0
+    },
+    "cooldownValues": [
+     "Cooldown=60",
+     "CooldownTick=0.3"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2523",
+   "name": "마법광학 장치 C44",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 275,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "CRIT"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 치명타 확률 25% 확대 기본 공격 시 적과의 거리에 따라 최대 10% 증가한 피해를 입힙니다. (500 거리일 때 최대 피해) 비전 조준 피해를 입힌 챔피언이 3초 안에 사망하면 8초 동안 추가로 공격 사거리가 100 증가합니다.",
+   "source": {
+    "dataValues": {
+     "ExtraRange": 100,
+     "TakedownWindow": 3,
+     "Duration": 8,
+     "MaxRange": 500,
+     "MaxDamageAmp": 0.1
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2523_Buff": 0
+    },
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2524",
+   "name": "밴들파이프",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2300,
+    "ddragon": 2300,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "HASTE",
+     "ARMOR",
+     "MR"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 200 스킬 가속 15 방어력 20 마법 저항력 20 팡파르 적 챔피언을 둔화 시키거나 이동 불가 상태로 만들면 0초 동안 팡파르가 활성화됩니다. 팡파르는 이동 속도를 20 증가시킵니다. 팡파르가 활성화된 동안 자신을 포함한 주변 아군의 공격 속도가 0 증가합니다.",
+   "source": {
+    "dataValues": {
+     "EnemyDetectRange": 400,
+     "Duration": 8,
+     "MeleeAuraAttackSpeed": 0.3,
+     "AuraRange": 900,
+     "ASDuration": 1,
+     "MoveSpeed": 20,
+     "RangedAttackSpeedMultiplier": 0.667
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "2524_AuraBuff": 0,
+     "2524_SecondaryBuff": 0
+    },
+    "cooldownValues": [
+     "Cooldown=undefined"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "밴들파이프",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "2525",
+   "name": "원형질 안전벨트",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2600,
+    "ddragon": 2600,
+    "combine": 900,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 600 스킬 가속 20 생명선 (0초) 체력이 30% 아래로 떨어질 만큼 피해를 받으면 5초 동안 최대 체력을 0 얻고 지속시간 동안 체력을 0 회복합니다. 체력을 회복하는 동안 크기가 15% 커지고 이동 속도가 10% 증가하며 강인함을 25% 얻습니다.",
+   "source": {
+    "dataValues": {
+     "LowHealthThreshold": 0.3,
+     "Duration": 5,
+     "MSAmount": 0.1,
+     "TenacityAmount": 0.25,
+     "Cooldown": 90,
+     "SizeIncrease": 0.15
+    },
+    "aramOverride": {
+     "Cooldown": 75
+    },
+    "spellCooldowns": {
+     "2525_Buff": 0
+    },
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "원형질 안전벨트",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3003",
+   "name": "대천사의 지팡이",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 70 마나 600 스킬 가속 25 경탄 추가 마나의 1% 만큼 주문력을 얻습니다. 마나순환 (8초, 최대 충전량 5회) 스킬 적중 시 5의 최대 마나 (챔피언 상대 시 두 배)를 얻습니다. 360의 최대 마나 에 도달하면 대천사의 포옹 으로 변합니다.",
+   "source": {
+    "dataValues": {
+     "ManaPerCharge": 5,
+     "ManaChargeAmmoCD": 8,
+     "ManaChargeMaxAmmo": 5,
+     "MaxMana": 360,
+     "InternalCDPerCastID": 6.5,
+     "APFromMana": 0.01
+    },
+    "aramOverride": {
+     "ManaPerCharge": 7.5
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "대천사의 지팡이",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3004",
+   "name": "마나무네",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 1100,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 35 마나 500 스킬 가속 15 경탄 0의 추가 공격력 을 얻습니다. 마나순환 (8초, 최대 충전량 4회) 기본 공격과 스킬 적중 시 3의 최대 마나 (챔피언 상대 시 두 배)를 얻습니다. 360의 최대 마나 에 도달하면 무라마나 로 변합니다.",
+   "source": {
+    "dataValues": {
+     "ManaPerCharge": 3,
+     "ManaChargeAmmoCD": 8,
+     "ManaChargeMaxAmmo": 4,
+     "MaxMana": 360,
+     "InternalCDPerCastID": 6.5
+    },
+    "aramOverride": {
+     "ManaPerCharge": 4.5
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "마나무네",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3006",
+   "name": "광전사의 군화",
+   "kind": "boots",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 1100,
+    "ddragon": 1100,
+    "combine": 300,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AS",
+     "MS"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격 속도 30% 이동 속도 45",
+   "source": {
+    "dataValues": {
+     "FeatsAS": 0.05
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3008",
+   "name": "탐욕의 군화",
+   "kind": "boots",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 1100,
+    "ddragon": 1100,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "MS",
+     "OMNIVAMP"
+    ]
+   },
+   "effectText": true,
+   "desc": "이동 속도 45 모든 피해 흡혈 4% 학살 챔피언 처치 관여 시 모든 피해 흡혈이 0.6% 증가합니다. (최대 10회 중첩)",
+   "source": {
+    "dataValues": {
+     "OmnivampOnTakedown": 0.006,
+     "MaxStacks": 10
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3009",
+   "name": "신속의 장화",
+   "kind": "boots",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 1000,
+    "ddragon": 1000,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 1,
+    "ddragon": 1,
+    "oursKeys": [
+     "MS"
+    ]
+   },
+   "effectText": false,
+   "desc": "이동 속도 55 날쌘 발걸음 둔화 효과가 25% 감소합니다.",
+   "source": {
+    "dataValues": {
+     "SlowResistTooltip": 25,
+     "FeatsMS": 5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3020",
+   "name": "마법사의 신발",
+   "kind": "boots",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 1100,
+    "ddragon": 1100,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "MPEN",
+     "MS"
+    ]
+   },
+   "effectText": false,
+   "desc": "마법 관통력 12 이동 속도 45",
+   "source": {
+    "dataValues": {
+     "FeatsMPen": 2
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3031",
+   "name": "무한의 대검",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3500,
+    "ddragon": 3500,
+    "combine": 725,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "CRIT",
+     "CRITDMG"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 75 치명타 확률 25% 치명타 피해량 30%",
+   "source": {
+    "dataValues": {},
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3032",
+   "name": "윤 탈 야생화살",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "CRIT"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 50 공격 속도 45% 치명타 확률 0% 연습이 치명타를 낳는다 공격 시 치명타 확률이 영구적으로 최대 25%까지 증가합니다. 광풍 적 챔피언 공격 시 6초 동안 공격 속도가 30% 증가합니다. (재사용 대기시간 30초) 기본 공격 시 이 스킬의 재사용 대기시간이 1초 감소합니다. 치명타 적중 시 2초 감소합니다.",
+   "source": {
+    "dataValues": {
+     "ASDuration": 6,
+     "CritMax": 25,
+     "Cooldown": 30,
+     "AACDR": 1,
+     "CritCDR": 2,
+     "ASMod": 0.3,
+     "CritPerStackMelee": 0.4,
+     "StackRangedMultiplier": 0.5
+    },
+    "aramOverride": {
+     "CritPerStackMelee": 1,
+     "StackRangedMultiplier": 0.5
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=30"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "윤 탈 야생화살",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3033",
+   "name": "필멸자의 운명",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 150,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "ARPEN",
+     "CRIT"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 35 방어구 관통력 30% 치명타 확률 25% 고통스러운 상처 적 챔피언에게 물리 피해를 입히면 3초 동안 40%의 상처 를 남깁니다.",
+   "source": {
+    "dataValues": {
+     "GrievousDuration": 3,
+     "GrievousAmount": 0.4
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "필멸자의 운명",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3036",
+   "name": "도미닉 경의 인사",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3300,
+    "ddragon": 3300,
+    "combine": 550,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "ARPEN",
+     "CRIT"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 35 방어구 관통력 35% 치명타 확률 25% 거인 학살자 대상의 추가 체력에 비례해 챔피언에게 최대 15%의 추가 피해를 입힙니다. 추가 피해량은 추가 체력이 1500일 때 최대가 됩니다.",
+   "source": {
+    "dataValues": {
+     "MaxBonusDamagePercent": 0.15,
+     "MaxBonusHealth": 1500
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "도미닉 경의 인사",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3039",
+   "name": "아트마의 심판",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "CRIT",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 700 치명타 확률 20% 스킬 가속 10 큰손 추가 체력 에 비례해 치명타 확률이 0~30% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "BonusCritCap": 0.3,
+     "BonusCritPerHundred": 0.01
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "아트마의 심판",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3046",
+   "name": "유령 무희",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 950,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AS",
+     "CRIT",
+     "MSP"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격 속도 65% 치명타 확률 25% 이동 속도 10% 망령의 왈츠 유체화 상태가 됩니다.",
+   "source": {
+    "dataValues": {},
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3047",
+   "name": "판금 장화",
+   "kind": "boots",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 1200,
+    "ddragon": 1200,
+    "combine": 600,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "ARMOR",
+     "MS"
+    ]
+   },
+   "effectText": true,
+   "desc": "방어력 25 이동 속도 45 장갑판 기본 공격으로 받는 피해량이 10% 감소합니다.",
+   "source": {
+    "dataValues": {
+     "FeatsArmor": 5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "판금 장화",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3050",
+   "name": "지크의 융합",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2200,
+    "ddragon": 2200,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "MR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 300 방어력 25 마법 저항력 25 스킬 가속 10 서리불꽃 폭풍 궁극기 사용 시 주변에 5초 동안 폭풍을 소환합니다. 폭풍은 적 챔피언에게 매초 30의 마법 피해 를 입히고 30% 둔화 시킵니다.",
+   "source": {
+    "dataValues": {
+     "Duration": 5,
+     "Cooldown": 45,
+     "SlowAmount": 0.3,
+     "DamagePerSecond": 30,
+     "StormRadius": 350,
+     "UltimateHaste": 15,
+     "ReadyDuration": 5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=45"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "지크의 융합",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3053",
+   "name": "스테락의 도전",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3200,
+    "ddragon": 3200,
+    "combine": 775,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "HP",
+     "TENACITY"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 400 강인함 20% 잡아채는 발톱 추가 공격력 을 얻습니다. 생명선 체력이 30% 밑으로 떨어질 만큼 피해를 입으면 4.5초 동안 피해를 흡수하며 점차 사라지는 보호막 을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "LowHealthThreshold": 0.3,
+     "ShieldDuration": 4.5,
+     "HealthPercent": 0.1,
+     "HealPercent": 0.02,
+     "RangedEffectiveness": 0.6,
+     "ReductionAmount": 0.5,
+     "BaseShieldRatio": 0.6,
+     "HealDuration": 5,
+     "ADtoAD": 0.5,
+     "TimeBeforeDecay": 0.75,
+     "TenacityDuration": 8,
+     "SizeIncrease": 0.1,
+     "Cooldown": 90
+    },
+    "aramOverride": {
+     "ADtoAD": 0.5,
+     "BaseShieldRatio": 0.7,
+     "Cooldown": 75
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "스테락의 도전",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3065",
+   "name": "정령의 형상",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2700,
+    "ddragon": 2700,
+    "combine": 650,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "MR",
+     "HASTE",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 400 마법 저항력 50 스킬 가속 10 기본 체력 재생 100% 무한한 활력 자신이 받는 회복 효과와 보호막 효과가 25% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "HealingIncrease": 0.25,
+     "ShieldIncrease": 0.25
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "정령의 형상",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3068",
+   "name": "태양불꽃 방패",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 350 방어력 50 스킬 가속 10 불사르기 피해를 받거나 입히면 주변 적들에게 3초 동안 매초 마법 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "Range": 300,
+     "MinionMod": 0.5,
+     "MaxStacks": 1,
+     "MonsterMod": 0.8,
+     "AuraDuration": 3,
+     "TicksPerSecond": 1,
+     "BaseDamagePerTickTOOLTIPONLY": 20,
+     "HPRatioPerTickTOOLTIPONLY": 1.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3071",
+   "name": "칠흑의 양날 도끼",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 225,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 45 체력 400 스킬 가속 20 깎아내기 챔피언에게 물리 피해 를 입히면 6초 동안 대상의 방어력을 6% 감소시킵니다. (5회 중첩) 열정 물리 피해 를 입히면 2초 동안 이동 속도가 0 증가합니다.",
+   "source": {
+    "dataValues": {
+     "DebuffDuration": 6,
+     "MoveSpeedBonus": 20,
+     "MoveSpeedDuration": 2,
+     "InternalCD": 0.01,
+     "MaxStacks": 5,
+     "ShredPerStack": 0.06,
+     "RangedMod": 0.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "칠흑의 양날 도끼",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3072",
+   "name": "피바라기",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3400,
+    "ddragon": 3400,
+    "combine": 325,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "LS"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 80 생명력 흡수 15% 영액의 보호막 생명력 흡수 효과로 체력 회복 시 초과분을 보호막 으로 전환합니다.",
+   "source": {
+    "dataValues": {
+     "Threshold": 0.7,
+     "DecayTime": 25
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "피바라기",
+    "assumeNoData": true,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3073",
+   "name": "실험적 마공학판",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "HP"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 40 공격 속도 20% 체력 450 마공학 충전 궁극기 가속이 30 증가합니다. 폭주 궁극기를 사용한 후 8초 동안 공격 속도가 0% , 이동 속도가 0% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "UltimateHaste": 30,
+     "MovementSpeedBonus": 0.2,
+     "HasteDuration": 8,
+     "Cooldown": 30,
+     "BonusASRanged": 25,
+     "BonusASMelee": 50,
+     "BonusMSRanged": 10,
+     "BonusMSMelee": 20
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=30"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "실험적 마공학판",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3074",
+   "name": "굶주린 히드라",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3300,
+    "ddragon": 3300,
+    "combine": 150,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HASTE",
+     "LS"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 65 스킬 가속 15 생명력 흡수 12% 쪼개기 기본 공격 시 주변 적들에게 물리 피해 를 입힙니다. 굶주린 초승달 주변 적에게 물리 피해 를 입힙니다. 이 피해에는 생명력 흡수가 적용됩니다.",
+   "source": {
+    "dataValues": {
+     "CleaveRadius": 350,
+     "Cooldown": 10,
+     "Radius": 450,
+     "ActiveADRatio": 0.8,
+     "VampAmp": 1,
+     "MaxProcPerAuto": 10
+    },
+    "aramOverride": {
+     "ActiveADRatio": 1
+    },
+    "spellCooldowns": {
+     "3074Active": 0
+    },
+    "cooldownValues": [
+     "Cooldown=10"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "굶주린 히드라",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3075",
+   "name": "가시 갑옷",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2450,
+    "ddragon": 2450,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "ARMOR"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 150 방어력 75 가시 기본 공격에 맞으면 공격한 적에게 마법 피해 를 입히고, 대상이 챔피언일 경우 3초 동안 40%의 상처 를 남깁니다.",
+   "source": {
+    "dataValues": {
+     "BaseDamage": 20,
+     "BonusArmorDamageRatio": 0.1,
+     "GrievousAmount": 0.4,
+     "GrievousDuration": 3,
+     "EnhancedGrievousAmount": 0.4
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "가시 갑옷",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3078",
+   "name": "삼위일체",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3333,
+    "ddragon": 3333,
+    "combine": 133,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 36 공격 속도 30% 체력 333 스킬 가속 15 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 가속 기본 공격을 가하면 2초 동안 이동 속도가 20 상승합니다.",
+   "source": {
+    "dataValues": {
+     "SpellbladeMultiplier": 2,
+     "MoveSpeedBonus": 20,
+     "MSDuration": 2,
+     "SpellbladeCooldown": 1.5,
+     "Cooldown": 1.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "SpellbladeCooldown=1.5",
+     "Cooldown=1.5"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "삼위일체",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3083",
+   "name": "워모그의 갑옷",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "HP",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 1000 기본 체력 재생 100% 워모그의 심장 추가 체력이 2000일 때 8초 동안 피해를 입지 않으면 초당 0 의 체력을 회복합니다. 워모그의 활력 아이템 체력( 0 )의 12%에 해당하는 추가 체력을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "MaxHealthRatio": 0.015,
+     "SecondsPerHeal": 0.5,
+     "HealthThreshold": 2000,
+     "OOCTimerChampion": 8,
+     "OOCTimer": 3,
+     "HPAmp": 0.12
+    },
+    "aramOverride": {
+     "OOCTimer": 4,
+     "OOCTimerChampion": 8
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "워모그의 갑옷",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3084",
+   "name": "강철심장",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 400,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "HP",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 900 기본 체력 재생 100% 거인의 흡수 대상별 (0초) 적 챔피언이 몇 초 동안 근처에 있으면 해당 대상에게 다음 기본 공격 시 70+최대 체력의 6% 에 해당하는 추가 물리 피해 를 입히고 피해의 10% 만큼 최대 체력 이 증가합니다. 거인 최대 체력 1000 당 크기가 3% 증가합니다. (최대 30%)",
+   "source": {
+    "dataValues": {
+     "PerTargetCooldown": 30,
+     "BaseDamage": 70,
+     "HPRatio": 0.06,
+     "DamageToMaxHealthRatio": 0.1,
+     "DistanceToChampion": 700,
+     "NumTicksToTrigger": 6,
+     "RangeTrackingBuffDuration": 5,
+     "TrackerTickRate": 0.5,
+     "MaxHPRatio": 0.06,
+     "HealthSizeThreshold": 1000,
+     "SizeAmount": 0.03,
+     "SizeCap": 0.3,
+     "Cooldown": 30
+    },
+    "aramOverride": {
+     "DamageToMaxHealthRatio": 0.05
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "PerTargetCooldown=30",
+     "Cooldown=30"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3085",
+   "name": "루난의 허리케인",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 850,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AS",
+     "CRIT",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격 속도 40% 치명타 확률 25% 이동 속도 5% 바람의 분노 기본 공격 시 대상 근처에 있는 적 2명에게 추가로 탄환을 발사합니다. 각 탄환은 물리 피해 를 입히고 적중 시 효과를 적용합니다.",
+   "source": {
+    "dataValues": {
+     "BoltMinPercent": 40,
+     "BoltMaxPercent": 40,
+     "ExtraRangeOnBoltCheck": 65
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "루난의 허리케인",
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3087",
+   "name": "스태틱의 단검",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 625,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 4,
+    "oursKeys": [
+     "AD",
+     "AP",
+     "AS",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 45 주문력 45 공격 속도 30% 이동 속도 4% 전기불꽃 충전 상태로 공격 시 연쇄 번개를 발사해 주변 대상에게 적중 시 효과 를 적용하고 마법 피해 를 입힙니다. 전기충격 기본 공격 시 추가 충전 상태 중첩을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "BounceRange": 500,
+     "BonusEnergizedStacks": 9,
+     "ChainDamage": 60,
+     "NonChampChainDamage": 90
+    },
+    "aramOverride": {
+     "ChainDamage": 70
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3089",
+   "name": "라바돈의 죽음모자",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3500,
+    "ddragon": 3500,
+    "combine": 1100,
+    "ok": true
+   },
+   "stats": {
+    "ours": 1,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP"
+    ]
+   },
+   "effectText": false,
+   "desc": "주문력 130 신비한 작품 총 주문력이 30% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "APAmp": 0.3
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "라바돈의 죽음모자",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3091",
+   "name": "마법사의 최후",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 550,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AS",
+     "MR",
+     "TENACITY"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격 속도 50% 마법 저항력 45 강인함 20% 난투 기본 공격이 추가 마법 피해 ( 적중 시 )를 입힙니다.",
+   "source": {
+    "dataValues": {},
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3094",
+   "name": "고속 연사포",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 850,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AS",
+     "CRIT",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격 속도 35% 치명타 확률 25% 이동 속도 4% 저격수 충전 상태로 기본 공격 시 40의 추가 마법 피해 를 입히고 공격 사거리가 35% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "RangePercentIncrease": 0.35,
+     "MaxRangeIncrease": 150,
+     "BonusDamage": 40
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3095",
+   "name": "폭풍갈퀴",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3200,
+    "ddragon": 3200,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "CRIT"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 50 공격 속도 25% 치명타 확률 25% 충전 상태 이동하거나 공격하면 충전 상태로 공격 할 수 있습니다. 번개 충전 상태로 공격 시 0의 추가 마법 피해 를 입히고 1.5초 동안 이동 속도가 45% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "BuffStrength": 0.45,
+     "BuffDuration": 1.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "폭풍갈퀴",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3100",
+   "name": "리치베인",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 250,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MSP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 100 이동 속도 6% 스킬 가속 10 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 마법 피해 ( 적중 시 )를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "SpellbladeCooldown": 1.5,
+     "LichBaneAPValue": 0.45,
+     "SpellbladeADRatio": 0.75,
+     "SheenASBuff": 0.5,
+     "Cooldown": 1.5,
+     "SpellBladeDuration": 10
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "SpellbladeCooldown=1.5",
+     "Cooldown=1.5"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3102",
+   "name": "밴시의 장막",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 200,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MR"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 105 마법 저항력 40 무효화 적의 다음 스킬을 막아 주는 주문 방어막을 생성합니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 40
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=40"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "밴시의 장막",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3107",
+   "name": "구원",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2300,
+    "ddragon": 2300,
+    "combine": 850,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "HASTE",
+     "MP5P",
+     "HSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 30 스킬 가속 15 기본 마나 재생 100% 체력 회복 및 보호막 10% 중재 2.5초 후 아군 유닛의 체력을 150~350 만큼 회복시키고 적 챔피언에게 최대 체력의 10%에 해당하는 고정 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "HealMin": 150,
+     "HealMax": 350,
+     "DamageToChampions": 0.1,
+     "Cooldown": 90,
+     "AOESize": 550,
+     "CastRange": 5500,
+     "DiminishedEffect": 0.5,
+     "DiminishedTimer": 8,
+     "HPRegenIncrease": 0.25,
+     "BaseManaRegen": 0.25
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "구원",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3109",
+   "name": "기사의 맹세",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2300,
+    "ddragon": 2300,
+    "combine": 400,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "HASTE",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 200 방어력 40 스킬 가속 10 기본 체력 재생 100% 희생 보호 중인 아군 근처에 있으면 해당 아군이 입는 피해량의 14%를 대신 입고 해당 아군이 챔피언에게 입히는 피해량의 12%만큼 체력을 회복 합니다. 맹세 (0초) 보호 할 아군을 대상으로 지정합니다.",
+   "source": {
+    "dataValues": {
+     "DamageRedirection": 0.14,
+     "DamageRedirectionThreshold": 0.3,
+     "TetherRange": 1250,
+     "AllyHealingConversion": 0.12,
+     "Cooldown": 60
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=60"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3110",
+   "name": "얼어붙은 심장",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2500,
+    "ddragon": 2500,
+    "combine": 600,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "ARMOR",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "방어력 75 마나 400 스킬 가속 20 혹한의 포옹 주변 챔피언의 공격 속도 를 20% 만큼 감소시킵니다.",
+   "source": {
+    "dataValues": {
+     "ASPDSlow": -0.2,
+     "AuraRadius": 700
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "얼어붙은 심장",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3111",
+   "name": "헤르메스의 발걸음",
+   "kind": "boots",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 1250,
+    "ddragon": 1250,
+    "combine": 550,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "MR",
+     "MS",
+     "TENACITY"
+    ]
+   },
+   "effectText": false,
+   "desc": "마법 저항력 20 이동 속도 45 강인함 30%",
+   "source": {
+    "dataValues": {
+     "FeatsMR": 5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3115",
+   "name": "내셔의 이빨",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "AS",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 80 공격 속도 50% 스킬 가속 15 이케시아의 이빨 기본 공격이 추가 마법 피해 ( 적중 시 )를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "NashorsBaseValue": 15,
+     "NashorsAPValue": 0.15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3116",
+   "name": "라일라이의 수정홀",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2600,
+    "ddragon": 2600,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 65 체력 400 서리 스킬로 적에게 피해를 입히면 1초 동안 30% 둔화 시킵니다.",
+   "source": {
+    "dataValues": {
+     "SlowAmount": 0.3,
+     "SlowDuration": 1
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "라일라이의 수정홀",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3118",
+   "name": "악의",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2700,
+    "ddragon": 2700,
+    "combine": 650,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 90 마나 600 스킬 가속 15 경멸 궁극기 가속이 20 증가합니다. 증오안개 궁극기로 챔피언에게 피해를 입히면 3초 동안 대상 발밑의 지면을 불태워 매초 마법 피해 를 입히고 마법 저항력 을 감소시킵니다.",
+   "source": {
+    "dataValues": {
+     "AOESize": 250,
+     "UltimateHaste": 20,
+     "GroundDuration": 3,
+     "BaseDamage": 60,
+     "APRatio": 0.05,
+     "MaxRadius": 550
+    },
+    "aramOverride": {
+     "APRatio": 0.028,
+     "BaseDamage": 40
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "악의",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3119",
+   "name": "혹한의 손길",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2400,
+    "ddragon": 2400,
+    "combine": 300,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 550 마나 500 스킬 가속 15 경탄 0의 체력 을 얻습니다. 마나순환 (8초, 최대 충전량 4회) 기본 공격과 스킬 적중 시 3의 최대 마나 (챔피언 상대 시 두 배)를 얻습니다. 360의 최대 마나 에 도달하면 종말의 겨울 로 변합니다.",
+   "source": {
+    "dataValues": {
+     "ManaPerCharge": 3,
+     "ManaChargeAmmoCD": 8,
+     "ManaChargeMaxAmmo": 4,
+     "MaxMana": 360,
+     "InternalCDPerCastID": 6.5
+    },
+    "aramOverride": {
+     "ManaPerCharge": 4.5
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "혹한의 손길",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3124",
+   "name": "구인수의 격노검",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 1025,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AP",
+     "AS"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 30 주문력 30 공격 속도 25% 분노 공격 시 30의 추가 마법 피해( 적중 시 ) 를 입힙니다. 들끓는 일격 기본 공격 시 4초 동안 공격 속도가 8% 증가합니다. (4회 중첩) 최대 중첩 시 세 번째 기본 공격을 가할 때마다 적중 시 효과를 두 번씩 적용합니다.",
+   "source": {
+    "dataValues": {
+     "OnHitDamage": 30,
+     "AttackSpeedPerStack": 0.08,
+     "MaxStacks": 4,
+     "BuffDuration": 4
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "구인수의 격노검",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3135",
+   "name": "공허의 지팡이",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 1050,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "MPENP"
+    ]
+   },
+   "effectText": false,
+   "desc": "주문력 95 마법 관통력 40%",
+   "source": {
+    "dataValues": {},
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3137",
+   "name": "무덤꽃",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 200,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "MPENP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 75 마법 관통력 30% 스킬 가속 20 죽음에서 피어난 생명 자신이 피해를 입힌 챔피언이 3초 안에 죽으면 시체에서 치유의 힘이 퍼져 체력을 회복 시킵니다.",
+   "source": {
+    "dataValues": {
+     "BaseHeal": 100,
+     "HealAPRatio": 0.2,
+     "ItemCooldown": 60,
+     "TakedownWindow": 3,
+     "Cooldown": 60
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "ItemCooldown=60",
+     "Cooldown=60"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3139",
+   "name": "헤르메스의 시미터",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3200,
+    "ddragon": 3200,
+    "combine": 125,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "MR",
+     "LS"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 50 마법 저항력 35 생명력 흡수 10% 활성화 수은 모든 군중 제어 효과( 공중에 뜸 제외)를 제거하고 이동 속도가 증가합니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 90,
+     "MSDuration": 2,
+     "MoveSpeed": 0.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3142",
+   "name": "요우무의 유령검",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 675,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "MSP"
+    ]
+   },
+   "effectText": false,
+   "desc": "공격력 55 물리 관통력 18 이동 속도 4% 출몰 전투에서 벗어나 있으면 이동 속도가 0 상승합니다. 망령의 발걸음 0초 동안 이동 속도 가 상승하고 유체화 효과를 얻습니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 18,
+     "CombatTimer": 3,
+     "Cooldown": 45,
+     "MeleeItemCalcValueB": 20,
+     "RangedItemCalcValueB": 15,
+     "DurationNDV": 6,
+     "OOCMSndv": 20,
+     "BaseOOCMS": 20
+    },
+    "aramOverride": {
+     "MeleeItemCalcValueB": 45,
+     "RangedItemCalcValueB": 30,
+     "BaseOOCMS": 30
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=45"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3143",
+   "name": "란두인의 예언",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2700,
+    "ddragon": 2700,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "ARMOR"
+    ]
+   },
+   "effectText": false,
+   "desc": "체력 350 방어력 75 저항 치명타로 받는 피해량이 30% 감소합니다. 억제 주변 적을 2초 동안 70% 둔화 시킵니다.",
+   "source": {
+    "dataValues": {
+     "PercentCritDamageReduction": 0.3,
+     "SlowAmount": 0.7,
+     "SlowDuration": 2,
+     "Radius": 500,
+     "Cooldown": 90
+    },
+    "aramOverride": {
+     "Cooldown": 75
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "란두인의 예언",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3146",
+   "name": "마법공학 총검",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 600,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "AD",
+     "OMNIVAMP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 80 공격력 40 모든 피해 흡혈 10% 활성화 (0초) 번개 화살 적 챔피언에게 충격을 줘 0의 마법 피해를 입히고 1.5초 동안 25% 둔화시킵니다.",
+   "source": {
+    "dataValues": {
+     "SlowAmount": 0.25,
+     "SlowDuration": 1.5,
+     "Cooldown": 60
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=60"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3152",
+   "name": "마법공학 로켓 벨트",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 350,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 60 체력 350 스킬 가속 10 초음속 지정 방향으로 돌진하며 마법 피해 를 입히는 탄환을 발사합니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 50,
+     "BaseDamage": 135,
+     "APRatio": 0.15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "223152Active": 40,
+     "3152Missile": 60,
+     "3152Active": 40
+    },
+    "cooldownValues": [
+     "Cooldown=50"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3153",
+   "name": "몰락한 왕의 검",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3200,
+    "ddragon": 3200,
+    "combine": 725,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "LS"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 40 공격 속도 25% 생명력 흡수 10% 안개의 검 기본 공격 시 적의 현재 체력의 일정 비율 만큼 추가 물리 피해 ( 적중 시 )를 입힙니다. 할퀴는 그림자 챔피언에게 3회 기본 공격을 가하면 1초 동안 30% 둔화 시킵니다.",
+   "source": {
+    "dataValues": {
+     "MoveSpeedMod": -0.3,
+     "MoveSpeedDuration": 1,
+     "Cooldown": 15,
+     "RangedValue": 0.06,
+     "MeleeValue": 0.09,
+     "MonsterDamageCap": 100,
+     "AttackCounterDuration": 6,
+     "RangedMoveSpeedMod": -0.15
+    },
+    "aramOverride": {
+     "RangedValue": 0.1,
+     "MeleeValue": 0.12
+    },
+    "spellCooldowns": {
+     "3153Spell": 0,
+     "3153Slow": 60
+    },
+    "cooldownValues": [
+     "Cooldown=15"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3156",
+   "name": "맬모셔스의 아귀",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HASTE",
+     "MR"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 60 스킬 가속 15 마법 저항력 40 생명선 체력이 30% 밑으로 떨어질 만큼 마법 피해를 입으면 3초 동안 마법 피해를 흡수하는 보호막 을 얻고 전투가 끝날 때까지 10%의 모든 피해 흡혈 을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "ShieldSize": 200,
+     "LowHealthThreshold": 0.3,
+     "ShieldDuration": 3,
+     "ShieldADScaling": 1.5,
+     "BuffDuration": 5,
+     "BuffExtension": 3,
+     "BuffVamp": 0.1,
+     "RangedShieldMod": 0.75,
+     "Cooldown": 90
+    },
+    "aramOverride": {
+     "Cooldown": 75
+    },
+    "spellCooldowns": {
+     "3156MawBuff": 0,
+     "3156MawDamageBuff": 0
+    },
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "맬모셔스의 아귀",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3157",
+   "name": "존야의 모래시계",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3250,
+    "ddragon": 3250,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "ARMOR"
+    ]
+   },
+   "effectText": false,
+   "desc": "주문력 105 방어력 50 시간 정지 2.5초 동안 경직 상태가 됩니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 120,
+     "Duration": 2.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=120"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "존야의 모래시계",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3158",
+   "name": "명석함의 아이오니아 장화",
+   "kind": "boots",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 900,
+    "ddragon": 900,
+    "combine": 350,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "HASTE",
+     "MS"
+    ]
+   },
+   "effectText": true,
+   "desc": "스킬 가속 10 이동 속도 45 아이오니아의 통찰 소환사 주문 가속이 10 증가합니다.",
+   "source": {
+    "dataValues": {
+     "SummonerHaste": 10,
+     "FeatsHaste": 5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3161",
+   "name": "쇼진의 창",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 675,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 45 체력 450 드래곤의 힘 기본 스킬 가속이 25 증가합니다. 집중된 의지 스킬로 피해를 입히면 챔피언 스킬과 기본 지속 효과 피해량이 6초 동안 3% 증가합니다. (4회 중첩)",
+   "source": {
+    "dataValues": {
+     "SpellDamageIncrease": 0.03,
+     "AHBase": 25,
+     "StackDuration": 6,
+     "StackCount": 4,
+     "RangedMod": 0.5,
+     "TooltipValue": 3,
+     "CastIDLockout": 1
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "쇼진의 창",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3165",
+   "name": "모렐로노미콘",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2850,
+    "ddragon": 2850,
+    "combine": 400,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 75 체력 350 스킬 가속 15 고통스러운 상처 챔피언에게 마법 피해 를 입히면 3초 동안 40%의 상처 를 남깁니다.",
+   "source": {
+    "dataValues": {
+     "GrievousAmount": 0.4,
+     "GrievousDuration": 3
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "모렐로노미콘",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3179",
+   "name": "그림자 검",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 60 물리 관통력 18 스킬 가속 15 밤의 추적자 잠시 적에게 보이지 않으면 챔피언 대상 다음 기본 공격 시 추가 고정 피해 를 입힙니다. 암전 주변에 있는 적 투명 와드와 함정을 잠시 드러냅니다. 지속시간 동안 와드를 기본 공격하면 추가 피해를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 18,
+     "MeleeDamage": 3,
+     "RangedDamage": 2,
+     "Cooldown": 90,
+     "OutOfVisionDuration": 1,
+     "AttackReadyDuration": 4
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "3179_AttackReady": 0,
+     "3179_UnseenBuff": 0
+    },
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 2
+   }
+  },
+  {
+   "id": "3181",
+   "name": "선체파괴자",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 175,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "HP",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 40 체력 500 이동 속도 4% 선장 챔피언과 에픽 몬스터에게 다섯 번째 기본 공격을 가할 때마다 추가 물리 피해 를 입힙니다. 대상이 구조물일 경우 피해량이 증가합니다. 승선 부대 주변 공성 미니언과 슈퍼 미니언이 방어력 및 마법 저항력 을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "SkipperADRatio": 1.2,
+     "SkipperADRatioVSStructures": 3,
+     "MaxStackDamageHPRatio": 0.05,
+     "MaxStackDamageVSStructuresHPRatio": 0.1,
+     "SkipperStackDuration": 10,
+     "RangedSkipperADRatio": 0.7,
+     "RangedSkipperADRatioVSStructures": 2
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "3181_MinionBuff_Line": 60
+    },
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3190",
+   "name": "강철의 솔라리 펜던트",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2200,
+    "ddragon": 2200,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "MR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 200 방어력 30 마법 저항력 30 스킬 가속 10 헌신 주변 아군들에게 290~360의 피해를 흡수하는 보호막 을 부여합니다. 보호막 피해 흡수량은 2.5초에 걸쳐 점차 감소합니다.",
+   "source": {
+    "dataValues": {
+     "ShieldDuration": 2.5,
+     "DiminishedEffectMulitplier": 0.25,
+     "DiminishedTimer": 20,
+     "Cooldown": 90,
+     "ShieldRange": 850,
+     "ShieldMinTOOLTIP": 290,
+     "ShieldMaxTOOLTIP": 360
+    },
+    "aramOverride": {
+     "Cooldown": 75
+    },
+    "spellCooldowns": {
+     "3190Active": 0
+    },
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "강철의 솔라리 펜던트",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3222",
+   "name": "미카엘의 축복",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2300,
+    "ddragon": 2300,
+    "combine": 900,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 1,
+    "oursKeys": [
+     "HP",
+     "MP5P",
+     "HSP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 250 기본 마나 재생 100% 체력 회복 및 보호막 12% 스킬 가속 15 정화 아군 챔피언에게 걸린 모든 군중 제어 효과( 공중에 뜸 및 제압 제외)를 제거하고 체력을 100~250 회복합니다.",
+   "source": {
+    "dataValues": {
+     "CleanseCooldown": 120,
+     "HealAmountMin": 100,
+     "HealAmountMax": 250,
+     "Cooldown": 120
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "3222Active": 120,
+     "223222Active": 45
+    },
+    "cooldownValues": [
+     "CleanseCooldown=120",
+     "Cooldown=120"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "미카엘의 축복",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "3302",
+   "name": "경계",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 1100,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "AS"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 30 공격 속도 35% 그림자 기본 공격 시 0의 추가 마법 피해 ( 적중 시 )를 입힙니다. 빛과 어둠 챔피언에게 기본 공격 시 빛 과 어둠 기본 공격을 번갈아 가며 적용합니다. 빛 기본 공격 시 5초 동안 방어력 과 마법 저항력 이 증가합니다. 어둠 기본 공격 시 5초 동안 방어구 관통력 과 마법 관통력 이 10% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "BuffDuration": 5,
+     "DebuffDuration": 5,
+     "PenMax": 0.3,
+     "PenPerHit": 0.1
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "경계",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3504",
+   "name": "불타는 향로",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2200,
+    "ddragon": 2200,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HSP",
+     "MP5P",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 45 체력 회복 및 보호막 10% 기본 마나 재생 125% 이동 속도 4% 축성 아군을 치유하거나 보호막을 씌워주면 6초 동안 자신과 대상 아군의 공격 속도가 25% 상승하고 공격 시 20의 마법 피해 ( 적중 시 )를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "AttackSpeedMin": 0.25,
+     "Duration": 6,
+     "OnHitMin": 20
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "불타는 향로",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3508",
+   "name": "정수 약탈자",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3050,
+    "ddragon": 3050,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HASTE",
+     "CRIT"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 50 스킬 가속 20 치명타 확률 25% 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 를 입히고 마나 를 얻습니다. ( 적중 시 )",
+   "source": {
+    "dataValues": {
+     "FlatManaRefund": 15,
+     "ManaRefundRatio": 0.15,
+     "BaseADRatio": 1.25,
+     "CritChanceMultiplier": 50,
+     "SpellbladeCooldown": 1.5,
+     "Cooldown": 1.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "SpellbladeCooldown=1.5",
+     "Cooldown=1.5"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3742",
+   "name": "망자의 갑옷",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 900,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 350 방어력 55 이동 속도 4% 침몰시키는 자 이동 시 최대 20의 추가 이동 속도 를 얻습니다. 다음 기본 공격 시 추가 물리 피해 를 입히고 추가 이동 속도를 잃습니다. 굴하지 않는 자 둔화 효과가 15% 감소합니다.",
+   "source": {
+    "dataValues": {
+     "MaxMovementSpeed": 20,
+     "MaxStacks": 100,
+     "BonusDamagePerStack": 0.4,
+     "MaxStacksADRatio": 1,
+     "DurationToMaxStack": 4,
+     "SlowResistTooltip": 0.15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "3748",
+   "name": "거대한 히드라",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3300,
+    "ddragon": 3300,
+    "combine": 50,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 40 체력 600 쪼개기 기본 공격 적중 시 대상 뒤의 적들에게 물리 피해 를 입힙니다. 거대한 초승달 다음 쪼개기 를 강화하여 추가 물리 피해 ( 적중 시 )를 입히고 대상 뒤의 적들에게 추가 물리 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "PrimaryTargetHPRatio": 0.01,
+     "SplashHPRatio": 0.03,
+     "RangedEffectiveness": 0.5,
+     "ActivePrimaryTargetHPRatio": 0.04,
+     "ActiveSplashHPRatio": 0.09,
+     "Cooldown": 10,
+     "MaxProcPerAuto": 10
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "3748Active": 0
+    },
+    "cooldownValues": [
+     "Cooldown=10"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "거대한 히드라",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 2
+   }
+  },
+  {
+   "id": "3814",
+   "name": "밤의 끝자락",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 850,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "HP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 50 물리 관통력 15 체력 250 무효화 적의 다음 스킬을 막아 주는 주문 방어막을 생성합니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 15,
+     "Cooldown": 40
+    },
+    "aramOverride": {
+     "Cooldown": 30
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=40"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "밤의 끝자락",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4004",
+   "name": "망령 해적검",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 200,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 50 물리 관통력 15 이동 속도 4% 사용 시 - 영혼의 닻 (0초) 현재 위치에 표식을 남깁니다. 4초 후 표식을 남긴 위치로 돌아갑니다. 영혼의 닻 지속시간 중 아무 때나 다시 사용하면 표식을 남긴 위치로 더 빨리 돌아갈 수 있습니다.",
+   "source": {
+    "dataValues": {
+     "Duration": 4,
+     "Cooldown": 45,
+     "LethalityAmount": 15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=45"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4005",
+   "name": "제국의 명령",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2400,
+    "ddragon": 2400,
+    "combine": 700,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "HASTE",
+     "MP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 60 스킬 가속 15 기본 마나 재생 150% 통제 이동 불가 효과를 지닌 스킬의 스킬 가속이 20 증가합니다. 명령 적 챔피언에게 이동 불가 효과를 적용하면 4초 동안 해당 챔피언에게 7% 취약 표식을 남깁니다.",
+   "source": {
+    "dataValues": {
+     "DamageAmp": 0.07,
+     "DamageAmpDuration": 4,
+     "ImmobilizingAbilityAH": 20
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "제국의 명령",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4401",
+   "name": "대자연의 힘",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "MR",
+     "MSP"
+    ]
+   },
+   "effectText": false,
+   "desc": "체력 400 마법 저항력 55 이동 속도 4% 굳건함 챔피언에게 마법 피해를 8회 받으면 70의 마법 저항력 및 6%의 추가 이동 속도 를 얻습니다.",
+   "source": {
+    "dataValues": {
+     "BuffDuration": 7,
+     "MoveSpeed": 0.06,
+     "MaxStacks": 8,
+     "ImmobilizeStacks": 2,
+     "StackRefreshTimer": 1,
+     "BonusMagicResist": 70
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "대자연의 힘",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4628",
+   "name": "지평선의 초점",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2700,
+    "ddragon": 2700,
+    "combine": 600,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 75 스킬 가속 25 초강력 사격 600 거리 이상에서 스킬로 챔피언에게 피해를 입히면 6초 동안 대상의 위치를 드러냅니다. 집중 초강력 사격 발동 시 3초 동안 대상으로부터 1400의 사거리 내에 있는 다른 모든 적 챔피언의 위치를 드러냅니다.",
+   "source": {
+    "dataValues": {
+     "BuffDuration": 6,
+     "SnipeRange": 600,
+     "ItemCooldown": 30,
+     "VisionRadius": 1400,
+     "VisionDuration": 2,
+     "SecondaryBuffDuration": 3,
+     "Cooldown": 30,
+     "DamageAmp": 0.1
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "ItemCooldown=30",
+     "Cooldown=30"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "지평선의 초점",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4629",
+   "name": "우주의 추진력",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 70 체력 350 스킬 가속 25 이동 속도 4% 마법의 춤 챔피언에게 마법 피해 또는 고정 피해 를 입히면 4초 동안 이동 속도 가 증가합니다.",
+   "source": {
+    "dataValues": {
+     "StackDuration": 4,
+     "MaxStacks": 3,
+     "MovespeedToGrant": 40,
+     "MaxMovespeedTooltip": 0.15,
+     "ItemCooldown": 10
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "ItemCooldown=10"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "우주의 추진력",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4633",
+   "name": "균열 생성기",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 950,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 70 체력 350 스킬 가속 15 공허의 부패 적 챔피언과 전투 중 매초 2%의 추가 피해(최대 8%)를 입힙니다. 피해량이 최대가 되면 모든 피해 흡혈 을 얻습니다. 공허의 마력 추가 체력 의 2%만큼 주문력 이 상승합니다.",
+   "source": {
+    "dataValues": {
+     "SecondsInCombat": 4,
+     "EternityDamageIncreasePerSecond": 0.02,
+     "EternityDamageIncreaseMax": 0.08,
+     "BuffCounterDuration": 4,
+     "HealthToAPConversionPercent": 0.02,
+     "MaxAPMultiplier": 0.05,
+     "VampAmountMelee": 0.1,
+     "VampAmountRanged": 0.06
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "균열 생성기",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4645",
+   "name": "그림자불꽃",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3200,
+    "ddragon": 3200,
+    "combine": 900,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "MPEN"
+    ]
+   },
+   "effectText": false,
+   "desc": "주문력 110 마법 관통력 15 잿덩이꽃 체력이 40% 아래인 적에게 마법 및 고정 피해 가 치명타 로 적용되어 20%의 추가 피해를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "HealthThreshold": 0.4,
+     "SpellItemDamageAmp": 0.2,
+     "DamageOverTimeAmp": 0.2
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "그림자불꽃",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "4646",
+   "name": "폭풍 쇄도",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MPEN",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 90 마법 관통력 15 이동 속도 6% 폭풍 약탈자 2.5초 내로 챔피언 최대 체력의 25%에 해당하는 피해를 입히면 질풍 을 적용합니다. 질풍 2초 후에 마법 피해 를 입힙니다. 질풍 이 발동하기 전에 대상이 사망할 경우 주변 적에게 피해를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "WindowDuration": 2.5,
+     "Cooldown": 30,
+     "DelayDuration": 2,
+     "APRatio": 0.1,
+     "DamageThreshold": 0.25,
+     "ProcMoveSpeedDuration": 1.5,
+     "RangedProcDamageMod": 1,
+     "BaseDamage": 125
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=30"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6333",
+   "name": "죽음의 무도",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3300,
+    "ddragon": 3300,
+    "combine": 275,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "ARMOR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 60 방어력 50 스킬 가속 15 고통 무시 자신이 받은 피해의 일정 비율만큼을 3초에 걸쳐서 입습니다. 반항 자신이 피해를 입힌 챔피언이 3초 안에 죽으면 고통 무시 의 지속 피해 효과가 사라지고 2초에 걸쳐 체력 을 회복합니다.",
+   "source": {
+    "dataValues": {
+     "BleedDurationWorst": 3,
+     "HealDuration": 2,
+     "MS": 0.4,
+     "TakedownWindow": 3,
+     "BonusADRatio": 0.75
+    },
+    "aramOverride": {
+     "BonusADRatio": 1
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6609",
+   "name": "화공 펑크 사슬검",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 250,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 45 체력 450 스킬 가속 15 광란의 뿔 적 챔피언에게 물리 피해를 입히면 3초 동안 40%의 상처 를 남깁니다.",
+   "source": {
+    "dataValues": {
+     "GrievousAmount": 0.4,
+     "GrievousDuration": 3
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "화공 펑크 사슬검",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6610",
+   "name": "갈라진 하늘",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3100,
+    "ddragon": 3100,
+    "combine": 900,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 40 체력 400 스킬 가속 10 라이트실드 타격 챔피언에게 처음 기본 공격을 가할 때 치명타 로 적용되고 체력을 회복 합니다.",
+   "source": {
+    "dataValues": {
+     "CritModifier": 0.8,
+     "Cooldown": 10,
+     "HealBaseADRatio": 0.9,
+     "MissingHealthHeal": 0.04,
+     "RangedHealMod": 0.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=10"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6616",
+   "name": "흐르는 물의 지팡이",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2250,
+    "ddragon": 2250,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "HSP",
+     "MP5P",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 35 체력 회복 및 보호막 10% 기본 마나 재생 125% 스킬 가속 10 급류 아군의 체력을 회복시키거나 보호막을 씌우면 6초 동안 자신과 아군의 주문력이 40 , 스킬 가속이 15 증가합니다.",
+   "source": {
+    "dataValues": {
+     "BuffDuration": 6,
+     "APMod": 40,
+     "AHMod": 15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "흐르는 물의 지팡이",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6617",
+   "name": "월석 재생기",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2200,
+    "ddragon": 2200,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE",
+     "MP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 25 체력 200 스킬 가속 20 기본 마나 재생 125% 별빛 은총 아군을 상대로 체력을 회복시키거나 보호막을 씌우면 (자신을 제외하고) 다른 아군에게 연쇄 효과가 적용되며 기존 수치의 30%만큼 체력을 회복 시키거나 35%만큼 피해를 흡수하는 보호막 을 부여합니다.",
+   "source": {
+    "dataValues": {
+     "EffectRange": 800,
+     "ChainHeal": 0.3,
+     "ChainShield": 0.35,
+     "SingleHeal": 0.3,
+     "SingleShield": 0.35
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "6617HealAttributionMissileMax": 0,
+     "6617HealChainMissile": 0,
+     "6617ChargeShieldMissile": 0,
+     "6617HealAttributionMissile": 0,
+     "6617ChargeHealMissile": 0,
+     "6617ShieldChainMissile": 0
+    },
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "월석 재생기",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6620",
+   "name": "헬리아의 메아리",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2200,
+    "ddragon": 2200,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE",
+     "MP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 35 체력 200 스킬 가속 20 기본 마나 재생 125% 영혼 흡수 챔피언에게 입힌 감소 전 피해량의 30%만큼 영혼 충전을 얻습니다. 아군을 상대로 체력을 회복시키거나 보호막을 씌우면 모든 영혼 충전 을 소모해 체력 을 회복합니다.",
+   "source": {
+    "dataValues": {
+     "DamageStorageRate": 0.3,
+     "ChargeToHealConversion": 1,
+     "MinimumHealToTrigger": 10
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "6620SoulHealMissile": 0
+    },
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "헬리아의 메아리",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6621",
+   "name": "새벽심장",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2500,
+    "ddragon": 2500,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AP",
+     "HSP",
+     "MP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 45 체력 회복 및 보호막 16% 기본 마나 재생 100% 태초의 빛 기본 마나 재생 100%당 체력 회복 및 보호막 효과가 2% , 주문력이 15 증가합니다.",
+   "source": {
+    "dataValues": {
+     "APPerManaRegen": 15,
+     "HSPowerPerManaRegen": 0.02
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "새벽심장",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6631",
+   "name": "발걸음 분쇄기",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3300,
+    "ddragon": 3300,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "HP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 40 공격 속도 25% 체력 450 쪼개기 기본 공격 시 주변 적들에게 물리 피해 를 입힙니다. 파괴의 충격파 물리 피해 를 입히고 주변 적을 35% 둔화 시킵니다. 적중한 챔피언 하나당 3초 동안 이동 속도가 35% 증가했다가 점차 감소 합니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 15,
+     "ADRatio": 0.8,
+     "MSSlow": -0.35,
+     "Duration": 3,
+     "CleaveRadius": 450,
+     "ActiveMS": 0.35,
+     "PassiveRadius": 350,
+     "MoveSpeedDuration": 2,
+     "DecayRate": 0.8,
+     "MaxProcPerAuto": 10
+    },
+    "aramOverride": {
+     "ADRatio": 1,
+     "ActiveMS": 0.45
+    },
+    "spellCooldowns": {
+     "6631Active": 0,
+     "6631Spell": 0
+    },
+    "cooldownValues": [
+     "Cooldown=15"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "발걸음 분쇄기",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6653",
+   "name": "리안드리의 고통",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 60 체력 300 고통 스킬 공격이 적을 불태워 3초 동안 매초 최대 체력의 2%에 해당하는 마법 피해 를 입힙니다. 고난 적 챔피언과 전투 중 매초 2%의 추가 피해를 입힙니다. (최대 6%)",
+   "source": {
+    "dataValues": {
+     "BurnDuration": 3,
+     "BurnPercentHealthDamage": 0.02,
+     "DamageIncreasePerSecond": 0.02,
+     "DamageIncreaseMax": 0.06,
+     "TickFrequency": 0.5,
+     "MonsterDamageCap": 40,
+     "MaxDamageHPThreshold": 1250,
+     "BuffCounterDuration": 3,
+     "MaxStackNumber": 3
+    },
+    "aramOverride": {
+     "BurnPercentHealthDamage": 0.018
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "리안드리의 고통",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6655",
+   "name": "루덴의 메아리",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2750,
+    "ddragon": 2750,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "MANA",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 100 마나 600 스킬 가속 10 메아리 스킬로 적에게 피해를 입히면 메아리를 6개 발사하여 대상과 주변 적에게 추가 마법 피해 를 입힙니다. 남은 메아리는 주 대상에게 발사하여 20%의 피해를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 12,
+     "BaseDamage": 75,
+     "APRatio": 0.05,
+     "MaxCharges": 6,
+     "RepeatDamageReduction": 0.2,
+     "MissileRange": 650
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "6655Cone": 11,
+     "6655Missile": 11
+    },
+    "cooldownValues": [
+     "Cooldown=12"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6657",
+   "name": "영겁의 지팡이",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2600,
+    "ddragon": 2600,
+    "combine": 450,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "MANA"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 45 체력 350 마나 500 불멸의 시간 60초마다 체력 10 , 마나 30 , 주문력 3 씩 상승합니다. 최대 10회까지 중첩됩니다. 최대 중첩에 도달하면 레벨이 오릅니다. 영원 챔피언에게 피해를 입으면 피해량의 10% 를 마나 로 회복합니다. 스킬 사용 시 사용한 마나의 25%만큼 체력을 회복 합니다.",
+   "source": {
+    "dataValues": {
+     "HealthPerStack": 10,
+     "ManaPerStack": 30,
+     "APPerStack": 3,
+     "MaxStacks": 10,
+     "EternityManaRestore": 0.1,
+     "EternityHealthRestore": 0.25,
+     "EternityMaxHealPerCast": 20,
+     "EternityCDPerCast": 1,
+     "SecondsPerStack": 60
+    },
+    "aramOverride": {
+     "SecondsPerStack": 40
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "영겁의 지팡이",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6662",
+   "name": "얼어붙은 건틀릿",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 800,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 300 방어력 50 스킬 가속 15 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다.",
+   "source": {
+    "dataValues": {
+     "SlowAmount": 0.25,
+     "SlowFieldDuration": 2,
+     "AoERadius": 300,
+     "MonsterMod": 1.5,
+     "AuraDuration": 3,
+     "RangedSlowAmount": 0.125,
+     "SpellbladeMultiplier": 1.5,
+     "SpellbladeCooldown": 1.5,
+     "Cooldown": 1.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "SpellbladeCooldown=1.5",
+     "Cooldown=1.5"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6664",
+   "name": "공허한 광휘",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2800,
+    "ddragon": 2800,
+    "combine": 650,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "MR",
+     "HASTE",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 400 마법 저항력 40 스킬 가속 10 기본 체력 재생 100% 불사르기 피해를 받거나 입히면 주변 적들에게 3초 동안 매초 마법 피해 를 입힙니다. 황폐 적을 처치하면 주변에 마법 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "MinionMod": 0.25,
+     "MonsterMod": 0.25,
+     "Range": 300,
+     "AuraDuration": 3,
+     "TicksPerSecond": 1,
+     "BaseDamagePerTickTOOLTIPONLY": 10,
+     "HPRatioPerTickTOOLTIPONLY": 1.75,
+     "Cooldown": 12,
+     "ProcAoE": 350,
+     "ProcDPSMultiplier": 2,
+     "ChampProcDPSMultiplier": 4,
+     "TakedownWindow": 3,
+     "ChampProcAoE": 500
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "6664Active": 0.5
+    },
+    "cooldownValues": [
+     "Cooldown=12"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 2
+   }
+  },
+  {
+   "id": "6665",
+   "name": "해신 작쇼",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 3200,
+    "ddragon": 3200,
+    "combine": 650,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "MR"
+    ]
+   },
+   "effectText": false,
+   "desc": "체력 350 방어력 45 마법 저항력 45 공허 태생의 저항력 챔피언과 5초 이상 전투를 벌이면 전투가 끝날 때까지 추가 방어력 및 마법 저항력 이 30% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "BonusResistPercentage": 0.3,
+     "MaxStacks": 5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "해신 작쇼",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6672",
+   "name": "크라켄 학살자",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 325,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AD",
+     "AS",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 45 공격 속도 40% 이동 속도 4% 벼락 세 번째 기본 공격마다 추가 물리 피해 ( 적중 시 )를 입힙니다. 잃은 체력에 따라 피해량이 증가합니다.",
+   "source": {
+    "dataValues": {
+     "AttackCount": 3,
+     "BuffDuration": 4,
+     "MaxAmpNumber": 1.75,
+     "RangedDamageMultiplier": 0.8
+    },
+    "aramOverride": {
+     "RangedDamageMultiplier": 1
+    },
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6673",
+   "name": "불멸의 철갑궁",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 825,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "CRIT"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 치명타 확률 25% 생명선 체력이 30% 밑으로 떨어질 만큼 피해를 입으면 3초 동안 보호막 을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "ShieldDuration": 3,
+     "Cooldown": 90,
+     "BuffDuration": 8,
+     "HealthThreshold": 0.3
+    },
+    "aramOverride": {
+     "Cooldown": 75
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=90"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6675",
+   "name": "나보리 명멸검",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 950,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 3,
+    "oursKeys": [
+     "AS",
+     "CRIT",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격 속도 40% 치명타 확률 25% 이동 속도 4% 깨달음 기본 공격 시 기본 스킬의 남은 재사용 대기시간이 15% 감소합니다.",
+   "source": {
+    "dataValues": {
+     "CDRAmount": 0.15
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "나보리 명멸검",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6676",
+   "name": "징수의 총",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 525,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "CRIT"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 50 물리 관통력 10 치명타 확률 25% 죽음 체력이 5% 미만인 챔피언에게 피해를 입힐 경우 처형합니다. 세금 챔피언 처치 시 추가로 25골드 를 획득합니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 10,
+     "ExecuteThreshold": 0.05,
+     "GoldAmount": 25
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6692",
+   "name": "월식",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 625,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 60 스킬 가속 15 늘 떠오르는 달 2초 내에 한 챔피언에게 별개의 기본 공격이나 스킬로 2회 공격하면 2초 동안 일정 피해를 흡수하는 보호막 을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "WindowDuration": 2,
+     "MeleePercMaxHP": 0.08,
+     "RangedPercMaxHPMult": 0.625,
+     "Cooldown": 6,
+     "ShieldDuration": 2,
+     "MeleeBaseShield": 150,
+     "MeleeBonusADShieldRatio": 0.4,
+     "RangedShieldMult": 0.5
+    },
+    "aramOverride": {
+     "MeleeShieldADRatio": 0.5
+    },
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=6"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "월식",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6694",
+   "name": "세릴다의 원한",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "ARPEN",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 45 방어구 관통력 35% 스킬 가속 15 매서운 추위 스킬로 체력이 50% 아래인 적에게 피해를 입히면 1초 동안 30% 둔화 시킵니다.",
+   "source": {
+    "dataValues": {
+     "SlowAmount": 0.3,
+     "SlowDuration": 1,
+     "LethalityAmount": 15,
+     "SlowThreshold": 0.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "세릴다의 원한",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6695",
+   "name": "독사의 송곳니",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2500,
+    "ddragon": 2500,
+    "combine": 625,
+    "ok": true
+   },
+   "stats": {
+    "ours": 2,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "LETHALITY"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 물리 관통력 15 보호막 파괴자 적 챔피언에게 피해를 입히면 3초 동안 대상이 받는 보호막의 효과를 0% 감소시킵니다. 보호막 파괴자 에 영향을 받지 않은 대상에게 피해를 입히면 보호막의 효과를 0% 감소시킵니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 15,
+     "ShieldShred": 50,
+     "ShieldWounds": 50,
+     "DebuffDuration": 3,
+     "ShieldWoundsRange": 35,
+     "ShieldShredRange": 35
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "독사의 송곳니",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6696",
+   "name": "원칙의 원형낫",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2750,
+    "ddragon": 2750,
+    "combine": 363,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 물리 관통력 18 스킬 가속 20 전이 표식 자신이 피해를 입힌 챔피언이 3초 안에 죽으면 궁극기 총 재사용 대기시간의 일부를 돌려받습니다.",
+   "source": {
+    "dataValues": {
+     "UltimateRefundBase": 10,
+     "LethalityAmount": 18,
+     "ResetWindow": 3
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "원칙의 원형낫",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "6698",
+   "name": "불경한 히드라",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2850,
+    "ddragon": 2850,
+    "combine": 313,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 물리 관통력 18 스킬 가속 10 쪼개기 기본 공격 시 주변 적들에게 물리 피해 를 입힙니다. 이단의 가르기 주변에 물리 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 18,
+     "Cooldown": 10,
+     "CleaveRadius": 350,
+     "ActiveRadius": 450,
+     "HealthThreshold": 0.5,
+     "MaxProcPerAuto": 10
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "6698Active": 0
+    },
+    "cooldownValues": [
+     "Cooldown=10"
+    ]
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "불경한 히드라",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "6699",
+   "name": "벼락폭풍검",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 963,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 물리 관통력 10 스킬 가속 10 전류 자극 적 챔피언에게 스킬로 피해를 입히면 준비된 충전 상태 가 발동합니다. 창공 충전 상태로 공격 시 대상 현재 체력에 비례하는 추가 물리 피해 를 입히고 4초 동안 추가 물리 관통력을 획득합니다.",
+   "source": {
+    "dataValues": {
+     "PercentCurrentHPMelee": 8,
+     "PercentCurrentHPRanged": 6,
+     "LethalityBonusModMelee": 15,
+     "LethalityBonusModRanged": 12,
+     "LethalityBonusDuration": 4,
+     "LethalityAmount": 10,
+     "NonChampCap": 200
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "벼락폭풍검",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "8010",
+   "name": "핏빛 저주",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2900,
+    "ddragon": 2900,
+    "combine": 750,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 65 체력 400 스킬 가속 15 썩은 부식 챔피언에게 스킬 또는 기본 지속 효과로 마법 피해 를 입히면 6초 동안 대상의 마법 저항력이 7.5% 감소합니다. (4회 중첩)",
+   "source": {
+    "dataValues": {
+     "ShredPerStack": 0.075,
+     "DebuffDuration": 6,
+     "InternalCD": 0.3,
+     "MaxStacks": 4
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "핏빛 저주",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "8020",
+   "name": "심연의 가면",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2650,
+    "ddragon": 2650,
+    "combine": 1000,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "HP",
+     "MR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 350 마법 저항력 45 스킬 가속 15 파괴 주변 적 챔피언이 입는 마법 피해 가 12% 증가합니다.",
+   "source": {
+    "dataValues": {
+     "Radius": 700,
+     "DamageAmp": 0.12
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "심연의 가면",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 0
+   }
+  },
+  {
+   "id": "123430",
+   "name": "파멸의식 고서",
+   "kind": "legendary",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 3000,
+    "ddragon": 3000,
+    "combine": 650,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 3,
+    "oursKeys": [
+     "AP",
+     "HASTE",
+     "CRIT",
+     "MSP"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 55 스킬 가속 10 치명타 확률 25% 이동 속도 4% 분노와 파멸 스킬 사용 시 6초 동안 치명타 확률이 2.5% 증가하며, 최대 20%까지 증가합니다. 난파선 인양 스킬 사용 시 치명타 확률 과 동일한 확률로 자신 또는 대상 아군에게 3초 동안 0의 피해를 흡수하는 보호막 을 부여합니다.",
+   "source": {
+    "dataValues": {
+     "CritPerCast": 0.025,
+     "Duration": 6,
+     "StaleCastTime": 5,
+     "BonusCritCap": 0.2,
+     "ShieldDuration": 3
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "파멸의식 고서",
+    "assumeNoData": true,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "124011",
+   "name": "꽃피는 새벽의 검",
+   "kind": "legendary",
+   "status": "VERIFIED",
+   "gold": {
+    "ours": 2350,
+    "ddragon": 2350,
+    "combine": 550,
+    "ok": true
+   },
+   "stats": {
+    "ours": 4,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "HP",
+     "HSP",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 45 체력 200 체력 회복 및 보호막 12% 스킬 가속 15 활기 체력 회복 및 보호막 효과 1% 당 공격 속도가 1.2% 증가합니다. 페퍼민트 적중 시 , 주변에서 체력이 가장 낮은 아군 챔피언의 체력을 0 회복 시킵니다. 체력이 낮은 아군을 우선으로 합니다.",
+   "source": {
+    "dataValues": {
+     "BaseHealAmountTOOLTIPMIN": 15,
+     "BaseHealAmountTOOLTIPMAX": 45,
+     "ASPerHS": 1.2,
+     "HealbADRatio": 0.1,
+     "HealAPRatio": 0.07
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "124011_Mis": 0
+    },
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": true,
+    "ruleName": "꽃피는 새벽의 검",
+    "assumeNoData": false,
+    "passiveStats": true,
+    "effects": 1
+   }
+  },
+  {
+   "id": "126697",
+   "name": "오만",
+   "kind": "legendary",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 2950,
+    "ddragon": 2950,
+    "combine": 900,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 1,
+    "oursKeys": [
+     "AD",
+     "LETHALITY",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 55 물리 관통력 18 스킬 가속 10 명성 처치 시 챔피언 처치에 비례해 일시 공격력을 얻습니다.",
+   "source": {
+    "dataValues": {
+     "LethalityAmount": 18,
+     "MSDuration": 3,
+     "MinHealthThreshold": 0.3,
+     "TakedownWindow": 3,
+     "SpeedAmount": 0.3,
+     "BonusLethality": 15,
+     "BuffDurationMelee": 90,
+     "BuffDurationRange": 45,
+     "BaseADBonusMelee": 15,
+     "BaseADRangedMult": 0.667,
+     "ADPerStatueMelee": 2,
+     "ADPerStatueRangedMult": 0.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "223069",
+   "name": "공허의 불길",
+   "kind": "special",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 6000,
+    "ddragon": 6000,
+    "combine": 6000,
+    "ok": true
+   },
+   "stats": {
+    "ours": 5,
+    "ddragon": 3,
+    "oursKeys": [
+     "HP",
+     "ARMOR",
+     "MR",
+     "HASTE",
+     "HP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "체력 1000 방어력 100 마법 저항력 80 스킬 가속 25 기본 체력 재생 200% 불사르기 피해를 받거나 입히면 주변 적들에게 5초 동안 매초 0의 마법 피해 를 입힙니다. 황폐 적을 처치하면 주변에 마법 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "Range": 375,
+     "MinionMod": 0.5,
+     "MaxStacks": 1,
+     "StackDuration": 1,
+     "MonsterMod": 0.5,
+     "AuraDuration": 5,
+     "TicksPerSecond": 1,
+     "BaseDamagePerTickTOOLTIPONLY": 20,
+     "HPRatioPerTickTOOLTIPONLY": 2.5,
+     "ExplosionSize": 300,
+     "DamageToHealthPercentage": 0.035,
+     "ProcDPSMultiplier": 1,
+     "ChampProcDPSMultiplier": 1.5,
+     "Cooldown": 12,
+     "ProcAoE": 350,
+     "ChampProcAoE": 500,
+     "ProcDamageHPRatio": 0.02,
+     "ProcBaseDamage": 20
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=12"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "226668",
+   "name": "궁극의 히드라",
+   "kind": "special",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 6000,
+    "ddragon": 6000,
+    "combine": 6000,
+    "ok": true
+   },
+   "stats": {
+    "ours": 5,
+    "ddragon": 2,
+    "oursKeys": [
+     "AD",
+     "HASTE",
+     "LETHALITY",
+     "HP",
+     "OMNIVAMP"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 200 스킬 가속 25 물리 관통력 25 체력 1000 모든 피해 흡혈 15% 궁극의 히드라 (0초) 활성화 시 다음 기본 공격이 강화되어 주변 및 대상 뒤의 적들에게 물리 피해 를 입힙니다. 궁극의 히드라 (0초) 활성화 시 다음 기본 공격이 강화되어 주변 및 대상 뒤의 적들에게 물리 피해 를 입힙니다.",
+   "source": {
+    "dataValues": {
+     "Cooldown": 10,
+     "ActiveRadius": 450,
+     "ActivePrimaryTargetHPRatio": 0.06,
+     "RangedEffectiveness": 0.5,
+     "ActiveSplashHPRatio": 0.1,
+     "RavenousProfaneActiveADRatio": 1.6,
+     "VampAmp": 1,
+     "CleaveRadius": 350,
+     "MaxProcPerAuto": 10,
+     "OnHitTitanicSplashHPRatio": 0.02
+    },
+    "aramOverride": {},
+    "spellCooldowns": {
+     "226668_Titanic": 0,
+     "226668_Active": 0
+    },
+    "cooldownValues": [
+     "Cooldown=10"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 1
+   }
+  },
+  {
+   "id": "228002",
+   "name": "우글렛의 마녀 모자",
+   "kind": "special",
+   "status": "UNSUPPORTED",
+   "gold": {
+    "ours": 6000,
+    "ddragon": 6000,
+    "combine": 6000,
+    "ok": true
+   },
+   "stats": {
+    "ours": 3,
+    "ddragon": 2,
+    "oursKeys": [
+     "AP",
+     "ARMOR",
+     "HASTE"
+    ]
+   },
+   "effectText": true,
+   "desc": "주문력 300 방어력 50 스킬 가속 20 신비한 작품: 총 주문력이 50%(0) 증가합니다. 시간 정지 2.5초 동안 경직 상태가 됩니다.",
+   "source": {
+    "dataValues": {
+     "APAmp": 0.5,
+     "Cooldown": 20,
+     "Duration": 2.5
+    },
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": [
+     "Cooldown=20"
+    ]
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  },
+  {
+   "id": "994403",
+   "name": "황금 뒤집개",
+   "kind": "special",
+   "status": "PARTIAL",
+   "gold": {
+    "ours": 2500,
+    "ddragon": 2500,
+    "combine": 2500,
+    "ok": true
+   },
+   "stats": {
+    "ours": 13,
+    "ddragon": 10,
+    "oursKeys": [
+     "AD",
+     "AP",
+     "AS",
+     "CRIT",
+     "HP",
+     "ARMOR",
+     "MR",
+     "MANA",
+     "HASTE",
+     "MSP",
+     "LS",
+     "HP5P",
+     "MP5P"
+    ]
+   },
+   "effectText": true,
+   "desc": "공격력 90 주문력 110 공격 속도 40% 치명타 확률 15% 체력 200 방어력 20 마법 저항력 20 마나 200 스킬 가속 20 이동 속도 10% 생명력 흡수 10% 기본 체력 재생 50% 기본 마나 재생 100% 무언가 하고 있음 영구히 불타오릅니다! ''무슨 쓸모가 있을 텐데... 거절한다, 이건 만능이라고!''",
+   "source": {
+    "dataValues": {},
+    "aramOverride": {},
+    "spellCooldowns": {},
+    "cooldownValues": []
+   },
+   "engine": {
+    "rule": false,
+    "ruleName": null,
+    "assumeNoData": false,
+    "passiveStats": false,
+    "effects": 0
+   }
+  }
+ ]
+}
