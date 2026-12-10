@@ -978,6 +978,17 @@
   // 2026-11-17 v0.1.93 P3-F: 꽃피는 새벽의 검 업그레이드가 아이템 없이도 공격 속도 +100% 를 줘서,
   // 그 아이템을 꼭 들어야 하는 몰빵 빌드가 들지 않아도 되는 '상한' 빌드보다 증강 효과가 낮게 나왔다 (역행).
   // items 를 안 주면(아이템과 무관한 계산: 증강 출력 가중치·설명 칸) 예전처럼 그냥 넣는다.
+  // 능력치 두 벌을 더한다 (같은 키는 합). 퀘스트 보상 차이를 증강 능력치에 얹을 때 쓴다
+  function mergeStats(base, add) {
+    const out = {};
+    for (const [k, v] of Object.entries(add || {})) {
+      if (typeof v !== "number") continue;
+      const b = base && typeof base[k] === "number" ? base[k] : 0;
+      out[k] = b + v;
+    }
+    return out;
+  }
+
   function augStatsOf(chosen, rules, champ = null, items = null) {
     champ = withChosenFeatures(champ, chosen, rules);
     return chosen.map((a) => {
@@ -986,7 +997,16 @@
       // 조건을 못 맞추면 능력치도 효과도 없다 (능력치만 남아 'D등급인데 계산상 강해짐'이 나왔다: 럭스 + 승리를 위한 회전)
       const need = (rule.items || []).length ? rule.items : null;
       const noItem = need && items && !items.some((i) => need.includes(i.name));
-      return unmet || noItem ? { _effects: [] } : { ...(rule.statsResolved || {}), _effects: (a.effects || []).map((e) => ({ ...e, src: a.name })) };
+      if (unmet || noItem) return { _effects: [] };
+      // 퀘스트 보상: 재료를 다 들었으면 재료가 보상 아이템으로 바뀐다 (위키 "convert the items you obtained
+      // for the quest into ..."). 바뀐 몫 = 보상 능력치 − 재료 능력치 를 apply_rules 가 미리 계산해 둔다
+      // (questRewardDelta). 재료에 고유 효과가 있는 퀘스트는 그 효과가 사라지는 걸 뺄 수 없어 넣지 않는다 —
+      // rules.uncounted 참고 (2026-12-10: 완료해도 증강 없을 때와 점수가 똑같았다).
+      // 재료 둘이 보상 하나가 되어 비는 칸은 세지 않는다 → 실제보다 낮게 잡힌다
+      let reward = null;
+      if (rule.questRewardDelta && need && items && need.every((n) => items.some((i) => i.name === n))) reward = rule.questRewardDelta;
+      return { ...(rule.statsResolved || {}), ...(reward ? mergeStats(rule.statsResolved || {}, reward) : {}),
+        _effects: (a.effects || []).map((e) => ({ ...e, src: a.name })) };
     });
   }
 

@@ -49,10 +49,18 @@ if "--check" in sys.argv:
     print("\n--check 라서 쓰지 않았습니다.")
     sys.exit(0)
 
+# 챔피언·증강 규칙은 build_data.py 의 함수를 그대로 쓴다 (손으로 옮겨 적으면 빌드와 어긋난다)
+KIWI = ROOT / ".cache" / "kiwi.bin.json"
+KIWI_OK = KIWI.exists()
+if KIWI_OK:
+    sys.argv = [sys.argv[0], "--no-preview"]          # build_data 가 argv 를 본다
+    import build_data
+
 before = dict(data)
 data["rules"]["items"] = new
 # 엔진은 rules 가 아니라 item.passiveStats 를 읽는다 (web/stats.js). build_data.py 와 같게 규칙의 stats 를 그대로 옮긴다.
 moved = 0
+moved_bv = []
 for it in data.get("items", []):
     rule = new.get(it.get("name"))
     if rule is None:
@@ -63,7 +71,17 @@ for it in data.get("items", []):
     if it.get("passiveStats") != st:
         it["passiveStats"] = st
         moved += 1
+    # 화면 '근거' 줄도 빌드와 같게 만든다 (build_data.py 2051 과 같은 호출).
+    # 안 만들면 tests/test_python.py 의 '규칙이 데이터에 그대로 들어갔나' 검사가 어긋난다
+    if KIWI_OK:
+        _warn = []
+        bv = build_data.rule_basis(rule, st, (it.get("passiveHtml") or "") + it.get("desc", ""), _warn, it["name"])
+        if it.get("basisView") != bv:
+            it["basisView"] = bv
+            moved_bv.append(it["name"])
 print("item.passiveStats 를 고친 아이템: %d개" % moved)
+if moved_bv:
+    print("아이템 근거 줄을 고친 아이템: %s" % ", ".join(moved_bv))
 
 # 칼바람 전용 보정 덮어쓰기 (item_fixes.json): 자동으로 뽑힌 효과가 협곡 값을 쓰는 자리를 칼바람 값으로
 FIXES = ROOT / "item_fixes.json"
@@ -94,13 +112,6 @@ if FIXES.exists():
                         node[key] = val
                 fixed += 1
 print("칼바람 보정을 덮어쓴 효과: %d개" % fixed)
-
-# 챔피언·증강 규칙은 build_data.py 의 함수를 그대로 쓴다 (손으로 옮겨 적으면 빌드와 어긋난다)
-KIWI = ROOT / ".cache" / "kiwi.bin.json"
-KIWI_OK = KIWI.exists()
-if KIWI_OK:
-    sys.argv = [sys.argv[0], "--no-preview"]          # build_data 가 argv 를 본다
-    import build_data
 
 # 챔피언 특징 중 설명 글에서 뽑는 것(build_data FEATURES)에 '새로 생긴 이름'만 채운다.
 # 데이터에 한 명도 없는 특징만 건드린다 — 이미 있는 특징은 빌드가 본 글과 여기 글(data.json 안 설명)이
@@ -191,6 +202,47 @@ if KIWI_OK:
         if not r.get("stats") and "statsResolved" in old_e:
             keep["statsResolved"] = old_e["statsResolved"]
         dst[aid] = {**r, **keep}
+# 퀘스트 보상(questReward): 재료가 보상 아이템으로 바뀌는 퀘스트 증강.
+# 보상 능력치 − 재료 능력치 를 미리 계산해 questRewardDelta 로 넣는다 (엔진은 아이템 목록을 모른다).
+# 재료에 고유 효과(_effects)가 있으면 그 효과가 사라지는 것을 뺄 수 없으므로 여기서 거부한다 —
+# 그런 퀘스트는 rules.uncounted 에 적어 둔다 (궁극의 히드라).
+def _item_by_name(name):
+    for i in data["items"]:
+        if i["name"] == name:
+            return i
+    return None
+
+qr_hit = []
+for aid, rule in (rules.get("augments") or {}).items():
+    qr = (rule or {}).get("questReward")
+    if not qr:
+        continue
+    reward = _item_by_name(qr["item"])
+    mats = [_item_by_name(n) for n in (rule.get("items") or [])]
+    assert reward and all(mats), "%s: 보상·재료 아이템을 데이터에서 못 찾음" % aid
+    for m in mats:
+        assert not ((m.get("passiveStats") or {}).get("_effects") or m.get("effects")), \
+            "%s: 재료 %s 에 고유 효과가 있어 뺄 수 없음 — uncounted 로 옮기세요" % (aid, m["name"])
+    delta = {}
+    def _add(d, sign):
+        for k, v in (d or {}).items():
+            if k == "_effects" or not isinstance(v, (int, float)):
+                continue
+            delta[k] = delta.get(k, 0) + sign * v
+    _add(reward.get("stats"), 1)
+    _add(reward.get("passiveStats"), 1)
+    for m in mats:
+        _add(m.get("stats"), -1)
+        _add(m.get("passiveStats"), -1)
+    delta = {k: round(v, 6) for k, v in delta.items() if abs(v) > 1e-9}
+    dst = data["rules"].setdefault("augments", {}).setdefault(aid, {})
+    if dst.get("questRewardDelta") != delta or dst.get("questReward") != qr:
+        dst["questReward"] = qr
+        dst["questRewardDelta"] = delta
+        qr_hit.append("%s → %s %s" % (aid, qr["item"], delta))
+if qr_hit:
+    print("퀘스트 보상을 계산했습니다: " + " · ".join(qr_hit))
+
     # 규칙에 아예 없는 증강(자동으로만 만들어진 것)은 손대지 않는다
     before_fx = {a["id"]: json.dumps(a.get("effects"), ensure_ascii=False, sort_keys=True) for a in data["augments"]}
     # build_data.py 1988~1994 와 같은 순서로 전부 부른다. rule_effects 만 부르면 다른 규칙이 붙여 둔
