@@ -1,13 +1,39 @@
 {
- "_설명": "칼바람 전용 보정 덮어쓰기 (v0.1.96 Step 4-C). build_data.py 가 game 계산식에서 효과를 자동으로 뽑을 때 협곡(SR) 값을 쓰는 자리를, 커뮤니티 드래곤 원본의 DataValuesModeOverride.ARAM 값으로 바꾼다. tools/apply_rules.py 가 web/data.json 의 item.effects 에 적용한다. 각 항목에 원본 키와 협곡·칼바람 값을 적어 근거를 남긴다. 언젠가 build_data.py 가 ARAM 보정을 직접 읽게 되면 이 파일은 없어져야 한다.",
+ "_설명": "아이템 효과 덮어쓰기 (v0.1.96 Step 4-C·5 P4). build_data.py 가 게임 계산식에서 효과를 자동으로 뽑을 때 생기는 두 가지를 바로잡는다. (1) 칼바람 보정을 안 읽어 협곡 값을 쓰는 것, (2) 계수의 대상을 잘못 읽는 것. tools/apply_rules.py 가 web/data.json 의 item.effects 에 적용한다. 각 항목에 원본 키와 근거를 적는다. build_data.py 가 ARAM 보정을 직접 읽고 계수 대상을 바르게 읽게 되면 이 파일은 없어져야 한다.",
  "items": {
   "몰락한 왕의 검": [
    {
     "effect": "MeleeValue",
-    "set": { "ratios.TGT_CURHP": 0.12, "rangedScale": 0.8333 },
-    "was": { "ratios.TGT_CURHP": 0.09, "rangedScale": 0.6667 },
+    "set": {
+     "ratios.TGT_CURHP": 0.12,
+     "rangedScale": 0.8333
+    },
+    "was": {
+     "ratios.TGT_CURHP": 0.09,
+     "rangedScale": 0.6667
+    },
     "source": "커뮤니티 드래곤 Items/3153 DataValuesModeOverride.ARAM — MeleeValue 0.09 → 0.12 · RangedValue 0.06 → 0.10 (rangedScale = 0.10 / 0.12)",
     "why": "안개의 검 현재 체력 비례 적중 피해가 칼바람에서 더 큽니다. 자동으로 뽑은 값이 협곡 값이었습니다"
+   }
+  ],
+  "강철심장": [
+   {
+    "effect": "MaxHPRatio",
+    "set": {
+     "base": 70,
+     "ratios.HP": [
+      0.06
+     ]
+    },
+    "unset": [
+     "ratios.TGT_MAXHP"
+    ],
+    "was": {
+     "base": 0,
+     "ratios.TGT_MAXHP": 0.06
+    },
+    "source": "커뮤니티 드래곤 Items/3084 — BaseDamage=70 · HPRatio=0.06 · MaxHPRatio=0.06. 게임 설명: '다음 기본 공격 시 70 + 최대 체력의 6% 에 해당하는 추가 물리 피해를 입히고 피해의 10% 만큼 최대 체력이 증가합니다'",
+    "why": "'최대 체력의 6%' 는 적이 아니라 내 최대 체력입니다 (거인의 흡수 — 체력 900 을 주는 아이템이고 원본 키도 HPRatio·MaxHPRatio 입니다). 적 최대 체력으로 잘못 읽고 있었고, 기본 피해 70 도 통째로 빠져 있었습니다. DamageToMaxHealthRatio(협곡 0.1 · 칼바람 0.05)는 피해가 아니라 '피해의 몇 % 만큼 최대 체력이 늘어나는가' 라서 피해 계산과 무관합니다 — 칼바람 보정이 걸린 쪽은 이 성장 효과입니다"
    }
   ]
  }

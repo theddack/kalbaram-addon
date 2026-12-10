@@ -74,7 +74,13 @@ if FIXES.exists():
             for e in it.get("effects", []):
                 if e.get("name") != spec["effect"]:
                     continue
-                for path_, val in spec["set"].items():
+                for path_ in spec.get("unset", []):
+                    node, key = e, path_
+                    if "." in path_:
+                        head, key = path_.split(".", 1)
+                        node = e.get(head) or {}
+                    node.pop(key, None)
+                for path_, val in spec.get("set", {}).items():
                     node, key = e, path_
                     if "." in path_:
                         head, key = path_.split(".", 1)
