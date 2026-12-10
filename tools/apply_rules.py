@@ -29,10 +29,10 @@ changed = [k for k in set(old) | set(new)
            != json.dumps(new.get(k), ensure_ascii=False, sort_keys=True)]
 
 if not changed:
-    print("바뀐 아이템 규칙이 없습니다.")
-    sys.exit(0)
+    print("바뀐 아이템 규칙이 없습니다. (칼바람 보정 덮어쓰기는 그대로 진행합니다)")
 
-print("바뀐 아이템 규칙 %d개: %s" % (len(changed), ", ".join(sorted(changed))))
+if changed:
+    print("바뀐 아이템 규칙 %d개: %s" % (len(changed), ", ".join(sorted(changed))))
 for k in sorted(changed):
     a, b = old.get(k), new.get(k)
     if a is None:
@@ -63,6 +63,25 @@ for it in data.get("items", []):
         it["passiveStats"] = st
         moved += 1
 print("item.passiveStats 를 고친 아이템: %d개" % moved)
+
+# 칼바람 전용 보정 덮어쓰기 (aram_fixes.json): 자동으로 뽑힌 효과가 협곡 값을 쓰는 자리를 칼바람 값으로
+FIXES = ROOT / "aram_fixes.json"
+fixed = 0
+if FIXES.exists():
+    table = json.loads(FIXES.read_text(encoding="utf-8")).get("items", {})
+    for it in data.get("items", []):
+        for spec in table.get(it.get("name"), []):
+            for e in it.get("effects", []):
+                if e.get("name") != spec["effect"]:
+                    continue
+                for path_, val in spec["set"].items():
+                    node, key = e, path_
+                    if "." in path_:
+                        head, key = path_.split(".", 1)
+                        node = e.setdefault(head, {})
+                    node[key] = [val] if isinstance(node.get(key), list) else val
+                fixed += 1
+print("칼바람 보정을 덮어쓴 효과: %d개" % fixed)
 # 패치 정보가 그대로인지 확인하고 쓴다
 for key in ("version", "dataVersion", "builtAt"):
     assert data.get(key) == before.get(key), "패치 정보가 바뀌었습니다: " + key
