@@ -22,6 +22,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const R = require(path.join(ROOT, "tools", "rec_baseline.js"));
+const V = require(path.join(ROOT, "tools", "verify.js"));
 
 function loadData(from) {
   const raw = JSON.parse(fs.readFileSync(path.join(from, "web", "data.json"), "utf8"));
@@ -40,7 +41,16 @@ function dump(out, dataFrom) {
 }
 
 function diff(a, b) {
-  const A = JSON.parse(fs.readFileSync(a, "utf8")), B = JSON.parse(fs.readFileSync(b, "utf8"));
+  const aText = fs.readFileSync(a, "utf8"), bText = fs.readFileSync(b, "utf8");
+  const A = JSON.parse(aText), B = JSON.parse(bText);
+  // 먼저 검증 도구 자체 점검 (Step 4-A). 실패하면 비교 결과를 회귀 테스트 통과로 집계하지 않는다.
+  const v = V.validate(A, B, { baseText: aText, nowText: bText });
+  console.log(V.reportValidation(v));
+  if (!v.ok) {
+    console.log("\n비교를 멈춥니다. 위 실패를 고친 뒤 다시 돌리세요. (그래도 보려면 --force)");
+    if (!process.argv.includes("--force")) { process.exitCode = 1; return; }
+    console.log("(--force: 아래 결과는 믿을 수 없습니다)\n");
+  }
   console.log(R.report(R.compare(A, B), A, B));
   if (A.measuredMs && B.measuredMs) {
     const pct = ((B.measuredMs / A.measuredMs - 1) * 100).toFixed(1);

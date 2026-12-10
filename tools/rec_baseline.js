@@ -13,6 +13,7 @@ const WEB = path.join(__dirname, "..", "web");
 global.Stats = global.Stats || require(path.join(WEB, "stats.js"));
 const S = require(path.join(WEB, "scoring.js"));
 require("./exp_env")(S, global.Stats);  // 실험 설정 (tools/exp_env.js)
+const V = require("./verify.js");                 // 검증 도구 자체 점검 (Step 4-A)
 const DATADIR = path.join(__dirname, "..", "tests", "data");
 const FILE = path.join(DATADIR, "rec_baseline.json");            // 맨 처음 기준선 (16.22.1) — 지우지도 덮어쓰지도 않는다
 const GAMES = path.join(DATADIR, "games");
@@ -138,6 +139,11 @@ function gameScenes(d) {
 
 function snapshot(d) {
   S.attachSimilar(d.champions, null, d.items);  // 화면과 같게
+  // 장면을 도는 동안 기준 상대(setTarget)가 몇 번 바뀌는지 센다 (기획서 §4.3).
+  // 엔진 파일은 건드리지 않고, 이 프로세스에서만 감싸서 센 뒤 원래대로 돌려 놓는다.
+  const realSetTarget = global.Stats.setTarget;
+  let setTargetCalls = 0;
+  global.Stats.setTarget = function (...a) { setTargetCalls++; return realSetTarget.apply(this, a); };
   const scenes = {};
   for (const c of d.champions) {
     const r = ranking(d, c, [], []);
@@ -171,7 +177,9 @@ function snapshot(d) {
   // 엔진 버전: 프로그램 버전 + 계산 전체 가정값(기준 상대·ASSUMPTIONS)의 지문. 가정이 바뀌면 지문이 바뀐다
   const ver = (fs.readFileSync(path.join(__dirname, "..", "desktop.py"), "utf8").match(/APP_VERSION = "([^"]+)"/) || [])[1];
   const assumeHash = require("crypto").createHash("sha1").update(JSON.stringify([global.Stats.DEFAULT_TARGET, global.Stats.ASSUMPTIONS])).digest("hex").slice(0, 10);
-  return { dataVersion: d.dataVersion, version: d.version, builtAt: d.builtAt, engine: { app: ver, assumptions: assumeHash }, scenes };
+  global.Stats.setTarget = realSetTarget;
+  const env = { ...V.envOf(path.join(__dirname, "..")), setTargetCalls };
+  return { dataVersion: d.dataVersion, version: d.version, builtAt: d.builtAt, engine: { app: ver, assumptions: assumeHash }, env, scenes };
 }
 
 const names = (a) => (a || []).map((x) => (typeof x === "string" ? x : x.name));
@@ -259,8 +267,11 @@ if (require.main === module) {
     const base = picked ? picked.base : JSON.parse(fs.readFileSync(FILE, "utf8"));
     if (!picked) console.log(`⚠️ ${whyNoBase(now)}\n(아래는 패치가 다른 기준선과의 비교라 '바뀐 점'에 패치 차이가 섞여 있어요)`);
     const sum = compare(base, now);
-    console.log(process.argv.includes("--json") ? JSON.stringify(sum, null, 1) : report(sum, base, now) + `\n(계산 ${ms}ms)`);
+    const v = V.validate(base, now, { baseText: picked ? fs.readFileSync(picked.file, "utf8") : null });
+    if (process.argv.includes("--json")) console.log(JSON.stringify({ ...sum, validation: v }, null, 1));
+    else console.log(V.reportValidation(v) + "\n" + report(sum, base, now) + `\n(계산 ${ms}ms)`);
+    if (!v.ok) process.exitCode = 1;
   }
 }
 
-module.exports = { snapshot, compare, report, ranking, rankRows, load, REPS, FILE, pickBase, whyNoBase, baseFileFor };
+module.exports = { snapshot, compare, report, ranking, rankRows, load, REPS, FILE, pickBase, whyNoBase, baseFileFor, validate: V.validate };
