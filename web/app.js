@@ -375,6 +375,14 @@ function healBaseline() {
   healMid = v.length ? v[Math.floor(v.length / 2)] : 0;
   return healMid;
 }
+// 보호막도 같은 기준 (보호막이 있는 전 챔피언의 중앙값): 적 대응 판정에서 회복과 나란히 쓴다
+let shieldMid = null;
+function shieldBaseline() {
+  if (shieldMid != null) return shieldMid;
+  const v = state.data.champions.map((c) => shieldEstOf(c, [], [])).filter((x) => x > 0).sort((a, b) => a - b);
+  shieldMid = v.length ? v[Math.floor(v.length / 2)] : 0;
+  return shieldMid;
+}
 // 적별 회복 추정 (한 판 안에서는 같은 빌드면 다시 계산하지 않는다)
 let healRowsCache = null;
 function enemyHealRows() {
@@ -577,7 +585,12 @@ const COUNTER_AUG = 1.15, COUNTER_AUG_MIN = 0.03;  // 증강: 강해지는 정�
 function enemyMoved() {
   if (state.target || !(state.enemyBuilds || []).length) return false;
   const T = St.TARGET, D = St.DEFAULT_TARGET;
-  return Object.keys(T_MOVED).some((k) => Math.abs(T[k] - D[k]) >= D[k] * T_MOVED[k]);
+  if (Object.keys(T_MOVED).some((k) => Math.abs(T[k] - D[k]) >= D[k] * T_MOVED[k])) return true;
+  // 회복·보호막은 기본 상대 값이 0 이라 비율로는 잴 수 없다. '보통 수준의 회복(보호막) 챔피언 한 명만큼'(중앙값)을
+  // 넘으면 달라진 것으로 본다 — 조언 문구가 쓰는 기준(healBaseline)과 같은 숫자다.
+  // 예전엔 체력·방어력·마법 저항력만 봐서, 회복이 많은데 탱키하지 않은 적 팀이면 점수는 치유 감소 아이템을
+  // 올리는데(필멸자의 운명 12→9·모렐로노미콘 8→4) 화면에는 '적 대응' 표시가 안 났다 (2026-12-10 Step 5 P8)
+  return (T.HEAL > 0 && T.HEAL >= healBaseline()) || (T.SHIELD > 0 && T.SHIELD >= shieldBaseline());
 }
 function atDefault(fn) {
   const saved = savedTarget();
@@ -617,7 +630,10 @@ function counterItems(avail, keep) {
 // (B)는 조언 줄에 '계산 밖'으로 남겨 참고만 하고, 다음 구매·바꾸기에는 밀지 않는다.
 // 아이템 자체를 추천에서 빼는 것은 아니다 — 기본 능력치·구현된 효과·증강 연계로 올라오는 정상 추천은 그대로다.
 // (B) → (A) 승격 조건은 docs/v0.1.95_Phase4_수정안.md 보완 3 과 docs/향후_개선_목록.md 에 적어 둔다
-const ADVICE_CALC = new Set(["치유 감소", "관통", "방어력", "마법 저항"]);
+// 2026-12-10 Step 5 P8: '보호막 감소'를 계산됨(A)으로 올렸다. 독사의 송곳니에 shieldCut 0.5 가 들어왔고
+// enemyTarget() 이 상대 보호막(TARGET.SHIELD)을 넘기므로 web/stats.js 가 실제로 한타 피해에 더한다.
+// 위 (B) 설명의 '보호막 감소(수치 0%)' 는 그 수치가 없던 때의 기록이다
+const ADVICE_CALC = new Set(["치유 감소", "관통", "방어력", "마법 저항", "보호막 감소"]);
 const adviceCalc = (why) => ADVICE_CALC.has(why);
 const UNCALC_NOTE = " · 계산에는 안 들어감(참고)";
 function enemyAdvice() {
@@ -709,7 +725,7 @@ function enemyAdvice() {
   if (threats.shield >= 3) {
     const cut = items.filter((i) => i.name === "독사의 송곳니" && fits(i)).map((i) => i.name);
     need("보호막 감소", items.filter((i) => i.name === "독사의 송곳니"), state.items.some((i) => i.name === "독사의 송곳니"));
-    out.push(`적 보호막 많음 (보호막 아이템 ${threats.shield}개)` + (cut.length ? ` → 보호막 감소: ${cut.join("")}` : "") + UNCALC_NOTE);
+    out.push(`적 보호막 많음 (보호막 아이템 ${threats.shield}개)` + (cut.length ? ` → 보호막 감소: ${cut.join("")}` : ""));
   }
   // 공격 속도: 공격 속도 아이템을 2개 이상 산 적이 있고 내가 앞에서 맞는 챔피언이면 공격 속도 대응 방어 아이템
   const front = state.champ.tags.includes("Tank") || (state.champ.melee && !state.champ.tags.includes("Assassin"));
