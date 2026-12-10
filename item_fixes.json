@@ -1,0 +1,45 @@
+{
+ "_설명": "자동 추출 오류를 바로잡는 아이템 효과 덮어쓰기 (v0.1.96 Step 5 P4). 모드 전용 수치는 build_data.py 의 item_spell 이 이미 올바른 우선순위(Kiwi=칼바람 증강 모드 → ARAM)로 읽는다. 여기 남는 것은 모드와 무관하게 계수의 '대상'을 잘못 읽은 경우뿐이다. tools/apply_rules.py 가 web/data.json 의 item.effects 에 적용한다. build_data.py 가 대상을 바르게 읽게 되면 이 파일은 없어져야 한다.",
+ "items": {
+  "강철심장": [
+   {
+    "effect": "MaxHPRatio",
+    "set": {
+     "base": 70,
+     "ratios.HP": [
+      0.06
+     ]
+    },
+    "unset": [
+     "ratios.TGT_MAXHP"
+    ],
+    "was": {
+     "base": 0,
+     "ratios.TGT_MAXHP": 0.06
+    },
+    "source": "커뮤니티 드래곤 Items/3084 — BaseDamage=70 · HPRatio=0.06 · MaxHPRatio=0.06. 게임 설명: '다음 기본 공격 시 70 + 최대 체력의 6% 에 해당하는 추가 물리 피해를 입히고 피해의 10% 만큼 최대 체력이 증가합니다'",
+    "why": "'최대 체력의 6%' 는 적이 아니라 내 최대 체력입니다 (거인의 흡수 — 체력 900 을 주는 아이템이고 원본 키도 HPRatio·MaxHPRatio 입니다). 적 최대 체력으로 잘못 읽고 있었고, 기본 피해 70 도 통째로 빠져 있었습니다. DamageToMaxHealthRatio(협곡 0.1 · 칼바람 0.05)는 피해가 아니라 '피해의 몇 % 만큼 최대 체력이 늘어나는가' 라서 피해 계산과 무관합니다 — 칼바람 보정이 걸린 쪽은 이 성장 효과입니다"
+   }
+  ],
+  "몰락한 왕의 검": [
+   {
+    "effect": "MeleeValue",
+    "set": {
+     "ratios.TGT_CURHP": [
+      0.09
+     ],
+     "rangedScale": 0.6667
+    },
+    "was": {
+     "ratios.TGT_CURHP": [
+      0.12
+     ],
+     "rangedScale": 0.8333
+    },
+    "source": "커뮤니티 드래곤 Items/3153 DataValuesModeOverride — 협곡 0.09/0.06 · ARAM 0.12/0.10 · Kiwi(칼바람 증강 모드) 0.09/0.06",
+    "why": "v0.1.96 Step 4-C 에서 제가 ARAM 값 0.12 로 바꾼 것을 되돌립니다. 이 애드온이 겨냥하는 모드는 칼바람 증강 모드(Kiwi)이고, 그 모드는 몰왕검을 협곡 값 0.09 로 되돌립니다. build_data.py 의 item_spell 이 Kiwi → ARAM 순으로 읽어 이미 0.09 를 내놓고 있었습니다. 다음 번 데이터 재생성 때 이 항목은 없어도 됩니다",
+    "restoresBuildOutput": true
+   }
+  ]
+ }
+}

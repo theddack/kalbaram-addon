@@ -64,8 +64,8 @@ for it in data.get("items", []):
         moved += 1
 print("item.passiveStats 를 고친 아이템: %d개" % moved)
 
-# 칼바람 전용 보정 덮어쓰기 (aram_fixes.json): 자동으로 뽑힌 효과가 협곡 값을 쓰는 자리를 칼바람 값으로
-FIXES = ROOT / "aram_fixes.json"
+# 칼바람 전용 보정 덮어쓰기 (item_fixes.json): 자동으로 뽑힌 효과가 협곡 값을 쓰는 자리를 칼바람 값으로
+FIXES = ROOT / "item_fixes.json"
 fixed = 0
 if FIXES.exists():
     table = json.loads(FIXES.read_text(encoding="utf-8")).get("items", {})
@@ -85,7 +85,12 @@ if FIXES.exists():
                     if "." in path_:
                         head, key = path_.split(".", 1)
                         node = e.setdefault(head, {})
-                    node[key] = [val] if isinstance(node.get(key), list) else val
+                    if isinstance(val, list):
+                        node[key] = val                      # 이미 배열이면 그대로 (두 번 돌려도 같은 결과)
+                    elif isinstance(node.get(key), list):
+                        node[key] = [val]
+                    else:
+                        node[key] = val
                 fixed += 1
 print("칼바람 보정을 덮어쓴 효과: %d개" % fixed)
 # 패치 정보가 그대로인지 확인하고 쓴다
