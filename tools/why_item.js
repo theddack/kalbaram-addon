@@ -48,6 +48,10 @@ console.log(`  고른 증강 [${chosen.map((a) => a.name).join(", ") || "없음"
 console.log(`  상대 ${(start.enemies || []).join("·")} · 적 마법 ${enemyMagic != null ? Math.round(enemyMagic * 100) + "%" : "모름"}`);
 console.log(`  기준 상대(TARGET) ${JSON.stringify(enemyEv.target || global.Stats.DEFAULT_TARGET)} · 빌드 컨셉 "${mode}"\n`);
 
+// 그 판이 실제로 쓰던 기준 상대를 그대로 넣는다 (이게 빠지면 기본 기준 상대로 계산돼 점수가 달라진다)
+if (enemyEv.target) global.Stats.setTarget(enemyEv.target);
+S.clearMemo();
+
 const w = S.profile(champ, d.tags);
 let rows = S.rankItems(d.items, w, chosen, fixed, d.rules, champ, opts, mode);
 // 화면(app.js renderNextBuy)과 같은 거르개: 전설 · (신발 없으면) 신발 · 증강이 직접 요구하는 특수 아이템.
