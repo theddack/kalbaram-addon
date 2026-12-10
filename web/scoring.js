@@ -15,8 +15,36 @@
     Assassin: { LETHAL: 0.9, HASTE: 0.6, MS: 0.4 },
     Fighter: { HP: 0.6, HASTE: 0.6, VAMP: 0.5, ARMOR: 0.3, MR: 0.3 },
     Tank: { HP: 1, ARMOR: 0.8, MR: 0.8, HASTE: 0.4, CC: 0.6 },
-    Support: { HEALSHIELD: 1, HASTE: 0.7, MS: 0.3, CC: 0.3 },
+    // HEALSHIELD 는 여기서 뺐다 (v0.1.96 Step 5 P3). 라이엇 Support 태그는 아군 회복·보호막 능력을 보장하지 않는다.
+    // 43명 중 13명(니코·레오나·벨코즈·브라움·브랜드·아무무·애쉬·자이라·제라스·탈리야·파이크·피들스틱·하이머딩거)은
+    // 아군 지원도 자기 유지력도 0 인데 1.0 을 받고 있었고, 반대로 태그가 없는 쉔·리 신·킨드레드·크산테·누누·케일·
+    // 피오라는 실제 아군 지원이 있는데 한 푼도 못 받았다. 이제 healShieldW() 가 실제 스킬 산출량으로 정한다.
+    Support: { HASTE: 0.7, MS: 0.3, CC: 0.3 },
   };
+  // 회복·보호막 가중치를 챔피언의 실제 능력으로 정한다 (Step 5 P3 §8.2: 역할군 공통값이 실제 특성을 덮어쓰지 않게).
+  // 아군 몫은 엔진이 스킬에서 뽑은 support(아군 회복+보호막+강화), 자기 몫은 selfHealAll+selfShieldAll 이다.
+  // 둘을 유효 체력으로 나눠 '한타 한 번에 내가 메우는 체력의 비율'로 만든다. 기준점은 아군을 돕는 32명의 중앙값
+  // 0.065 — 평범한 아군 지원 챔피언이 예전 ROLE_PRESET 값 1.0 을 그대로 받도록 맞춘 값이라 새 상수를 만들지 않았다.
+  // HEALSHIELD 는 '아군 지원 지표(support)의 가중치'다 (아래 conceptMetricWeights: support = iw.HEALSHIELD).
+  // 그래서 여기에 자기 유지력을 섞으면 안 된다. 아군 지원이 0 인 챔피언에게 이 값을 올리면 늘 0 인 지표에
+  // 가중치를 버려 나머지 지표가 희석되고, 실제로 암살자들의 1순위가 뒤집혔다 (카직스: 월식 3.38 → 3.27,
+  // 칠흑 3.07 → 3.30 — 두 아이템 다 회복·보호막 태그가 없는데도 바뀌었다).
+  // 자기 회복·보호막은 이미 유효 체력과 전투 가치에 들어가 있고 VAMP·HP·traits 가 따로 본다. 건드리지 않는다.
+  // 기준점 0.065 = 아군을 돕는 32명의 (아군 지원량 ÷ 유효 체력) 중앙값. 천장 1.0 = 예전 ROLE_PRESET.Support 값.
+  // 둘 다 이 엔진에 이미 있던 값에서 가져왔다 (새 상수를 만들지 않았다).
+  const HS_MEDIAN = 0.065;
+  const _hsMemo = new Map();
+  function healShieldW(champ) {
+    if (!champ || !champ.spells || typeof Stats === "undefined" || !Stats.evaluate) return 0;
+    if (_hsMemo.has(champ.id)) return _hsMemo.get(champ.id);
+    let v = 0;
+    try {
+      const m = Stats.evaluate(champ, 18, [], [], { aram: true }).m;
+      v = Math.min(1, (m.support || 0) / (m.ehp || 1) / HS_MEDIAN);  // 아군 회복·보호막·강화만
+    } catch { v = 0; }
+    _hsMemo.set(champ.id, v);
+    return v;
+  }
   const BASELINE = { HASTE: 0.3, ULT: 0.3, MS: 0.2, TRUE: 0.3 };
   const TRAIT_BOOST = 0.4; // 스킬 특성 강도가 가중치에 더해지는 비율
   const RARITY_BONUS = { 0: 0, 1: 0.1, 2: 0.2 };
@@ -137,6 +165,8 @@
     for (const role of champ.tags) {
       for (const [t, v] of Object.entries(ROLE_PRESET[role] || {})) w[t] = Math.max(w[t], v);
     }
+    // 역할군이 아니라 실제 스킬이 정하는 회복·보호막 가중치. 아래 traits 가 여기에 더 얹힌다
+    w.HEALSHIELD = Math.max(w.HEALSHIELD, healShieldW(champ));
     w.CRIT *= 0.3 + 0.7 * ad;
     w.AS *= 0.3 + 0.7 * ad;
     w.LETHAL *= 0.3 + 0.7 * ad;
