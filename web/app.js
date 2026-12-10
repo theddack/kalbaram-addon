@@ -927,12 +927,17 @@ function selectChamp(next) {
   renderAll();
 }
 
-function renderAll() {
+// why = 이 다시 계산을 부른 까닭. 기록(slowcalc)에 그대로 적는다.
+// 2026-12-10 Step 5 P10: 예전엔 기록의 src 가 '계산을 부른 까닭'이 아니라 '그 뒤 게임 화면 상자를 보낸 까닭'
+// 이었다. 골드는 1초에도 여러 번 바뀌는데 그 경로는 다시 계산을 하지 않으므로(아래 2580행), 무거운 계산은
+// 다른 일이 시켜 놓고 기록만 'gold' 로 남았다. 실제로 느린 계산 85건 중 51건이 gold 로 적혀 있었다
+function renderAll(why) {
   // 다시 계산에 걸린 시간 (기록용: 게임 중 끊김이 화면 쪽 계산 때문인지 보려고). 다음 게임 화면 표시 때 같이 보낸다
   const t0 = performance.now();
   try { renderAllNow(); } finally {
     state.calcMs = Math.round(performance.now() - t0);
     state.calcSeq = (state.calcSeq || 0) + 1;
+    state.calcSrc = why || "unknown";
   }
 }
 function renderAllNow() {
@@ -1540,7 +1545,7 @@ function warmThenRender() {
     () => S.buildConcepts(d.items, state.weights, state.chosen, state.items, d.rules, state.champ, o, ["balanced"]),
     () => S.numericAugmentGains(d.augments, d.items, state.weights, state.chosen, state.items, d.rules, state.champ, o),
     () => state.chosen.length && S.numericAugmentGains(d.augments, d.items, state.weights, [], state.items, d.rules, state.champ, o, state.chosen),
-    () => renderAll(),
+    () => renderAll("warm:target"),
   ];
   const run = (i) => {
     if (seq !== warmSeq || i >= steps.length) return;
@@ -1760,7 +1765,7 @@ function sendOverlay(src) {
   // 기록용 아군 정보 (F11): 본 값과 추정값을 갈라 둔다. 엔진에 넘기는 models 는 기록에 넣지 않는다 (같은 값이 두 벌 남는다)
   const ally = state.allyInfo ? (({ models, ...rest }) => rest)(state.allyInfo) : null;
   api.set_overlay({ cards: overlayCards, hud, swap, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
-    calcMs: state.calcMs, calcSeq: state.calcSeq, statCheck: statCheck(), pickFix: state.pickFix || undefined,
+    calcMs: state.calcMs, calcSeq: state.calcSeq, calcSrc: state.calcSrc, statCheck: statCheck(), pickFix: state.pickFix || undefined,
     // 상점 창 안에서 자리를 찾아볼 아이템 (시험: 기록만). 다음 구매 위 3개 + 바꿀 때 살 것
     shopMarks: [...new Set([...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.id).filter(Boolean).slice(0, 3)
       .concat(swap ? [swap.buy] : []))] });  // 기록용: 마지막 추천 다시 계산에 걸린 시간
@@ -2382,7 +2387,7 @@ function applyAug(A) {
       unreadSlot = A.pickedSlot != null && !A.pickedFrom[A.pickedSlot] ? A.pickedSlot : null;
     }
   }
-  if (full) { renderAll(); trackTimers(null); }  // 고른 증강에 쿨타임이 있으면 고른 시각부터 센다
+  if (full) { renderAll("pick"); trackTimers(null); }  // 고른 증강에 쿨타임이 있으면 고른 시각부터 센다
   else if (offersOnly) renderOffers();
   if (!full && sureChanged) renderChosen();
   if (warn) {
@@ -2614,7 +2619,7 @@ function applyLive(L) {
   $("#level").value = level;
   $("#level-val").textContent = level;
   state.items = items;
-  renderAll();
+  renderAll("live:full");
 }
 
 // 데스크톱 프로그램(pywebview)에서만: 데이터 갱신 등
