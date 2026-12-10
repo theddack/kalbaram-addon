@@ -8,14 +8,14 @@
  },
  "env": {
   "root": "E:\\Downloads\\07.Etc\\AI_PROJECT\\kalbaram-addon",
-  "git": "bdd16ae",
+  "git": "c3f30e4",
   "hash": {
    "stats": "c722f2d6003e6bf5",
    "scoring": "7be2eb3188f5ea17",
-   "data": "09961d32fb82fe12",
-   "rules": "81df025e9000ba73"
+   "data": "f5d5e0d7c5cf1b63",
+   "rules": "a12cd4d3a3c07f2b"
   },
-  "pid": 14724,
+  "pid": 16492,
   "node": "v24.20.0",
   "loaded": [
    "E:\\Downloads\\07.Etc\\AI_PROJECT\\kalbaram-addon\\web\\stats.js",
@@ -18602,8 +18602,8 @@
      "ARAM_BluntForce:S",
      "GiftoftheDrowned:S",
      "ForgedByTheMaster:S",
-     "ARAM_escAPADe:S",
-     "ARAM_Deft:S"
+     "ARAM_Typhoon:S",
+     "ARAM_escAPADe:S"
     ],
     "1": [
      "HeavyIsTheCrown:S",
@@ -22953,7 +22953,7 @@
      "FlowOfSpirit:S",
      "ARAM_BluntForce:S",
      "ForgedByTheMaster:S",
-     "GiftoftheDrowned:S"
+     "ARAM_Typhoon:S"
     ],
     "1": [
      "HeavyIsTheCrown:S",

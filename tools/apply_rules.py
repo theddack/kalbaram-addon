@@ -6,7 +6,7 @@ rules.json 을 고쳐도 build_data.py 를 다시 돌리기 전에는 계산에 
 그런데 build_data.py 는 게임 데이터를 새로 받아 와 패치와 만든 시각까지 바뀌므로,
 계산 규칙 수정과 데이터 갱신이 한 변경에 섞인다 (Step 4 기획서 §5.2 가 분리하라고 한 것).
 
-그래서 이 도구는 **rules.json 의 items 만** 옮겨 심는다. 패치·버전·만든 시각·챔피언·아이템·증강은
+그래서 이 도구는 **rules.json 의 items 와 augments 의 효과 규칙만** 옮겨 심는다. 패치·버전·만든 시각·챔피언·아이템·증강은
 하나도 건드리지 않는다. 저장 형식도 build_data.py 와 같은 json.dumps(ensure_ascii=False) 를 쓴다.
 
   python tools/apply_rules.py          규칙을 심는다
@@ -15,6 +15,7 @@ rules.json 을 고쳐도 build_data.py 를 다시 돌리기 전에는 계산에 
 import json, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 DATA = ROOT / "web" / "data.json"
 RULES = ROOT / "rules.json"
 
@@ -93,6 +94,50 @@ if FIXES.exists():
                         node[key] = val
                 fixed += 1
 print("칼바람 보정을 덮어쓴 효과: %d개" % fixed)
+
+# 증강 효과 규칙 (rules.augments[*].effects): build_data.py 의 rule_effects 를 그대로 쓴다.
+# 수치는 캐시해 둔 게임 원본(kiwi.bin.json)에서 읽으므로 손으로 적은 값이 아니다 (패치를 따라간다).
+aug_warn = []
+KIWI = ROOT / ".cache" / "kiwi.bin.json"
+if KIWI.exists():
+    sys.argv = [sys.argv[0], "--no-preview"]          # build_data 가 argv 를 본다
+    import build_data
+    kiwi = json.loads(KIWI.read_text(encoding="utf-8"))
+    aug_data = {v["AugmentNameId"]: v for v in kiwi.values()
+                if isinstance(v, dict) and v.get("__type") == "AugmentData"}
+    aug_spells = {n: (kiwi.get(a.get("RootSpell", ""), {}) or {}).get("mSpell", {}) for n, a in aug_data.items()}
+    # rules.augments 를 통째로 덮어쓰면 빌드가 만들어 둔 statsResolved·basisView·auto·model·items·wikiCheck 가
+    # 사라진다 (2026-12-10: 132개 증강에서 날아가 골드·프리즘 추천까지 바뀌었다). 규칙에 있는 항목만 덮고,
+    # 빌드가 붙인 항목은 그대로 둔 뒤 statsResolved 만 규칙에서 다시 푼다
+    build_data.resolve_rule_stats(rules, aug_spells)
+    # statsResolved 는 두 군데서 온다: rules.json 의 stats 를 푼 값, 그리고 설명에서 자동으로 뽑은 값(auto).
+    # 규칙에 stats 가 없으면 자동으로 뽑은 값이므로 그대로 둔다 (2026-12-10: 꽃피는 새벽의 검 업그레이드의
+    # 공격 속도 100% 가 날아가 케일 초당 피해가 146 → 89 로 떨어졌다)
+    KEEP = ("basisView", "auto", "model", "items", "wikiCheck")
+    dst = data["rules"].setdefault("augments", {})
+    for aid, r in rules.get("augments", {}).items():
+        old_e = dst.get(aid) or {}
+        keep = {k: v for k, v in old_e.items() if k in KEEP}
+        if not r.get("stats") and "statsResolved" in old_e:
+            keep["statsResolved"] = old_e["statsResolved"]
+        dst[aid] = {**r, **keep}
+    # 규칙에 아예 없는 증강(자동으로만 만들어진 것)은 손대지 않는다
+    before_fx = {a["id"]: json.dumps(a.get("effects"), ensure_ascii=False, sort_keys=True) for a in data["augments"]}
+    # build_data.py 1988~1994 와 같은 순서로 전부 부른다. rule_effects 만 부르면 다른 규칙이 붙여 둔
+    # 재사용 대기시간·발동 횟수가 날아간다 (2026-12-10: 장갑 충격이 대기시간 10초를 잃었다)
+    build_data.rule_drop_effects(rules, data["augments"], aug_warn)
+    build_data.rule_effects(rules, aug_spells, data["augments"], aug_warn)
+    build_data.rule_effect_cooldowns(rules, aug_spells, data["augments"], aug_warn)
+    build_data.rule_effect_counts(rules, aug_spells, data["augments"], aug_warn)
+    build_data.rule_effect_crit_below(rules, aug_spells, data["augments"], aug_warn)
+    build_data.prune_target_hp_tags(rules, data["augments"])
+    hit = [a["id"] for a in data["augments"]
+           if json.dumps(a.get("effects"), ensure_ascii=False, sort_keys=True) != before_fx[a["id"]]]
+    print("증강 효과 규칙을 반영한 증강: %d개%s" % (len(hit), (" — " + ", ".join(hit)) if hit else ""))
+    for w in aug_warn:
+        print("  [경고]", w)
+else:
+    print("[건너뜀] .cache/kiwi.bin.json 이 없어 증강 효과 규칙은 반영하지 못했습니다")
 # 패치 정보가 그대로인지 확인하고 쓴다
 for key in ("version", "dataVersion", "builtAt"):
     assert data.get(key) == before.get(key), "패치 정보가 바뀌었습니다: " + key
