@@ -102,6 +102,39 @@ if KIWI_OK:
     sys.argv = [sys.argv[0], "--no-preview"]          # build_data 가 argv 를 본다
     import build_data
 
+# 챔피언 특징 중 설명 글에서 뽑는 것(build_data FEATURES)에 '새로 생긴 이름'만 채운다.
+# 데이터에 한 명도 없는 특징만 건드린다 — 이미 있는 특징은 빌드가 본 글과 여기 글(data.json 안 설명)이
+# 조금 달라서 어긋날 수 있다 (2026-12-10: 나피리 summon 이 사라지고 르블랑에 생겼다). 빼지도 않는다.
+if KIWI_OK:
+    import re as _re
+    _plain = lambda h: _re.sub(r"<[^>]+>", "", h or "")
+    have = set()
+    for c in data["champions"]:
+        have |= set(c.get("features") or [])
+    fresh = [f for f in build_data.FEATURES if f not in have]
+    feat_hit = []
+    if fresh:
+        for c in data["champions"]:
+            if not c.get("spells"):
+                continue
+            texts = [_plain((c.get("passive") or {}).get("tooltip") or (c.get("passive") or {}).get("desc"))]
+            texts += [_plain(sp.get("tooltip") or sp.get("desc")) for sp in c["spells"]]
+            add = [f for f in fresh if any(_re.search(build_data.FEATURES[f], t) for t in texts)]
+            if add:
+                c["features"] = sorted(set(c.get("features") or []) | set(add))
+                feat_hit.append(c["name"])
+        print("새 챔피언 특징(%s)을 채운 자리: %d명" % (", ".join(fresh), len(feat_hit)))
+
+# 챔피언 특징 이름표(rules.features): 화면 '쓰는 법' 한 줄이 여기서 이름을 읽는다
+if rules.get("features") and data["rules"].get("features") != rules["features"]:
+    data["rules"]["features"] = rules["features"]
+    print("챔피언 특징 이름표를 반영했습니다")
+
+# 계산에 넣지 않은 효과 목록 (rules.uncounted): 그대로 옮긴다. 빌드(build_data)는 rules 를 통째로 넣는다
+if rules.get("uncounted") is not None and data["rules"].get("uncounted") != rules["uncounted"]:
+    data["rules"]["uncounted"] = rules["uncounted"]
+    print("계산에 넣지 않은 효과 목록을 반영했습니다: %d건" % len(rules["uncounted"]))
+
 # 챔피언 규칙 중 통째로 덮어쓰는 것 (build_data.py 1798~1804 와 같다): 한타 기준 능치·스킬 효과,
 # 공격 속도 상한·고정. 효과 목록을 그 자리에서 고치는 규칙(effectTarget·dropEffects·spellCd)은 여러 번
 # 돌리면 겹쳐 쌓일 수 있어 여기서 다루지 않는다 — 그건 빌드로만 반영한다.
