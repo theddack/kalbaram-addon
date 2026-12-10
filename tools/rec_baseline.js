@@ -43,6 +43,7 @@ function whyNoBase(d) {
 }
 
 // augment_quality 대표 12명 + 정확도 기획서 우선 챔피언 (바루스·징크스·케이틀린·진·베인·케일)
+const FIXED = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tests", "data", "fixed_scenes.json"), "utf8")); } catch { return { pairs: [] }; } })();
 const REPS = ["Jinx", "Ezreal", "Lux", "Annie", "Malphite", "Garen", "Zed", "Sona", "Darius", "Yasuo", "Vayne", "Nami",
   "Varus", "Caitlyn", "Jhin", "Kayle"];
 const TOP = 6;
@@ -182,6 +183,18 @@ function snapshot(d) {
     const r = ranking(d, c, [], []);
     scenes[`solo:${c.id}`] = { ...r, build: build(d, c, [], "balanced") };
   }
+  // 고정 회귀 장면: 엔진이 지금 뭘 1위로 뽑든 상관없이 늘 같은 (챔피언, 증강) 조합을 잰다.
+  // 예전엔 장면 ID 가 엔진의 1위 증강이라, 엔진을 고치면 비교 대상 자체가 바뀌어 '없어진 장면 6개 / 새 장면 6개'가 됐다
+  // (v0.1.96 Step 4-C 몰왕검 수정 때 실제로 겪었다). 고정 목록은 tests/data/fixed_scenes.json 이다.
+  for (const fx of FIXED.pairs || []) {
+    const c = d.champions.find((x) => x.id === fx.champ);
+    const a = d.augments.find((x) => x.id === fx.aug);
+    if (!c || !a) continue;  // 패치로 사라졌으면 건너뛴다 (검증 도구가 '없어진 장면'으로 잡는다)
+    const r = ranking(d, c, [a], []);
+    scenes[`aug:${c.id}:${a.id}`] = { ...r, build: build(d, c, [a], "augment"), input: { ...(r.input || {}), fixed: true } };
+  }
+  // 동적 탐색: 엔진이 지금 등급마다 몇 위를 1위로 뽑는가. 장면 ID 는 등급이라 엔진이 바뀌어도 흔들리지 않고,
+  // 어떤 증강을 골랐는지는 결과 안에 적는다. 고정 회귀와 섞지 않으려고 prefix 를 나눈다 (Step 5 §6.2)
   for (const id of REPS) {
     const c = d.champions.find((x) => x.id === id);
     if (!c) continue;
@@ -195,7 +208,7 @@ function snapshot(d) {
       const a = num[0];
       if (!a) continue;
       const r = ranking(d, c, [a], []);
-      scenes[`aug:${c.id}:${a.id}`] = { ...r, build: build(d, c, [a], "augment") };
+      scenes[`augdyn:${c.id}:${rarity}`] = { ...r, build: build(d, c, [a], "augment"), input: { ...(r.input || {}), pickedAug: a.id, pickedName: a.name } };
     }
     scenes[`tiers:${c.id}`] = { tiers: tierTop };
   }

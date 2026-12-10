@@ -1,0 +1,294 @@
+{
+ "_설명": "고정 회귀 검증 장면 (v0.1.96 Step 5 P1). 엔진이 추천하는 1위 증강을 장면 ID 로 쓰면 엔진을 고칠 때마다 비교 대상 자체가 바뀐다 — 그래서 수정 전 시점의 조합을 여기 얼려 둔다. 엔진을 고쳐도 이 목록은 그대로다. 아이템이나 증강이 패치로 사라지면 그때만 손으로 고친다. 엔진이 지금 무엇을 1위로 뽑는지는 augdyn: 장면이 따로 본다.",
+ "_기준": "2026-12-10 · git 88a4a8f · 패치 16.23.1",
+ "pairs": [
+  {
+   "champ": "Annie",
+   "aug": "ARAM_SlimeTime",
+   "augName": "점액 천지",
+   "rarity": 0
+  },
+  {
+   "champ": "Annie",
+   "aug": "BrassBlast",
+   "augName": "트럼펫 폭발",
+   "rarity": 1
+  },
+  {
+   "champ": "Annie",
+   "aug": "ARAM_BladeWaltz",
+   "augName": "검무",
+   "rarity": 2
+  },
+  {
+   "champ": "Caitlyn",
+   "aug": "ForgedByTheMaster",
+   "augName": "장인의 솜씨",
+   "rarity": 0
+  },
+  {
+   "champ": "Caitlyn",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Caitlyn",
+   "aug": "ARAM_DrawYourSword",
+   "augName": "검을 뽑아라",
+   "rarity": 2
+  },
+  {
+   "champ": "Darius",
+   "aug": "EscapePlan",
+   "augName": "도주 계획",
+   "rarity": 0
+  },
+  {
+   "champ": "Darius",
+   "aug": "DarkWind",
+   "augName": "굶주린 속박",
+   "rarity": 1
+  },
+  {
+   "champ": "Darius",
+   "aug": "FinalForm",
+   "augName": "최종 형태",
+   "rarity": 2
+  },
+  {
+   "champ": "Ezreal",
+   "aug": "ForgedByTheMaster",
+   "augName": "장인의 솜씨",
+   "rarity": 0
+  },
+  {
+   "champ": "Ezreal",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Ezreal",
+   "aug": "ARAM_DrawYourSword",
+   "augName": "검을 뽑아라",
+   "rarity": 2
+  },
+  {
+   "champ": "Garen",
+   "aug": "EscapePlan",
+   "augName": "도주 계획",
+   "rarity": 0
+  },
+  {
+   "champ": "Garen",
+   "aug": "ARAM_TankEngine",
+   "augName": "탱크 엔진",
+   "rarity": 1
+  },
+  {
+   "champ": "Garen",
+   "aug": "ARAM_DrawYourSword",
+   "augName": "검을 뽑아라",
+   "rarity": 2
+  },
+  {
+   "champ": "Jhin",
+   "aug": "GiftoftheDrowned",
+   "augName": "가라앉은 자의 축복",
+   "rarity": 0
+  },
+  {
+   "champ": "Jhin",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Jhin",
+   "aug": "BigShot",
+   "augName": "묵직한 한 방",
+   "rarity": 2
+  },
+  {
+   "champ": "Jinx",
+   "aug": "ForgedByTheMaster",
+   "augName": "장인의 솜씨",
+   "rarity": 0
+  },
+  {
+   "champ": "Jinx",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Jinx",
+   "aug": "ARAM_DrawYourSword",
+   "augName": "검을 뽑아라",
+   "rarity": 2
+  },
+  {
+   "champ": "Kayle",
+   "aug": "ForgedByTheMaster",
+   "augName": "장인의 솜씨",
+   "rarity": 0
+  },
+  {
+   "champ": "Kayle",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Kayle",
+   "aug": "ARAM_DoubleTap",
+   "augName": "한 발에 두 놈",
+   "rarity": 2
+  },
+  {
+   "champ": "Lux",
+   "aug": "ARAM_DiveBomber",
+   "augName": "폭격기",
+   "rarity": 0
+  },
+  {
+   "champ": "Lux",
+   "aug": "BrassBlast",
+   "augName": "트럼펫 폭발",
+   "rarity": 1
+  },
+  {
+   "champ": "Lux",
+   "aug": "ARAM_BladeWaltz",
+   "augName": "검무",
+   "rarity": 2
+  },
+  {
+   "champ": "Malphite",
+   "aug": "ARAM_DiveBomber",
+   "augName": "폭격기",
+   "rarity": 0
+  },
+  {
+   "champ": "Malphite",
+   "aug": "Salvation",
+   "augName": "구원",
+   "rarity": 1
+  },
+  {
+   "champ": "Malphite",
+   "aug": "ARAM_BladeWaltz",
+   "augName": "검무",
+   "rarity": 2
+  },
+  {
+   "champ": "Nami",
+   "aug": "ARAM_DiveBomber",
+   "augName": "폭격기",
+   "rarity": 0
+  },
+  {
+   "champ": "Nami",
+   "aug": "ChainReaction",
+   "augName": "연쇄 반응",
+   "rarity": 1
+  },
+  {
+   "champ": "Nami",
+   "aug": "ARAM_ClownCollege",
+   "augName": "광대 대학",
+   "rarity": 2
+  },
+  {
+   "champ": "Sona",
+   "aug": "ARAM_SlimeTime",
+   "augName": "점액 천지",
+   "rarity": 0
+  },
+  {
+   "champ": "Sona",
+   "aug": "BrassBlast",
+   "augName": "트럼펫 폭발",
+   "rarity": 1
+  },
+  {
+   "champ": "Sona",
+   "aug": "ARAM_BladeWaltz",
+   "augName": "검무",
+   "rarity": 2
+  },
+  {
+   "champ": "Varus",
+   "aug": "ForgedByTheMaster",
+   "augName": "장인의 솜씨",
+   "rarity": 0
+  },
+  {
+   "champ": "Varus",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Varus",
+   "aug": "ARAM_DrawYourSword",
+   "augName": "검을 뽑아라",
+   "rarity": 2
+  },
+  {
+   "champ": "Vayne",
+   "aug": "ARAM_Deft",
+   "augName": "능수능란",
+   "rarity": 0
+  },
+  {
+   "champ": "Vayne",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Vayne",
+   "aug": "ARAM_DrawYourSword",
+   "augName": "검을 뽑아라",
+   "rarity": 2
+  },
+  {
+   "champ": "Yasuo",
+   "aug": "GiftoftheDrowned",
+   "augName": "가라앉은 자의 축복",
+   "rarity": 0
+  },
+  {
+   "champ": "Yasuo",
+   "aug": "HeavyIsTheCrown",
+   "augName": "왕관의 무게",
+   "rarity": 1
+  },
+  {
+   "champ": "Yasuo",
+   "aug": "ARAM_DoubleTap",
+   "augName": "한 발에 두 놈",
+   "rarity": 2
+  },
+  {
+   "champ": "Zed",
+   "aug": "ARAM_DiveBomber",
+   "augName": "폭격기",
+   "rarity": 0
+  },
+  {
+   "champ": "Zed",
+   "aug": "GetJinxed",
+   "augName": "떴다, 징크스",
+   "rarity": 1
+  },
+  {
+   "champ": "Zed",
+   "aug": "ARAM_ClownCollege",
+   "augName": "광대 대학",
+   "rarity": 2
+  }
+ ]
+}

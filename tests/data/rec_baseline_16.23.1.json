@@ -8,14 +8,14 @@
  },
  "env": {
   "root": "E:\\Downloads\\07.Etc\\AI_PROJECT\\kalbaram-addon",
-  "git": "b011abc",
+  "git": "88a4a8f",
   "hash": {
    "stats": "c722f2d6003e6bf5",
-   "scoring": "00b52e15622fc91b",
+   "scoring": "396d7fa9f6cdb599",
    "data": "be810faeddf4d042",
    "rules": "81df025e9000ba73"
   },
-  "pid": 16876,
+  "pid": 21260,
   "node": "v24.20.0",
   "loaded": [
    "E:\\Downloads\\07.Etc\\AI_PROJECT\\kalbaram-addon\\web\\stats.js",
@@ -14132,861 +14132,6 @@
     "루덴의 메아리"
    ]
   },
-  "aug:Jinx:ForgedByTheMaster": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 6.9232,
-     "tag": 2.374,
-     "parts": {
-      "combo": 0.0878,
-      "dps": 2.5779,
-      "ehp": 0.0156
-     },
-     "link": true
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.8895,
-     "tag": 2.624,
-     "parts": {
-      "combo": 0.0987,
-      "dps": 1.1937,
-      "mobility": 0.0342
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.4971,
-     "tag": 2.159,
-     "parts": {
-      "combo": 0.6465,
-      "dps": 0.8041,
-      "ehp": 0.1191,
-      "mobility": 0.0395
-     },
-     "link": true
-    },
-    {
-     "name": "루난의 허리케인",
-     "score": 3.4872,
-     "tag": 2.694,
-     "parts": {
-      "dps": 1.0565,
-      "mobility": 0.0428
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.4871,
-     "tag": 2.047,
-     "parts": {
-      "combo": 0.4966,
-      "dps": 0.909
-     }
-    },
-    {
-     "name": "경계",
-     "score": 3.3086,
-     "tag": 2.139,
-     "parts": {
-      "combo": 0.1846,
-      "dps": 0.9742,
-      "ehp": 0.0917
-     }
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "크라켄 학살자",
-    "삼위일체",
-    "루난의 허리케인",
-    "정수 약탈자",
-    "경계"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "루난의 허리케인",
-    "무한의 대검",
-    "도미닉 경의 인사",
-    "윤 탈 야생화살"
-   ]
-  },
-  "aug:Jinx:HeavyIsTheCrown": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 5.7422,
-     "tag": 1.5137,
-     "parts": {
-      "combo": 0.1084,
-      "dps": 1.9448,
-      "ehp": 0.0236
-     },
-     "link": true
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.6541,
-     "tag": 1.8088,
-     "parts": {
-      "combo": 0.1219,
-      "dps": 1.0632,
-      "mobility": 0.0342
-     },
-     "link": true
-    },
-    {
-     "name": "무한의 대검",
-     "score": 3.6082,
-     "tag": 1.3325,
-     "parts": {
-      "combo": 0.2032,
-      "dps": 1.0594
-     },
-     "link": true
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.5766,
-     "tag": 1.9055,
-     "parts": {
-      "combo": 0.1355,
-      "dps": 1.008
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.4759,
-     "tag": 1.4115,
-     "parts": {
-      "combo": 0.293,
-      "dps": 0.9253,
-      "ehp": 0.0305
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.4106,
-     "tag": 1.1061,
-     "parts": {
-      "combo": 0.2827,
-      "dps": 0.9566
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "크라켄 학살자",
-    "무한의 대검",
-    "윤 탈 야생화살",
-    "정수 약탈자",
-    "굶주린 히드라"
-   ],
-   "build": [
-    "광전사의 군화",
-    "무한의 대검",
-    "루난의 허리케인",
-    "윤 탈 야생화살",
-    "도미닉 경의 인사",
-    "불경한 히드라"
-   ]
-  },
-  "aug:Jinx:ARAM_DrawYourSword": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 4.4382,
-     "tag": 1.8989,
-     "parts": {
-      "combo": 0.1029,
-      "dps": 1.9251,
-      "ehp": 0.0271
-     },
-     "link": true
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 3.7047,
-     "tag": 2.555,
-     "parts": {
-      "combo": 0.1973,
-      "dps": 1.1944,
-      "ehp": 0.2179
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.4639,
-     "tag": 2.4483,
-     "parts": {
-      "combo": 0.2888,
-      "dps": 1.0427,
-      "ehp": 0.0339
-     },
-     "link": true
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.4288,
-     "tag": 1.9844,
-     "parts": {
-      "combo": 0.329,
-      "dps": 1.0873,
-      "ehp": 0.014
-     },
-     "link": true
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 3.0559,
-     "tag": 2.5636,
-     "parts": {
-      "combo": 0.2071,
-      "dps": 0.8364,
-      "ehp": 0.1682
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.0674,
-     "tag": 2.0485,
-     "parts": {
-      "combo": 0.3808,
-      "dps": 0.8112,
-      "ehp": 0.0159
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "거대한 히드라",
-    "굶주린 히드라",
-    "불경한 히드라",
-    "삼위일체",
-    "정수 약탈자"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "불경한 히드라",
-    "도미닉 경의 인사",
-    "윤 탈 야생화살",
-    "무한의 대검"
-   ]
-  },
-  "tiers:Jinx": {
-   "tiers": {
-    "0": [
-     "ForgedByTheMaster:S",
-     "GiftoftheDrowned:S",
-     "ARAM_BluntForce:S",
-     "ARAM_Deft:S",
-     "FlowOfSpirit:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "ARAM_Vulnerability:S",
-     "CriticalRhythm:S",
-     "StillHere:S",
-     "BurstingTeeth:S"
-    ],
-    "2": [
-     "ARAM_DrawYourSword:S",
-     "ARAM_DoubleTap:S",
-     "Upgrade_SwordOfBlossom:S",
-     "ARAM_GiantSlayer:S",
-     "GlassCannon:S"
-    ]
-   }
-  },
-  "aug:Ezreal:ForgedByTheMaster": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 6.355,
-     "tag": 1.883,
-     "parts": {
-      "combo": 0.0939,
-      "dps": 2.6833,
-      "ehp": 0.0145
-     },
-     "link": true
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.589,
-     "tag": 2.069,
-     "parts": {
-      "combo": 0.1056,
-      "dps": 1.2711,
-      "mobility": 0.0342
-     },
-     "link": true
-    },
-    {
-     "name": "루난의 허리케인",
-     "score": 3.5047,
-     "tag": 2.159,
-     "parts": {
-      "dps": 1.3017,
-      "mobility": 0.0428
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.4626,
-     "tag": 2.214,
-     "parts": {
-      "combo": 0.6002,
-      "dps": 0.7473,
-      "ehp": 0.1218,
-      "mobility": 0.0395
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.4179,
-     "tag": 2.4105,
-     "parts": {
-      "combo": 0.4657,
-      "dps": 0.8125
-     }
-    },
-    {
-     "name": "경계",
-     "score": 3.2274,
-     "tag": 2.0585,
-     "parts": {
-      "combo": 0.1685,
-      "dps": 1.0353,
-      "ehp": 0.0922
-     }
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "크라켄 학살자",
-    "루난의 허리케인",
-    "삼위일체",
-    "정수 약탈자",
-    "경계"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "루난의 허리케인",
-    "윤 탈 야생화살",
-    "도미닉 경의 인사",
-    "무한의 대검"
-   ]
-  },
-  "aug:Ezreal:HeavyIsTheCrown": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 5.5541,
-     "tag": 1.3419,
-     "parts": {
-      "combo": 0.1115,
-      "dps": 1.9834,
-      "ehp": 0.0218
-     },
-     "link": true
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.7254,
-     "tag": 1.8299,
-     "parts": {
-      "combo": 0.1394,
-      "dps": 1.1134
-     },
-     "link": true
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.6079,
-     "tag": 1.6146,
-     "parts": {
-      "combo": 0.1254,
-      "dps": 1.1132,
-      "mobility": 0.0342
-     },
-     "link": true
-    },
-    {
-     "name": "경계",
-     "score": 3.3701,
-     "tag": 1.4021,
-     "parts": {
-      "combo": 0.183,
-      "dps": 0.9914,
-      "ehp": 0.0922
-     },
-     "link": true
-    },
-    {
-     "name": "무한의 대검",
-     "score": 3.3599,
-     "tag": 1.2188,
-     "parts": {
-      "combo": 0.2091,
-      "dps": 0.9955
-     },
-     "link": true
-    },
-    {
-     "name": "폭풍갈퀴",
-     "score": 3.1653,
-     "tag": 1.4233,
-     "parts": {
-      "combo": 0.1394,
-      "dps": 0.9457,
-      "mobility": 0.1112
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "윤 탈 야생화살",
-    "크라켄 학살자",
-    "경계",
-    "무한의 대검",
-    "정수 약탈자"
-   ],
-   "build": [
-    "광전사의 군화",
-    "무한의 대검",
-    "루난의 허리케인",
-    "윤 탈 야생화살",
-    "도미닉 경의 인사",
-    "불경한 히드라"
-   ]
-  },
-  "aug:Ezreal:ARAM_DrawYourSword": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 4.2895,
-     "tag": 1.7271,
-     "parts": {
-      "combo": 0.1089,
-      "dps": 1.9881,
-      "ehp": 0.0259
-     },
-     "link": true
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 3.4971,
-     "tag": 2.5083,
-     "parts": {
-      "combo": 0.1829,
-      "dps": 1.1496,
-      "ehp": 0.2216
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.3511,
-     "tag": 2.5092,
-     "parts": {
-      "combo": 0.2817,
-      "dps": 0.9975,
-      "ehp": 0.0303
-     },
-     "link": true
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.1717,
-     "tag": 2.0464,
-     "parts": {
-      "combo": 0.2535,
-      "dps": 1.0472,
-      "ehp": 0.0122
-     },
-     "link": true
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 3.0352,
-     "tag": 2.3917,
-     "parts": {
-      "combo": 0.1998,
-      "dps": 0.8972,
-      "ehp": 0.1714
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.0339,
-     "tag": 2.3325,
-     "parts": {
-      "combo": 0.4304,
-      "dps": 0.6036,
-      "ehp": 0.1294,
-      "mobility": 0.0462
-     }
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "거대한 히드라",
-    "굶주린 히드라",
-    "불경한 히드라",
-    "발걸음 분쇄기",
-    "삼위일체"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "불경한 히드라",
-    "도미닉 경의 인사",
-    "윤 탈 야생화살",
-    "무한의 대검"
-   ]
-  },
-  "tiers:Ezreal": {
-   "tiers": {
-    "0": [
-     "ForgedByTheMaster:S",
-     "ARAM_Deft:S",
-     "FlowOfSpirit:S",
-     "ARAM_BluntForce:S",
-     "GiftoftheDrowned:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "ARAM_Vulnerability:S",
-     "CriticalRhythm:S",
-     "StillHere:S",
-     "BurstingTeeth:S"
-    ],
-    "2": [
-     "ARAM_DrawYourSword:S",
-     "ARAM_DoubleTap:S",
-     "Upgrade_SwordOfBlossom:S",
-     "ARAM_GiantSlayer:S",
-     "GlassCannon:S"
-    ]
-   }
-  },
-  "aug:Lux:ARAM_DiveBomber": {
-   "top": [
-    {
-     "name": "불타는 향로",
-     "score": 1.9548,
-     "tag": 1.551,
-     "parts": {
-      "combo": 0.078,
-      "dps": 0.3551,
-      "ehp": 0.0108,
-      "support": 0.4689,
-      "mobility": 0.0347
-     }
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.5311,
-     "tag": 2.085,
-     "parts": {
-      "combo": 0.1923,
-      "dps": 0.2084,
-      "ehp": 0.0145,
-      "support": 0.0309
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.536,
-     "tag": 1.818,
-     "parts": {
-      "combo": 0.2328,
-      "dps": 0.0816,
-      "ehp": 0.013,
-      "support": 0.0279,
-      "mobility": 0.0521
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 1.4198,
-     "tag": 1.521,
-     "parts": {
-      "combo": 0.2336,
-      "dps": 0.1107,
-      "ehp": 0.0138,
-      "support": 0.0294
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.4565,
-     "tag": 1.86,
-     "parts": {
-      "combo": 0.199,
-      "dps": 0.095,
-      "ehp": 0.0159,
-      "support": 0.034
-     }
-    },
-    {
-     "name": "리치베인",
-     "score": 1.4322,
-     "tag": 2.055,
-     "parts": {
-      "combo": 0.1655,
-      "dps": 0.121,
-      "ehp": 0.0145,
-      "support": 0.0309,
-      "mobility": 0.0521
-     }
-    }
-   ],
-   "raw": [
-    "불타는 향로",
-    "폭풍 쇄도",
-    "루덴의 메아리",
-    "그림자불꽃",
-    "리치베인",
-    "구원"
-   ],
-   "build": [
-    "마법사의 신발",
-    "루덴의 메아리",
-    "리안드리의 고통",
-    "공허의 지팡이",
-    "라바돈의 죽음모자",
-    "지평선의 초점"
-   ]
-  },
-  "aug:Lux:BrassBlast": {
-   "top": [
-    {
-     "name": "공허의 지팡이",
-     "score": 2.181,
-     "tag": 1.3891,
-     "parts": {
-      "combo": 0.396,
-      "dps": 0.1107,
-      "ehp": 0.0138,
-      "support": 0.0365
-     }
-    },
-    {
-     "name": "라바돈의 죽음모자",
-     "score": 2.0207,
-     "tag": 1.5525,
-     "parts": {
-      "combo": 0.3333,
-      "dps": 0.1024,
-      "ehp": 0.0245,
-      "support": 0.0649
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 2.0539,
-     "tag": 1.4427,
-     "parts": {
-      "combo": 0.3604,
-      "dps": 0.0816,
-      "ehp": 0.013,
-      "support": 0.0346,
-      "mobility": 0.0521
-     }
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 2.0136,
-     "tag": 1.6446,
-     "parts": {
-      "combo": 0.3276,
-      "dps": 0.095,
-      "ehp": 0.0159,
-      "support": 0.0422
-     }
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.8561,
-     "tag": 1.6297,
-     "parts": {
-      "combo": 0.28,
-      "dps": 0.2084,
-      "ehp": 0.0145,
-      "support": 0.0384
-     }
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.827,
-     "tag": 0.8287,
-     "parts": {
-      "combo": 0.3506,
-      "dps": 0.2484,
-      "ehp": 0.1173,
-      "support": 0.023
-     }
-    }
-   ],
-   "raw": [
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "라바돈의 죽음모자",
-    "그림자불꽃",
-    "루덴의 메아리",
-    "리안드리의 고통"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "그림자불꽃",
-    "라바돈의 죽음모자",
-    "폭풍 쇄도",
-    "지평선의 초점"
-   ]
-  },
-  "aug:Lux:ARAM_BladeWaltz": {
-   "top": [
-    {
-     "name": "공허의 지팡이",
-     "score": 2.3406,
-     "tag": 1.3891,
-     "parts": {
-      "combo": 0.3332,
-      "dps": 0.1107,
-      "ehp": 0.0138,
-      "support": 0.0278
-     },
-     "link": true
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 2.0553,
-     "tag": 1.6446,
-     "parts": {
-      "combo": 0.2581,
-      "dps": 0.095,
-      "ehp": 0.0159,
-      "support": 0.0322
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 2.1099,
-     "tag": 1.4427,
-     "parts": {
-      "combo": 0.2859,
-      "dps": 0.0816,
-      "ehp": 0.013,
-      "support": 0.0264,
-      "mobility": 0.0521
-     }
-    },
-    {
-     "name": "라바돈의 죽음모자",
-     "score": 1.9107,
-     "tag": 1.5525,
-     "parts": {
-      "combo": 0.233,
-      "dps": 0.1024,
-      "ehp": 0.0245,
-      "support": 0.0495
-     }
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.8411,
-     "tag": 0.8287,
-     "parts": {
-      "combo": 0.2703,
-      "dps": 0.2484,
-      "ehp": 0.1173,
-      "support": 0.0176
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.791,
-     "tag": 1.6297,
-     "parts": {
-      "combo": 0.201,
-      "dps": 0.2084,
-      "ehp": 0.0145,
-      "support": 0.0293
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    }
-   ],
-   "raw": [
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "그림자불꽃",
-    "라바돈의 죽음모자",
-    "무덤꽃",
-    "리안드리의 고통"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "그림자불꽃",
-    "라바돈의 죽음모자",
-    "지평선의 초점"
-   ]
-  },
-  "tiers:Lux": {
-   "tiers": {
-    "0": [
-     "ARAM_DiveBomber:S",
-     "ARAM_SlimeTime:S",
-     "ARAM_Flashbang:S",
-     "NoManaNoProblem:S",
-     "ARAM_Firefox:S"
-    ],
-    "1": [
-     "BrassBlast:S",
-     "Salvation:S",
-     "Upgrade_Stormsurge:S",
-     "HeavyIsTheCrown:S",
-     "DarkWind:S"
-    ],
-    "2": [
-     "ARAM_BladeWaltz:S",
-     "ARAM_ClownCollege:S",
-     "BiggestSnowballEver:S",
-     "ARAM_JeweledGauntlet:S",
-     "OminousPact:S"
-    ]
-   }
-  },
   "aug:Annie:ARAM_SlimeTime": {
    "top": [
     {
@@ -15069,7 +14214,10 @@
     "그림자불꽃",
     "폭풍 쇄도",
     "리치베인"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Annie:BrassBlast": {
    "top": [
@@ -15152,7 +14300,10 @@
     "라바돈의 죽음모자",
     "폭풍 쇄도",
     "리치베인"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Annie:ARAM_BladeWaltz": {
    "top": [
@@ -15236,2520 +14387,9 @@
     "그림자불꽃",
     "라바돈의 죽음모자",
     "리안드리의 고통"
-   ]
-  },
-  "tiers:Annie": {
-   "tiers": {
-    "0": [
-     "ARAM_SlimeTime:S",
-     "ARAM_DiveBomber:S",
-     "ARAM_Flashbang:S",
-     "ARAM_Firefox:S",
-     "NoManaNoProblem:S"
-    ],
-    "1": [
-     "BrassBlast:S",
-     "Salvation:S",
-     "Upgrade_Stormsurge:S",
-     "DarkWind:S",
-     "Recoil:S"
-    ],
-    "2": [
-     "ARAM_BladeWaltz:S",
-     "ARAM_ClownCollege:S",
-     "BiggestSnowballEver:S",
-     "ARAM_JeweledGauntlet:S",
-     "OminousPact:S"
-    ]
-   }
-  },
-  "aug:Malphite:ARAM_DiveBomber": {
-   "top": [
-    {
-     "name": "얼어붙은 건틀릿",
-     "score": 2.2721,
-     "tag": 3.385,
-     "parts": {
-      "combo": 0.1903,
-      "dps": 0.1614,
-      "ehp": 0.2409
-     }
-    },
-    {
-     "name": "지크의 융합",
-     "score": 2.2108,
-     "tag": 3.343,
-     "parts": {
-      "combo": 0.0785,
-      "dps": 0.0492,
-      "ehp": 0.2409,
-      "control": 0.4545
-     }
-    },
-    {
-     "name": "케이닉 루컨",
-     "score": 2.1697,
-     "tag": 3.225,
-     "parts": {
-      "ehp": 0.5521
-     }
-    },
-    {
-     "name": "란두인의 예언",
-     "score": 2.1341,
-     "tag": 3.585,
-     "parts": {
-      "combo": 0.0226,
-      "dps": 0.0139,
-      "ehp": 0.4005
-     }
-    },
-    {
-     "name": "해신 작쇼",
-     "score": 2.1255,
-     "tag": 3.39,
-     "parts": {
-      "combo": 0.0176,
-      "dps": 0.0108,
-      "ehp": 0.4526
-     }
-    },
-    {
-     "name": "망자의 갑옷",
-     "score": 2.0363,
-     "tag": 3.468,
-     "parts": {
-      "combo": 0.0802,
-      "dps": 0.0102,
-      "ehp": 0.2739,
-      "mobility": 0.0353
-     }
-    }
    ],
-   "raw": [
-    "얼어붙은 건틀릿",
-    "지크의 융합",
-    "케이닉 루컨",
-    "란두인의 예언",
-    "해신 작쇼",
-    "망자의 갑옷"
-   ],
-   "build": [
-    "마법사의 신발",
-    "리안드리의 고통",
-    "존야의 모래시계",
-    "균열 생성기",
-    "밴시의 장막",
-    "공허의 지팡이"
-   ]
-  },
-  "aug:Malphite:Salvation": {
-   "top": [
-    {
-     "name": "리치베인",
-     "score": 1.854,
-     "tag": 1.509,
-     "parts": {
-      "combo": 0.4306,
-      "dps": 0.1784,
-      "ehp": 0.0309,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 1.6436,
-     "tag": 1.2222,
-     "parts": {
-      "combo": 0.4079,
-      "dps": 0.081,
-      "ehp": 0.0293
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.6944,
-     "tag": 1.0913,
-     "parts": {
-      "combo": 0.409,
-      "dps": 0.2292,
-      "ehp": 0.1034
-     }
-    },
-    {
-     "name": "라바돈의 죽음모자",
-     "score": 1.5831,
-     "tag": 1.395,
-     "parts": {
-      "combo": 0.3543,
-      "dps": 0.0791,
-      "ehp": 0.0522
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.5565,
-     "tag": 1.4577,
-     "parts": {
-      "combo": 0.3411,
-      "dps": 0.0709,
-      "ehp": 0.034
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "존야의 모래시계",
-     "score": 1.5768,
-     "tag": 1.6208,
-     "parts": {
-      "combo": 0.2407,
-      "dps": 0.0584,
-      "ehp": 0.3543
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    }
-   ],
-   "raw": [
-    "리치베인",
-    "리안드리의 고통",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "라바돈의 죽음모자",
-    "존야의 모래시계"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "라바돈의 죽음모자",
-    "리치베인",
-    "그림자불꽃",
-    "폭풍 쇄도"
-   ]
-  },
-  "aug:Malphite:ARAM_BladeWaltz": {
-   "top": [
-    {
-     "name": "공허의 지팡이",
-     "score": 2.183,
-     "tag": 1.2222,
-     "parts": {
-      "combo": 0.3268,
-      "dps": 0.081
-     },
-     "link": true
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 2.0732,
-     "tag": 1.0913,
-     "parts": {
-      "combo": 0.2881,
-      "dps": 0.2292,
-      "ehp": 0.0989
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "리치베인",
-     "score": 2.1252,
-     "tag": 1.509,
-     "parts": {
-      "combo": 0.2845,
-      "dps": 0.1784,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 2.0127,
-     "tag": 1.3041,
-     "parts": {
-      "combo": 0.2879,
-      "dps": 0.0608,
-      "mobility": 0.0529
-     },
-     "link": true
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.8883,
-     "tag": 1.4577,
-     "parts": {
-      "combo": 0.2511,
-      "dps": 0.0709
-     },
-     "link": true
-    },
-    {
-     "name": "무덤꽃",
-     "score": 1.7557,
-     "tag": 1.1577,
-     "parts": {
-      "combo": 0.2401,
-      "dps": 0.1105,
-      "ehp": 0.0345
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "공허의 지팡이",
-    "리치베인",
-    "리안드리의 고통",
-    "폭풍 쇄도",
-    "그림자불꽃",
-    "무덤꽃"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "그림자불꽃",
-    "리치베인",
-    "라바돈의 죽음모자"
-   ]
-  },
-  "tiers:Malphite": {
-   "tiers": {
-    "0": [
-     "ARAM_DiveBomber:S",
-     "ARAM_SlimeTime:S",
-     "EscapePlan:S",
-     "ARAM_Flashbang:S",
-     "ARAM_Firefox:S"
-    ],
-    "1": [
-     "Salvation:S",
-     "DarkWind:S",
-     "TakeemDownDownDown:S",
-     "TheBoomAndTheBass:S",
-     "BrassBlast:S"
-    ],
-    "2": [
-     "ARAM_BladeWaltz:S",
-     "ARAM_ClownCollege:S",
-     "ARAM_Goliath:S",
-     "OminousPact:S",
-     "BiggestSnowballEver:S"
-    ]
-   }
-  },
-  "aug:Garen:EscapePlan": {
-   "top": [
-    {
-     "name": "칠흑의 양날 도끼",
-     "score": 2.5448,
-     "tag": 1.954,
-     "parts": {
-      "combo": 0.0867,
-      "dps": 0.4618,
-      "ehp": 0.1473,
-      "support": 1.0595,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "해신 작쇼",
-     "score": 2.0645,
-     "tag": 1.9536,
-     "parts": {
-      "ehp": 0.4852
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "워모그의 갑옷",
-     "score": 2.0148,
-     "tag": 2.1487,
-     "parts": {
-      "ehp": 0.4369
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "케이닉 루컨",
-     "score": 2.0756,
-     "tag": 2.01,
-     "parts": {
-      "ehp": 0.4809
-     }
-    },
-    {
-     "name": "대자연의 힘",
-     "score": 1.9141,
-     "tag": 1.954,
-     "parts": {
-      "ehp": 0.4263,
-      "mobility": 0.0716
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "정령의 형상",
-     "score": 1.8785,
-     "tag": 1.9435,
-     "parts": {
-      "dps": 0.0136,
-      "ehp": 0.4152
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "칠흑의 양날 도끼",
-    "케이닉 루컨",
-    "해신 작쇼",
-    "워모그의 갑옷",
-    "원형질 안전벨트",
-    "거대한 히드라"
-   ],
-   "build": [
-    "판금 장화",
-    "정령의 형상",
-    "해신 작쇼",
-    "워모그의 갑옷",
-    "케이닉 루컨",
-    "대자연의 힘"
-   ]
-  },
-  "aug:Garen:ARAM_TankEngine": {
-   "top": [
-    {
-     "name": "케이닉 루컨",
-     "score": 2.3875,
-     "tag": 2.01,
-     "parts": {
-      "ehp": 0.5529
-     },
-     "link": true
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 2.1771,
-     "tag": 2.5077,
-     "parts": {
-      "combo": 0.148,
-      "dps": 1.3124,
-      "ehp": 0.2257
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "워모그의 갑옷",
-     "score": 2.1758,
-     "tag": 2.1487,
-     "parts": {
-      "ehp": 0.4596
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "해신 작쇼",
-     "score": 2.1813,
-     "tag": 1.9536,
-     "parts": {
-      "ehp": 0.4888
-     }
-    },
-    {
-     "name": "원형질 안전벨트",
-     "score": 2.1427,
-     "tag": 2.2747,
-     "parts": {
-      "dps": 0.0272,
-      "ehp": 0.4276
-     }
-    },
-    {
-     "name": "강철심장",
-     "score": 1.9382,
-     "tag": 2.1928,
-     "parts": {
-      "combo": 0.1096,
-      "ehp": 0.3385
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "케이닉 루컨",
-    "해신 작쇼",
-    "거대한 히드라",
-    "워모그의 갑옷",
-    "원형질 안전벨트",
-    "대자연의 힘"
-   ],
-   "build": [
-    "판금 장화",
-    "스테락의 도전",
-    "해신 작쇼",
-    "케이닉 루컨",
-    "워모그의 갑옷",
-    "정령의 형상"
-   ]
-  },
-  "aug:Garen:ARAM_DrawYourSword": {
-   "top": [
-    {
-     "name": "거대한 히드라",
-     "score": 2.8416,
-     "tag": 3.2157,
-     "parts": {
-      "combo": 0.1522,
-      "dps": 1.1289,
-      "ehp": 0.2268
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 2.6937,
-     "tag": 2.4048,
-     "parts": {
-      "combo": 0.53,
-      "dps": 0.6052,
-      "ehp": 0.1317,
-      "mobility": 0.0387
-     }
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 2.5356,
-     "tag": 2.9011,
-     "parts": {
-      "combo": 0.1817,
-      "dps": 0.9315,
-      "ehp": 0.1748
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 2.3185,
-     "tag": 2.6058,
-     "parts": {
-      "combo": 0.2332,
-      "dps": 0.9597,
-      "ehp": 0.0254
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "몰락한 왕의 검",
-     "score": 2.4035,
-     "tag": 1.7594,
-     "parts": {
-      "combo": 0.0551,
-      "dps": 1.9156,
-      "ehp": 0.0227
-     }
-    },
-    {
-     "name": "지배자의 피갑옷",
-     "score": 2.1217,
-     "tag": 3.0096,
-     "parts": {
-      "combo": 0.1031,
-      "dps": 0.489,
-      "ehp": 0.213
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "거대한 히드라",
-    "삼위일체",
-    "발걸음 분쇄기",
-    "몰락한 왕의 검",
-    "굶주린 히드라",
-    "선체파괴자"
-   ],
-   "build": [
-    "광전사의 군화",
-    "발걸음 분쇄기",
-    "구인수의 격노검",
-    "지배자의 피갑옷",
-    "스테락의 도전",
-    "경계"
-   ]
-  },
-  "tiers:Garen": {
-   "tiers": {
-    "0": [
-     "EscapePlan:S",
-     "LonelyWarrior:S",
-     "ARAM_DiveBomber:S",
-     "ForgedByTheMaster:S",
-     "ARAM_HeavyHitter:S"
-    ],
-    "1": [
-     "ARAM_TankEngine:S",
-     "ARAM_CelestialBody:S",
-     "TakeemDownDownDown:S",
-     "GrowthSpurt:S",
-     "Salvation:S"
-    ],
-    "2": [
-     "ARAM_DrawYourSword:S",
-     "ARAM_Goliath:S",
-     "FinalForm:S",
-     "ARAM_ClownCollege:S",
-     "ARAM_ProteinShake:S"
-    ]
-   }
-  },
-  "aug:Zed:ARAM_DiveBomber": {
-   "top": [
-    {
-     "name": "삼위일체",
-     "score": 4.4415,
-     "tag": 1.5075,
-     "parts": {
-      "combo": 0.4195,
-      "dps": 0.7996,
-      "ehp": 0.1134,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.1154,
-     "tag": 2.182,
-     "parts": {
-      "combo": 0.206,
-      "dps": 1.0612
-     }
-    },
-    {
-     "name": "그림자 검",
-     "score": 3.0926,
-     "tag": 2.4545,
-     "parts": {
-      "combo": 0.2209,
-      "dps": 0.624
-     }
-    },
-    {
-     "name": "월식",
-     "score": 2.7995,
-     "tag": 1.7765,
-     "parts": {
-      "combo": 0.2254,
-      "dps": 0.4855,
-      "ehp": 0.0613
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 2.9215,
-     "tag": 1.908,
-     "parts": {
-      "combo": 0.1991,
-      "dps": 1.0002,
-      "ehp": 0.0154
-     }
-    },
-    {
-     "name": "얼어붙은 건틀릿",
-     "score": 2.7506,
-     "tag": 0.9175,
-     "parts": {
-      "combo": 0.2703,
-      "dps": 0.2597,
-      "ehp": 0.2488
-     }
-    }
-   ],
-   "raw": [
-    "삼위일체",
-    "불경한 히드라",
-    "그림자 검",
-    "굶주린 히드라",
-    "월식",
-    "얼어붙은 건틀릿"
-   ],
-   "build": [
-    "판금 장화",
-    "삼위일체",
-    "세릴다의 원한",
-    "불경한 히드라",
-    "그림자 검",
-    "요우무의 유령검"
-   ]
-  },
-  "aug:Zed:GetJinxed": {
-   "top": [
-    {
-     "name": "삼위일체",
-     "score": 5.0934,
-     "tag": 1.1036,
-     "parts": {
-      "combo": 0.673,
-      "dps": 0.7996,
-      "ehp": 0.1134,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "그림자 검",
-     "score": 3.7765,
-     "tag": 1.8167,
-     "parts": {
-      "combo": 0.4345,
-      "dps": 0.624
-     },
-     "link": true
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.7735,
-     "tag": 1.6421,
-     "parts": {
-      "combo": 0.4074,
-      "dps": 1.0612
-     }
-    },
-    {
-     "name": "세릴다의 원한",
-     "score": 3.4757,
-     "tag": 1.4179,
-     "parts": {
-      "combo": 0.4058,
-      "dps": 0.6823,
-      "control": 0.1
-     },
-     "link": true
-    },
-    {
-     "name": "월식",
-     "score": 3.346,
-     "tag": 1.5794,
-     "parts": {
-      "combo": 0.3915,
-      "dps": 0.4855,
-      "ehp": 0.0613
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.4378,
-     "tag": 1.7046,
-     "parts": {
-      "combo": 0.3546,
-      "dps": 1.0002,
-      "ehp": 0.0154
-     }
-    }
-   ],
-   "raw": [
-    "삼위일체",
-    "그림자 검",
-    "불경한 히드라",
-    "세릴다의 원한",
-    "굶주린 히드라",
-    "월식"
-   ],
-   "build": [
-    "광전사의 군화",
-    "세릴다의 원한",
-    "불경한 히드라",
-    "그림자 검",
-    "원칙의 원형낫",
-    "오만"
-   ]
-  },
-  "aug:Zed:ARAM_ClownCollege": {
-   "top": [
-    {
-     "name": "삼위일체",
-     "score": 5.1864,
-     "tag": 1.1036,
-     "parts": {
-      "combo": 0.3667,
-      "dps": 0.7996,
-      "ehp": 0.1134,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "그림자 검",
-     "score": 3.7049,
-     "tag": 1.8167,
-     "parts": {
-      "combo": 0.2255,
-      "dps": 0.624
-     }
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.6879,
-     "tag": 1.6421,
-     "parts": {
-      "combo": 0.2099,
-      "dps": 1.0612
-     }
-    },
-    {
-     "name": "월식",
-     "score": 3.5011,
-     "tag": 1.5794,
-     "parts": {
-      "combo": 0.2219,
-      "dps": 0.4855,
-      "ehp": 0.0613
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.6058,
-     "tag": 1.7046,
-     "parts": {
-      "combo": 0.2034,
-      "dps": 1.0002,
-      "ehp": 0.0154
-     }
-    },
-    {
-     "name": "세릴다의 원한",
-     "score": 3.035,
-     "tag": 1.4179,
-     "parts": {
-      "combo": 0.1787,
-      "dps": 0.6823,
-      "control": 0.1
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    }
-   ],
-   "raw": [
-    "삼위일체",
-    "그림자 검",
-    "불경한 히드라",
-    "굶주린 히드라",
-    "월식",
-    "선체파괴자"
-   ],
-   "build": [
-    "광전사의 군화",
-    "오만",
-    "불경한 히드라",
-    "세릴다의 원한",
-    "그림자 검",
-    "원칙의 원형낫"
-   ]
-  },
-  "tiers:Zed": {
-   "tiers": {
-    "0": [
-     "ARAM_DiveBomber:S",
-     "GiftoftheDrowned:S",
-     "ForgedByTheMaster:S",
-     "ARAM_Flashbang:S",
-     "ARAM_BluntForce:S"
-    ],
-    "1": [
-     "GetJinxed:S",
-     "TheBoomAndTheBass:S",
-     "TakeemDownDownDown:S",
-     "HeavyIsTheCrown:S",
-     "EndlessDecimation:S"
-    ],
-    "2": [
-     "ARAM_ClownCollege:S",
-     "ARAM_BladeWaltz:S",
-     "GlassCannon:S",
-     "ARAM_DrawYourSword:S",
-     "ARAM_Earthwake:S"
-    ]
-   }
-  },
-  "aug:Sona:ARAM_SlimeTime": {
-   "top": [
-    {
-     "name": "리치베인",
-     "score": 1.79,
-     "tag": 1.7015,
-     "parts": {
-      "combo": 0.2971,
-      "dps": 0.173,
-      "ehp": 0.0167,
-      "support": 0.0262,
-      "mobility": 0.0513
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 1.6976,
-     "tag": 1.337,
-     "parts": {
-      "combo": 0.3096,
-      "dps": 0.2028,
-      "ehp": 0.0159,
-      "support": 0.0249
-     }
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.6768,
-     "tag": 1.456,
-     "parts": {
-      "combo": 0.2986,
-      "dps": 0.1413,
-      "ehp": 0.015,
-      "support": 0.0236,
-      "mobility": 0.0513
-     }
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.568,
-     "tag": 0.7763,
-     "parts": {
-      "combo": 0.3348,
-      "dps": 0.2222,
-      "ehp": 0.1215,
-      "support": 0.0157
-     }
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.5345,
-     "tag": 1.5858,
-     "parts": {
-      "combo": 0.2367,
-      "dps": 0.1612,
-      "ehp": 0.0184,
-      "support": 0.0288
-     }
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.5069,
-     "tag": 1.6175,
-     "parts": {
-      "combo": 0.2198,
-      "dps": 0.1931,
-      "ehp": 0.0167,
-      "support": 0.0262
-     }
-    }
-   ],
-   "raw": [
-    "리치베인",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "리안드리의 고통",
-    "그림자불꽃",
-    "루덴의 메아리"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "그림자불꽃",
-    "라바돈의 죽음모자",
-    "리치베인",
-    "폭풍 쇄도"
-   ]
-  },
-  "aug:Sona:BrassBlast": {
-   "top": [
-    {
-     "name": "리치베인",
-     "score": 1.7821,
-     "tag": 1.7015,
-     "parts": {
-      "combo": 0.2645,
-      "dps": 0.1516,
-      "ehp": 0.0167,
-      "support": 0.0226,
-      "mobility": 0.0513
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 1.7495,
-     "tag": 1.337,
-     "parts": {
-      "combo": 0.3028,
-      "dps": 0.0754,
-      "ehp": 0.0159,
-      "support": 0.0215
-     }
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.7004,
-     "tag": 1.456,
-     "parts": {
-      "combo": 0.2794,
-      "dps": 0.0506,
-      "ehp": 0.015,
-      "support": 0.0203,
-      "mobility": 0.0513
-     }
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.5774,
-     "tag": 0.7763,
-     "parts": {
-      "combo": 0.3001,
-      "dps": 0.2394,
-      "ehp": 0.1215,
-      "support": 0.0136
-     }
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.5564,
-     "tag": 1.5858,
-     "parts": {
-      "combo": 0.2279,
-      "dps": 0.0569,
-      "ehp": 0.0184,
-      "support": 0.0249
-     }
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.499,
-     "tag": 1.6175,
-     "parts": {
-      "combo": 0.1979,
-      "dps": 0.1816,
-      "ehp": 0.0167,
-      "support": 0.0226
-     }
-    }
-   ],
-   "raw": [
-    "리치베인",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "리안드리의 고통",
-    "그림자불꽃",
-    "루덴의 메아리"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "그림자불꽃",
-    "리치베인",
-    "라바돈의 죽음모자",
-    "폭풍 쇄도"
-   ]
-  },
-  "aug:Sona:ARAM_BladeWaltz": {
-   "top": [
-    {
-     "name": "공허의 지팡이",
-     "score": 1.9069,
-     "tag": 1.337,
-     "parts": {
-      "combo": 0.2619,
-      "dps": 0.0754,
-      "ehp": 0.0159,
-      "support": 0.0164
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "리치베인",
-     "score": 1.7179,
-     "tag": 1.7015,
-     "parts": {
-      "combo": 0.1889,
-      "dps": 0.1516,
-      "ehp": 0.0167,
-      "support": 0.0172,
-      "mobility": 0.0513
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.7557,
-     "tag": 1.456,
-     "parts": {
-      "combo": 0.2238,
-      "dps": 0.0506,
-      "ehp": 0.015,
-      "support": 0.0155,
-      "mobility": 0.0513
-     }
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.5976,
-     "tag": 1.5858,
-     "parts": {
-      "combo": 0.1818,
-      "dps": 0.0569,
-      "ehp": 0.0184,
-      "support": 0.0189
-     }
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.5913,
-     "tag": 0.7763,
-     "parts": {
-      "combo": 0.2314,
-      "dps": 0.2394,
-      "ehp": 0.1215,
-      "support": 0.0103
-     }
-    },
-    {
-     "name": "무덤꽃",
-     "score": 1.5343,
-     "tag": 1.2865,
-     "parts": {
-      "combo": 0.1906,
-      "dps": 0.0989,
-      "ehp": 0.0553,
-      "support": 0.0129
-     }
-    }
-   ],
-   "raw": [
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "리치베인",
-    "그림자불꽃",
-    "리안드리의 고통",
-    "무덤꽃"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "그림자불꽃",
-    "리치베인",
-    "라바돈의 죽음모자"
-   ]
-  },
-  "tiers:Sona": {
-   "tiers": {
-    "0": [
-     "ARAM_SlimeTime:S",
-     "ARAM_DiveBomber:S",
-     "ForgedByTheMaster:S",
-     "ARAM_Flashbang:S",
-     "ARAM_Firefox:S"
-    ],
-    "1": [
-     "BrassBlast:S",
-     "Salvation:S",
-     "Upgrade_Stormsurge:S",
-     "DarkWind:S",
-     "PinballSnowball:S"
-    ],
-    "2": [
-     "ARAM_BladeWaltz:S",
-     "ARAM_ClownCollege:S",
-     "OminousPact:S",
-     "BiggestSnowballEver:S",
-     "ARAM_GiantSlayer:S"
-    ]
-   }
-  },
-  "aug:Darius:EscapePlan": {
-   "top": [
-    {
-     "name": "칠흑의 양날 도끼",
-     "score": 2.2811,
-     "tag": 2.0135,
-     "parts": {
-      "combo": 0.1385,
-      "dps": 0.3303,
-      "ehp": 0.1254,
-      "support": 0.8692,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "케이닉 루컨",
-     "score": 1.9837,
-     "tag": 1.9225,
-     "parts": {
-      "ehp": 0.4781
-     }
-    },
-    {
-     "name": "해신 작쇼",
-     "score": 1.8637,
-     "tag": 1.8598,
-     "parts": {
-      "ehp": 0.4407
-     },
-     "link": true
-    },
-    {
-     "name": "대자연의 힘",
-     "score": 1.8151,
-     "tag": 1.8385,
-     "parts": {
-      "ehp": 0.4238,
-      "mobility": 0.0716
-     },
-     "link": true
-    },
-    {
-     "name": "워모그의 갑옷",
-     "score": 1.793,
-     "tag": 2.0963,
-     "parts": {
-      "ehp": 0.3757
-     },
-     "link": true
-    },
-    {
-     "name": "정령의 형상",
-     "score": 1.7815,
-     "tag": 1.9365,
-     "parts": {
-      "dps": 0.0283,
-      "ehp": 0.3938
-     },
-     "link": true
-    }
-   ],
-   "raw": [
-    "칠흑의 양날 도끼",
-    "케이닉 루컨",
-    "해신 작쇼",
-    "대자연의 힘",
-    "워모그의 갑옷",
-    "정령의 형상"
-   ],
-   "build": [
-    "판금 장화",
-    "정령의 형상",
-    "해신 작쇼",
-    "케이닉 루컨",
-    "워모그의 갑옷",
-    "대자연의 힘"
-   ]
-  },
-  "aug:Darius:DarkWind": {
-   "top": [
-    {
-     "name": "칠흑의 양날 도끼",
-     "score": 2.1452,
-     "tag": 2.2055,
-     "parts": {
-      "combo": 0.1212,
-      "dps": 0.3232,
-      "ehp": 0.1349,
-      "support": 0.8692,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "삼위일체",
-     "score": 1.5847,
-     "tag": 1.9107,
-     "parts": {
-      "combo": 0.3118,
-      "dps": 0.5381,
-      "ehp": 0.1123,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "지크의 융합",
-     "score": 1.5658,
-     "tag": 2.0155,
-     "parts": {
-      "combo": 0.0533,
-      "dps": 0.0528,
-      "ehp": 0.2415,
-      "control": 1
-     }
-    },
-    {
-     "name": "얼어붙은 건틀릿",
-     "score": 1.4477,
-     "tag": 2.0911,
-     "parts": {
-      "combo": 0.1229,
-      "dps": 0.1777,
-      "ehp": 0.2415
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "원형질 안전벨트",
-     "score": 1.5039,
-     "tag": 2.3573,
-     "parts": {
-      "combo": 0.0041,
-      "dps": 0.0684,
-      "ehp": 0.3617
-     }
-    },
-    {
-     "name": "쇼진의 창",
-     "score": 1.4607,
-     "tag": 2.2499,
-     "parts": {
-      "combo": 0.1612,
-      "dps": 0.2638,
-      "ehp": 0.1517
-     }
-    }
-   ],
-   "raw": [
-    "칠흑의 양날 도끼",
-    "삼위일체",
-    "지크의 융합",
-    "원형질 안전벨트",
-    "쇼진의 창",
-    "거대한 히드라"
-   ],
-   "build": [
-    "판금 장화",
-    "정령의 형상",
-    "해신 작쇼",
-    "케이닉 루컨",
-    "워모그의 갑옷",
-    "대자연의 힘"
-   ]
-  },
-  "aug:Darius:FinalForm": {
-   "top": [
-    {
-     "name": "칠흑의 양날 도끼",
-     "score": 2.1882,
-     "tag": 1.7735,
-     "parts": {
-      "combo": 0.1385,
-      "dps": 0.3303,
-      "ehp": 0.1254,
-      "support": 0.8692,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "케이닉 루컨",
-     "score": 1.7224,
-     "tag": 1.6825,
-     "parts": {
-      "ehp": 0.4904
-     }
-    },
-    {
-     "name": "해신 작쇼",
-     "score": 1.6025,
-     "tag": 1.6486,
-     "parts": {
-      "ehp": 0.4407
-     },
-     "link": true
-    },
-    {
-     "name": "대자연의 힘",
-     "score": 1.5493,
-     "tag": 1.5985,
-     "parts": {
-      "ehp": 0.4238,
-      "mobility": 0.0716
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "란두인의 예언",
-     "score": 1.5273,
-     "tag": 1.7326,
-     "parts": {
-      "ehp": 0.3899
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "워모그의 갑옷",
-     "score": 1.5036,
-     "tag": 1.7363,
-     "parts": {
-      "ehp": 0.3781
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "칠흑의 양날 도끼",
-    "케이닉 루컨",
-    "해신 작쇼",
-    "지크의 융합",
-    "대자연의 힘",
-    "란두인의 예언"
-   ],
-   "build": [
-    "판금 장화",
-    "정령의 형상",
-    "해신 작쇼",
-    "케이닉 루컨",
-    "워모그의 갑옷",
-    "대자연의 힘"
-   ]
-  },
-  "tiers:Darius": {
-   "tiers": {
-    "0": [
-     "EscapePlan:S",
-     "BlueBarrier:S",
-     "LonelyWarrior:S",
-     "ARAM_DiveBomber:S",
-     "ARAM_MindtoMatter:S"
-    ],
-    "1": [
-     "DarkWind:S",
-     "ARAM_DawnbringersResolve:S",
-     "ARAM_Terror:S",
-     "Salvation:S",
-     "ARAM_TankEngine:S"
-    ],
-    "2": [
-     "FinalForm:S",
-     "ARAM_DrawYourSword:S",
-     "ARAM_Goliath:S",
-     "ARAM_StuckInHereWithMe:S",
-     "ARAM_FeyMagic:S"
-    ]
-   }
-  },
-  "aug:Yasuo:GiftoftheDrowned": {
-   "top": [
-    {
-     "name": "삼위일체",
-     "score": 2.4331,
-     "tag": 0.2963,
-     "parts": {
-      "combo": 0.9839,
-      "dps": 1.1539,
-      "mobility": 0.0395
-     },
-     "link": true
-    },
-    {
-     "name": "몰락한 왕의 검",
-     "score": 2.1142,
-     "tag": 0.1369,
-     "parts": {
-      "combo": 0.1256,
-      "dps": 3.0582,
-      "ehp": 0.0106
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 2.031,
-     "tag": 0.4075,
-     "parts": {
-      "combo": 0.4762,
-      "dps": 1.8077
-     },
-     "link": true
-    },
-    {
-     "name": "얼어붙은 건틀릿",
-     "score": 1.9237,
-     "tag": 0.9795,
-     "parts": {
-      "combo": 0.6516,
-      "dps": 0.446,
-      "ehp": 0.1326
-     }
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 1.914,
-     "tag": 0.1581,
-     "parts": {
-      "combo": 0.6866,
-      "dps": 1.2042
-     }
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 1.6758,
-     "tag": 0.3369,
-     "parts": {
-      "combo": 0.443,
-      "dps": 1.3542
-     },
-     "link": true
-    }
-   ],
-   "raw": [
-    "삼위일체",
-    "몰락한 왕의 검",
-    "거대한 히드라",
-    "얼어붙은 건틀릿",
-    "정수 약탈자",
-    "발걸음 분쇄기"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "워모그의 갑옷",
-    "발걸음 분쇄기",
-    "윤 탈 야생화살",
-    "무한의 대검"
-   ]
-  },
-  "aug:Yasuo:HeavyIsTheCrown": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 5.3116,
-     "tag": 1.1392,
-     "parts": {
-      "combo": 0.1511,
-      "dps": 2.9633,
-      "ehp": 0.0142
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.844,
-     "tag": 1.0599,
-     "parts": {
-      "combo": 0.6739,
-      "dps": 1.2319
-     }
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.6205,
-     "tag": 1.1578,
-     "parts": {
-      "combo": 0.4724,
-      "dps": 1.3638
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.6132,
-     "tag": 1.3926,
-     "parts": {
-      "combo": 0.4567,
-      "dps": 1.3155,
-      "ehp": 0.0177
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.7561,
-     "tag": 1.283,
-     "parts": {
-      "combo": 0.7853,
-      "dps": 0.9172,
-      "ehp": 0.091,
-      "mobility": 0.0336
-     }
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.486,
-     "tag": 1.3626,
-     "parts": {
-      "combo": 0.1889,
-      "dps": 1.6501
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "정수 약탈자",
-    "삼위일체",
-    "불경한 히드라",
-    "굶주린 히드라",
-    "거대한 히드라"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "윤 탈 야생화살",
-    "도미닉 경의 인사",
-    "불경한 히드라",
-    "구인수의 격노검"
-   ]
-  },
-  "aug:Yasuo:ARAM_DoubleTap": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 10.5563,
-     "tag": 0.3097,
-     "parts": {
-      "combo": 0.1242,
-      "dps": 3.5132,
-      "ehp": 0.0124
-     },
-     "link": true
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 5.6739,
-     "tag": 0.3643,
-     "parts": {
-      "combo": 0.2893,
-      "dps": 1.7673,
-      "ehp": 0.1639
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "무한의 대검",
-     "score": 4.3925,
-     "tag": 0.342,
-     "parts": {
-      "combo": 0.2328,
-      "dps": 1.3785
-     },
-     "link": true
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 4.3518,
-     "tag": 0.2926,
-     "parts": {
-      "combo": 0.4165,
-      "dps": 1.3154
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 4.1959,
-     "tag": 0.3832,
-     "parts": {
-      "combo": 0.3907,
-      "dps": 1.2553,
-      "ehp": 0.0152
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "고속 연사포",
-     "score": 4.1776,
-     "tag": 1.3623,
-     "parts": {
-      "dps": 1.2361,
-      "mobility": 0.0363
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "거대한 히드라",
-    "무한의 대검",
-    "불경한 히드라",
-    "윤 탈 야생화살",
-    "굶주린 히드라"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "윤 탈 야생화살",
-    "불경한 히드라",
-    "경계",
-    "구인수의 격노검"
-   ]
-  },
-  "tiers:Yasuo": {
-   "tiers": {
-    "0": [
-     "GiftoftheDrowned:S",
-     "ARAM_Deft:S",
-     "FlowOfSpirit:S",
-     "ARAM_BluntForce:S",
-     "ARAM_Zealot:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "ARAM_Vulnerability:S",
-     "TakeemDownDownDown:S",
-     "CriticalRhythm:S",
-     "TheBoomAndTheBass:S"
-    ],
-    "2": [
-     "ARAM_DoubleTap:S",
-     "ARAM_DrawYourSword:S",
-     "ARAM_ClownCollege:S",
-     "GlassCannon:S",
-     "Upgrade_SwordOfBlossom:S"
-    ]
-   }
-  },
-  "aug:Vayne:ARAM_Deft": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 4.081,
-     "tag": 2.49,
-     "parts": {
-      "combo": 0.1043,
-      "dps": 0.9993,
-      "ehp": 0.0155
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.6245,
-     "tag": 2.673,
-     "parts": {
-      "combo": 1.0412,
-      "dps": 0.3618,
-      "ehp": 0.1259,
-      "mobility": 0.0395
-     }
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.1507,
-     "tag": 3.073,
-     "parts": {
-      "combo": 0.1173,
-      "dps": 0.595,
-      "mobility": 0.0347
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.1015,
-     "tag": 2.931,
-     "parts": {
-      "combo": 0.1303,
-      "dps": 0.5941
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.1659,
-     "tag": 2.8345,
-     "parts": {
-      "combo": 0.7817,
-      "dps": 0.3168
-     }
-    },
-    {
-     "name": "구인수의 격노검",
-     "score": 2.8697,
-     "tag": 1.81,
-     "parts": {
-      "combo": 0.1019,
-      "dps": 0.6815
-     },
-     "link": true
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "삼위일체",
-    "정수 약탈자",
-    "크라켄 학살자",
-    "윤 탈 야생화살",
-    "구인수의 격노검"
-   ],
-   "build": [
-    "광전사의 군화",
-    "윤 탈 야생화살",
-    "무한의 대검",
-    "루난의 허리케인",
-    "도미닉 경의 인사",
-    "몰락한 왕의 검"
-   ]
-  },
-  "aug:Vayne:HeavyIsTheCrown": {
-   "top": [
-    {
-     "name": "삼위일체",
-     "score": 3.8413,
-     "tag": 1.6291,
-     "parts": {
-      "combo": 1.0694,
-      "dps": 0.4624,
-      "ehp": 0.1259,
-      "mobility": 0.0336
-     }
-    },
-    {
-     "name": "몰락한 왕의 검",
-     "score": 3.5582,
-     "tag": 1.5543,
-     "parts": {
-      "combo": 0.1355,
-      "dps": 1.0822,
-      "ehp": 0.0176
-     },
-     "link": true
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.1131,
-     "tag": 2.0231,
-     "parts": {
-      "combo": 0.1694,
-      "dps": 0.801
-     },
-     "link": true
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.0946,
-     "tag": 1.5249,
-     "parts": {
-      "combo": 0.8208,
-      "dps": 0.3738
-     }
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 2.8794,
-     "tag": 1.9659,
-     "parts": {
-      "combo": 0.1525,
-      "dps": 0.7269,
-      "mobility": 0.0347
-     },
-     "link": true
-    },
-    {
-     "name": "구인수의 격노검",
-     "score": 2.8213,
-     "tag": 1.3475,
-     "parts": {
-      "combo": 0.1325,
-      "dps": 0.8207
-     },
-     "link": true
-    }
-   ],
-   "raw": [
-    "삼위일체",
-    "몰락한 왕의 검",
-    "윤 탈 야생화살",
-    "정수 약탈자",
-    "크라켄 학살자",
-    "구인수의 격노검"
-   ],
-   "build": [
-    "광전사의 군화",
-    "불경한 히드라",
-    "윤 탈 야생화살",
-    "루난의 허리케인",
-    "무한의 대검",
-    "도미닉 경의 인사"
-   ]
-  },
-  "aug:Vayne:ARAM_DrawYourSword": {
-   "top": [
-    {
-     "name": "삼위일체",
-     "score": 3.934,
-     "tag": 2.4932,
-     "parts": {
-      "combo": 1.0638,
-      "dps": 0.4324,
-      "ehp": 0.1334,
-      "mobility": 0.0455
-     }
-    },
-    {
-     "name": "정수 약탈자",
-     "score": 3.1809,
-     "tag": 2.3241,
-     "parts": {
-      "combo": 0.813,
-      "dps": 0.368,
-      "ehp": 0.0122
-     }
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 2.9821,
-     "tag": 2.7003,
-     "parts": {
-      "combo": 0.5332,
-      "dps": 0.4876,
-      "ehp": 0.0257
-     },
-     "link": true
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 2.9786,
-     "tag": 2.7169,
-     "parts": {
-      "combo": 0.3836,
-      "dps": 0.5882,
-      "ehp": 0.2295
-     },
-     "link": true
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 2.8586,
-     "tag": 2.6339,
-     "parts": {
-      "combo": 0.4034,
-      "dps": 0.5314,
-      "ehp": 0.177
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "몰락한 왕의 검",
-     "score": 2.9781,
-     "tag": 1.9395,
-     "parts": {
-      "combo": 0.1293,
-      "dps": 1.1455,
-      "ehp": 0.0222
-     }
-    }
-   ],
-   "raw": [
-    "삼위일체",
-    "정수 약탈자",
-    "굶주린 히드라",
-    "거대한 히드라",
-    "몰락한 왕의 검",
-    "발걸음 분쇄기"
-   ],
-   "build": [
-    "광전사의 군화",
-    "윤 탈 야생화살",
-    "몰락한 왕의 검",
-    "불경한 히드라",
-    "도미닉 경의 인사",
-    "무한의 대검"
-   ]
-  },
-  "tiers:Vayne": {
-   "tiers": {
-    "0": [
-     "ARAM_Deft:S",
-     "FlowOfSpirit:S",
-     "ForgedByTheMaster:S",
-     "GiftoftheDrowned:S",
-     "ARAM_BluntForce:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "ARAM_Vulnerability:S",
-     "CriticalRhythm:S",
-     "TickleMonster:S",
-     "StillHere:S"
-    ],
-    "2": [
-     "ARAM_DrawYourSword:S",
-     "Upgrade_SwordOfBlossom:S",
-     "ARAM_ClownCollege:S",
-     "ARAM_DoubleTap:S",
-     "ARAM_BladeWaltz:S"
-    ]
-   }
-  },
-  "aug:Nami:ARAM_DiveBomber": {
-   "top": [
-    {
-     "name": "불타는 향로",
-     "score": 1.8321,
-     "tag": 1.678,
-     "parts": {
-      "combo": 0.0297,
-      "dps": 0.3694,
-      "support": 0.4325,
-      "mobility": 0.0353
-     }
-    },
-    {
-     "name": "리치베인",
-     "score": 1.4532,
-     "tag": 2.11,
-     "parts": {
-      "combo": 0.1588,
-      "dps": 0.1382,
-      "support": 0.0523,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "구원",
-     "score": 1.3723,
-     "tag": 1.92,
-     "parts": {
-      "combo": 0.1033,
-      "dps": 0.0402,
-      "support": 0.128
-     }
-    },
-    {
-     "name": "헬리아의 메아리",
-     "score": 1.2867,
-     "tag": 1.875,
-     "parts": {
-      "combo": 0.0231,
-      "dps": 0.0522,
-      "ehp": 0.0814,
-      "support": 0.1905
-     },
-     "tie": "점수 비슷 → 라이엇 추천 우선"
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.3339,
-     "tag": 1.856,
-     "parts": {
-      "combo": 0.161,
-      "dps": 0.0535,
-      "support": 0.0471,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.3134,
-     "tag": 1.96,
-     "parts": {
-      "combo": 0.132,
-      "dps": 0.1907,
-      "support": 0.0523
-     }
-    }
-   ],
-   "raw": [
-    "불타는 향로",
-    "리치베인",
-    "구원",
-    "폭풍 쇄도",
-    "루덴의 메아리",
-    "헬리아의 메아리"
-   ],
-   "build": [
-    "신속의 장화",
-    "불타는 향로",
-    "리안드리의 고통",
-    "지평선의 초점",
-    "균열 생성기",
-    "제국의 명령"
-   ]
-  },
-  "aug:Nami:ChainReaction": {
-   "top": [
-    {
-     "name": "불타는 향로",
-     "score": 1.8321,
-     "tag": 1.678,
-     "parts": {
-      "combo": 0.0281,
-      "dps": 0.3694,
-      "support": 0.4097,
-      "mobility": 0.0353
-     }
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.4746,
-     "tag": 1.856,
-     "parts": {
-      "combo": 0.1988,
-      "dps": 0.0535,
-      "support": 0.0446,
-      "mobility": 0.0529
-     },
-     "link": true
-    },
-    {
-     "name": "리치베인",
-     "score": 1.4532,
-     "tag": 2.11,
-     "parts": {
-      "combo": 0.1505,
-      "dps": 0.1382,
-      "support": 0.0496,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 1.359,
-     "tag": 1.372,
-     "parts": {
-      "combo": 0.2246,
-      "dps": 0.0758,
-      "support": 0.0471
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    },
-    {
-     "name": "구원",
-     "score": 1.3723,
-     "tag": 1.92,
-     "parts": {
-      "combo": 0.0979,
-      "dps": 0.0402,
-      "support": 0.1212
-     }
-    },
-    {
-     "name": "그림자불꽃",
-     "score": 1.2919,
-     "tag": 1.692,
-     "parts": {
-      "combo": 0.155,
-      "dps": 0.0613,
-      "support": 0.0545
-     },
-     "link": true,
-     "tie": "점수 비슷 → 증강 연계 우선"
-    }
-   ],
-   "raw": [
-    "불타는 향로",
-    "폭풍 쇄도",
-    "리치베인",
-    "구원",
-    "공허의 지팡이",
-    "루덴의 메아리"
-   ],
-   "build": [
-    "마법사의 신발",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "그림자불꽃",
-    "리치베인",
-    "라바돈의 죽음모자"
-   ]
-  },
-  "aug:Nami:ARAM_ClownCollege": {
-   "top": [
-    {
-     "name": "리치베인",
-     "score": 1.5936,
-     "tag": 1.6385,
-     "parts": {
-      "combo": 0.1547,
-      "dps": 0.1382,
-      "support": 0.0458,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "리안드리의 고통",
-     "score": 1.5851,
-     "tag": 0.7894,
-     "parts": {
-      "combo": 0.2129,
-      "dps": 0.2415,
-      "ehp": 0.1221,
-      "support": 0.0275
-     }
-    },
-    {
-     "name": "폭풍 쇄도",
-     "score": 1.4874,
-     "tag": 1.456,
-     "parts": {
-      "combo": 0.1551,
-      "dps": 0.0535,
-      "support": 0.0412,
-      "mobility": 0.0529
-     }
-    },
-    {
-     "name": "루덴의 메아리",
-     "score": 1.4605,
-     "tag": 1.586,
-     "parts": {
-      "combo": 0.1312,
-      "dps": 0.1907,
-      "support": 0.0458
-     }
-    },
-    {
-     "name": "라바돈의 죽음모자",
-     "score": 1.3814,
-     "tag": 1.5,
-     "parts": {
-      "combo": 0.1242,
-      "dps": 0.06,
-      "support": 0.0774
-     }
-    },
-    {
-     "name": "공허의 지팡이",
-     "score": 1.3633,
-     "tag": 1.337,
-     "parts": {
-      "combo": 0.1396,
-      "dps": 0.0758,
-      "support": 0.0435
-     }
-    }
-   ],
-   "raw": [
-    "리치베인",
-    "리안드리의 고통",
-    "폭풍 쇄도",
-    "루덴의 메아리",
-    "라바돈의 죽음모자",
-    "공허의 지팡이"
-   ],
-   "build": [
-    "마법사의 신발",
-    "라바돈의 죽음모자",
-    "리치베인",
-    "공허의 지팡이",
-    "폭풍 쇄도",
-    "지평선의 초점"
-   ]
-  },
-  "tiers:Nami": {
-   "tiers": {
-    "0": [
-     "ARAM_DiveBomber:S",
-     "ARAM_SlimeTime:S",
-     "ARAM_Flashbang:S",
-     "ARAM_SonicBoom:S",
-     "ARAM_Firefox:S"
-    ],
-    "1": [
-     "ChainReaction:S",
-     "PinballSnowball:S",
-     "BrassBlast:S",
-     "Salvation:S",
-     "ARAM_Terror:S"
-    ],
-    "2": [
-     "ARAM_ClownCollege:S",
-     "ARAM_BladeWaltz:S",
-     "OminousPact:S",
-     "ARAM_StuckInHereWithMe:S",
-     "ARAM_FeyMagic:S"
-    ]
-   }
-  },
-  "aug:Varus:ForgedByTheMaster": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 5.8659,
-     "tag": 2.141,
-     "parts": {
-      "combo": 0.0588,
-      "dps": 2.7061,
-      "ehp": 0.0167
-     },
-     "link": true
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.4169,
-     "tag": 2.055,
-     "parts": {
-      "combo": 0.0662,
-      "dps": 1.3705,
-      "mobility": 0.0347
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.2336,
-     "tag": 2.374,
-     "parts": {
-      "combo": 0.6681,
-      "dps": 0.6631,
-      "ehp": 0.1196,
-      "mobility": 0.0395
-     },
-     "link": true
-    },
-    {
-     "name": "루난의 허리케인",
-     "score": 3.1595,
-     "tag": 2.095,
-     "parts": {
-      "dps": 1.2768,
-      "mobility": 0.0434
-     },
-     "link": true
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.09,
-     "tag": 2.361,
-     "parts": {
-      "combo": 0.0736,
-      "dps": 1.1182
-     }
-    },
-    {
-     "name": "경계",
-     "score": 3.0885,
-     "tag": 2.0255,
-     "parts": {
-      "combo": 0.1477,
-      "dps": 1.115,
-      "ehp": 0.0931
-     }
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "크라켄 학살자",
-    "삼위일체",
-    "루난의 허리케인",
-    "윤 탈 야생화살",
-    "경계"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "루난의 허리케인",
-    "윤 탈 야생화살",
-    "도미닉 경의 인사",
-    "무한의 대검"
-   ]
-  },
-  "aug:Varus:HeavyIsTheCrown": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 5.384,
-     "tag": 1.4322,
-     "parts": {
-      "combo": 0.0733,
-      "dps": 1.8698,
-      "ehp": 0.0264
-     },
-     "link": true
-    },
-    {
-     "name": "윤 탈 야생화살",
-     "score": 3.9026,
-     "tag": 1.8236,
-     "parts": {
-      "combo": 0.0916,
-      "dps": 1.1976
-     },
-     "link": true
-    },
-    {
-     "name": "크라켄 학살자",
-     "score": 3.6683,
-     "tag": 1.6097,
-     "parts": {
-      "combo": 0.0824,
-      "dps": 1.145,
-      "mobility": 0.0347
-     },
-     "link": true
-    },
-    {
-     "name": "구인수의 격노검",
-     "score": 3.5198,
-     "tag": 1.2359,
-     "parts": {
-      "combo": 0.0835,
-      "dps": 1.1451
-     },
-     "link": true
-    },
-    {
-     "name": "경계",
-     "score": 3.4322,
-     "tag": 1.3905,
-     "parts": {
-      "combo": 0.1599,
-      "dps": 1.0159,
-      "ehp": 0.0931
-     },
-     "link": true
-    },
-    {
-     "name": "무한의 대검",
-     "score": 3.1852,
-     "tag": 1.2888,
-     "parts": {
-      "combo": 0.1374,
-      "dps": 0.9566
-     },
-     "link": true
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "윤 탈 야생화살",
-    "크라켄 학살자",
-    "구인수의 격노검",
-    "경계",
-    "무한의 대검"
-   ],
-   "build": [
-    "광전사의 군화",
-    "불경한 히드라",
-    "윤 탈 야생화살",
-    "루난의 허리케인",
-    "무한의 대검",
-    "도미닉 경의 인사"
-   ]
-  },
-  "aug:Varus:ARAM_DrawYourSword": {
-   "top": [
-    {
-     "name": "몰락한 왕의 검",
-     "score": 4.1624,
-     "tag": 1.8174,
-     "parts": {
-      "combo": 0.0701,
-      "dps": 1.982,
-      "ehp": 0.0303
-     },
-     "link": true
-    },
-    {
-     "name": "거대한 히드라",
-     "score": 3.445,
-     "tag": 2.6445,
-     "parts": {
-      "combo": 0.1677,
-      "dps": 1.1395,
-      "ehp": 0.2182
-     },
-     "link": true
-    },
-    {
-     "name": "굶주린 히드라",
-     "score": 3.1832,
-     "tag": 2.5596,
-     "parts": {
-      "combo": 0.2449,
-      "dps": 0.9732,
-      "ehp": 0.0347
-     },
-     "link": true
-    },
-    {
-     "name": "불경한 히드라",
-     "score": 3.0563,
-     "tag": 2.0996,
-     "parts": {
-      "combo": 0.2502,
-      "dps": 1.0096,
-      "ehp": 0.0133
-     },
-     "link": true
-    },
-    {
-     "name": "발걸음 분쇄기",
-     "score": 3.0538,
-     "tag": 2.5604,
-     "parts": {
-      "combo": 0.1831,
-      "dps": 0.9214,
-      "ehp": 0.17
-     },
-     "link": true
-    },
-    {
-     "name": "삼위일체",
-     "score": 3.0148,
-     "tag": 2.3885,
-     "parts": {
-      "combo": 0.4705,
-      "dps": 0.5742,
-      "ehp": 0.129,
-      "mobility": 0.0455
-     }
-    }
-   ],
-   "raw": [
-    "몰락한 왕의 검",
-    "거대한 히드라",
-    "굶주린 히드라",
-    "불경한 히드라",
-    "발걸음 분쇄기",
-    "삼위일체"
-   ],
-   "build": [
-    "광전사의 군화",
-    "몰락한 왕의 검",
-    "윤 탈 야생화살",
-    "불경한 히드라",
-    "도미닉 경의 인사",
-    "구인수의 격노검"
-   ]
-  },
-  "tiers:Varus": {
-   "tiers": {
-    "0": [
-     "ForgedByTheMaster:S",
-     "ARAM_Deft:S",
-     "FlowOfSpirit:S",
-     "ARAM_BluntForce:S",
-     "GiftoftheDrowned:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "ARAM_Vulnerability:S",
-     "CriticalRhythm:S",
-     "StillHere:S",
-     "BurstingTeeth:S"
-    ],
-    "2": [
-     "ARAM_DrawYourSword:S",
-     "ARAM_DoubleTap:S",
-     "Upgrade_SwordOfBlossom:S",
-     "ARAM_GiantSlayer:S",
-     "GlassCannon:S"
-    ]
+   "input": {
+    "fixed": true
    }
   },
   "aug:Caitlyn:ForgedByTheMaster": {
@@ -17834,7 +14474,10 @@
     "도미닉 경의 인사",
     "윤 탈 야생화살",
     "무한의 대검"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Caitlyn:HeavyIsTheCrown": {
    "top": [
@@ -17918,7 +14561,10 @@
     "윤 탈 야생화살",
     "도미닉 경의 인사",
     "불경한 히드라"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Caitlyn:ARAM_DrawYourSword": {
    "top": [
@@ -18006,31 +14652,782 @@
     "윤 탈 야생화살",
     "불경한 히드라",
     "무한의 대검"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
-  "tiers:Caitlyn": {
-   "tiers": {
-    "0": [
-     "ForgedByTheMaster:S",
-     "GiftoftheDrowned:S",
-     "ARAM_Deft:S",
-     "FlowOfSpirit:S",
-     "ARAM_BluntForce:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "ARAM_Vulnerability:S",
-     "CriticalRhythm:S",
-     "StillHere:S",
-     "BurstingTeeth:S"
-    ],
-    "2": [
-     "ARAM_DrawYourSword:S",
-     "Upgrade_SwordOfBlossom:S",
-     "ARAM_DoubleTap:S",
-     "ARAM_GiantSlayer:S",
-     "GlassCannon:S"
-    ]
+  "aug:Darius:EscapePlan": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.2811,
+     "tag": 2.0135,
+     "parts": {
+      "combo": 0.1385,
+      "dps": 0.3303,
+      "ehp": 0.1254,
+      "support": 0.8692,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 1.9837,
+     "tag": 1.9225,
+     "parts": {
+      "ehp": 0.4781
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 1.8637,
+     "tag": 1.8598,
+     "parts": {
+      "ehp": 0.4407
+     },
+     "link": true
+    },
+    {
+     "name": "대자연의 힘",
+     "score": 1.8151,
+     "tag": 1.8385,
+     "parts": {
+      "ehp": 0.4238,
+      "mobility": 0.0716
+     },
+     "link": true
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 1.793,
+     "tag": 2.0963,
+     "parts": {
+      "ehp": 0.3757
+     },
+     "link": true
+    },
+    {
+     "name": "정령의 형상",
+     "score": 1.7815,
+     "tag": 1.9365,
+     "parts": {
+      "dps": 0.0283,
+      "ehp": 0.3938
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "케이닉 루컨",
+    "해신 작쇼",
+    "대자연의 힘",
+    "워모그의 갑옷",
+    "정령의 형상"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "대자연의 힘"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Darius:DarkWind": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.1452,
+     "tag": 2.2055,
+     "parts": {
+      "combo": 0.1212,
+      "dps": 0.3232,
+      "ehp": 0.1349,
+      "support": 0.8692,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "삼위일체",
+     "score": 1.5847,
+     "tag": 1.9107,
+     "parts": {
+      "combo": 0.3118,
+      "dps": 0.5381,
+      "ehp": 0.1123,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "지크의 융합",
+     "score": 1.5658,
+     "tag": 2.0155,
+     "parts": {
+      "combo": 0.0533,
+      "dps": 0.0528,
+      "ehp": 0.2415,
+      "control": 1
+     }
+    },
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 1.4477,
+     "tag": 2.0911,
+     "parts": {
+      "combo": 0.1229,
+      "dps": 0.1777,
+      "ehp": 0.2415
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "원형질 안전벨트",
+     "score": 1.5039,
+     "tag": 2.3573,
+     "parts": {
+      "combo": 0.0041,
+      "dps": 0.0684,
+      "ehp": 0.3617
+     }
+    },
+    {
+     "name": "쇼진의 창",
+     "score": 1.4607,
+     "tag": 2.2499,
+     "parts": {
+      "combo": 0.1612,
+      "dps": 0.2638,
+      "ehp": 0.1517
+     }
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "삼위일체",
+    "지크의 융합",
+    "원형질 안전벨트",
+    "쇼진의 창",
+    "거대한 히드라"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "대자연의 힘"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Darius:FinalForm": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.1882,
+     "tag": 1.7735,
+     "parts": {
+      "combo": 0.1385,
+      "dps": 0.3303,
+      "ehp": 0.1254,
+      "support": 0.8692,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 1.7224,
+     "tag": 1.6825,
+     "parts": {
+      "ehp": 0.4904
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 1.6025,
+     "tag": 1.6486,
+     "parts": {
+      "ehp": 0.4407
+     },
+     "link": true
+    },
+    {
+     "name": "대자연의 힘",
+     "score": 1.5493,
+     "tag": 1.5985,
+     "parts": {
+      "ehp": 0.4238,
+      "mobility": 0.0716
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "란두인의 예언",
+     "score": 1.5273,
+     "tag": 1.7326,
+     "parts": {
+      "ehp": 0.3899
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 1.5036,
+     "tag": 1.7363,
+     "parts": {
+      "ehp": 0.3781
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "케이닉 루컨",
+    "해신 작쇼",
+    "지크의 융합",
+    "대자연의 힘",
+    "란두인의 예언"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "대자연의 힘"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Ezreal:ForgedByTheMaster": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 6.355,
+     "tag": 1.883,
+     "parts": {
+      "combo": 0.0939,
+      "dps": 2.6833,
+      "ehp": 0.0145
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.589,
+     "tag": 2.069,
+     "parts": {
+      "combo": 0.1056,
+      "dps": 1.2711,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.5047,
+     "tag": 2.159,
+     "parts": {
+      "dps": 1.3017,
+      "mobility": 0.0428
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.4626,
+     "tag": 2.214,
+     "parts": {
+      "combo": 0.6002,
+      "dps": 0.7473,
+      "ehp": 0.1218,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.4179,
+     "tag": 2.4105,
+     "parts": {
+      "combo": 0.4657,
+      "dps": 0.8125
+     }
+    },
+    {
+     "name": "경계",
+     "score": 3.2274,
+     "tag": 2.0585,
+     "parts": {
+      "combo": 0.1685,
+      "dps": 1.0353,
+      "ehp": 0.0922
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "루난의 허리케인",
+    "삼위일체",
+    "정수 약탈자",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "무한의 대검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Ezreal:HeavyIsTheCrown": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.5541,
+     "tag": 1.3419,
+     "parts": {
+      "combo": 0.1115,
+      "dps": 1.9834,
+      "ehp": 0.0218
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.7254,
+     "tag": 1.8299,
+     "parts": {
+      "combo": 0.1394,
+      "dps": 1.1134
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6079,
+     "tag": 1.6146,
+     "parts": {
+      "combo": 0.1254,
+      "dps": 1.1132,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "경계",
+     "score": 3.3701,
+     "tag": 1.4021,
+     "parts": {
+      "combo": 0.183,
+      "dps": 0.9914,
+      "ehp": 0.0922
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.3599,
+     "tag": 1.2188,
+     "parts": {
+      "combo": 0.2091,
+      "dps": 0.9955
+     },
+     "link": true
+    },
+    {
+     "name": "폭풍갈퀴",
+     "score": 3.1653,
+     "tag": 1.4233,
+     "parts": {
+      "combo": 0.1394,
+      "dps": 0.9457,
+      "mobility": 0.1112
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "크라켄 학살자",
+    "경계",
+    "무한의 대검",
+    "정수 약탈자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "무한의 대검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Ezreal:ARAM_DrawYourSword": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.2895,
+     "tag": 1.7271,
+     "parts": {
+      "combo": 0.1089,
+      "dps": 1.9881,
+      "ehp": 0.0259
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.4971,
+     "tag": 2.5083,
+     "parts": {
+      "combo": 0.1829,
+      "dps": 1.1496,
+      "ehp": 0.2216
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.3511,
+     "tag": 2.5092,
+     "parts": {
+      "combo": 0.2817,
+      "dps": 0.9975,
+      "ehp": 0.0303
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.1717,
+     "tag": 2.0464,
+     "parts": {
+      "combo": 0.2535,
+      "dps": 1.0472,
+      "ehp": 0.0122
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0352,
+     "tag": 2.3917,
+     "parts": {
+      "combo": 0.1998,
+      "dps": 0.8972,
+      "ehp": 0.1714
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.0339,
+     "tag": 2.3325,
+     "parts": {
+      "combo": 0.4304,
+      "dps": 0.6036,
+      "ehp": 0.1294,
+      "mobility": 0.0462
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "굶주린 히드라",
+    "불경한 히드라",
+    "발걸음 분쇄기",
+    "삼위일체"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Garen:EscapePlan": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.5448,
+     "tag": 1.954,
+     "parts": {
+      "combo": 0.0867,
+      "dps": 0.4618,
+      "ehp": 0.1473,
+      "support": 1.0595,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 2.0645,
+     "tag": 1.9536,
+     "parts": {
+      "ehp": 0.4852
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 2.0148,
+     "tag": 2.1487,
+     "parts": {
+      "ehp": 0.4369
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 2.0756,
+     "tag": 2.01,
+     "parts": {
+      "ehp": 0.4809
+     }
+    },
+    {
+     "name": "대자연의 힘",
+     "score": 1.9141,
+     "tag": 1.954,
+     "parts": {
+      "ehp": 0.4263,
+      "mobility": 0.0716
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정령의 형상",
+     "score": 1.8785,
+     "tag": 1.9435,
+     "parts": {
+      "dps": 0.0136,
+      "ehp": 0.4152
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "케이닉 루컨",
+    "해신 작쇼",
+    "워모그의 갑옷",
+    "원형질 안전벨트",
+    "거대한 히드라"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "워모그의 갑옷",
+    "케이닉 루컨",
+    "대자연의 힘"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Garen:ARAM_TankEngine": {
+   "top": [
+    {
+     "name": "케이닉 루컨",
+     "score": 2.3875,
+     "tag": 2.01,
+     "parts": {
+      "ehp": 0.5529
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 2.1771,
+     "tag": 2.5077,
+     "parts": {
+      "combo": 0.148,
+      "dps": 1.3124,
+      "ehp": 0.2257
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 2.1758,
+     "tag": 2.1487,
+     "parts": {
+      "ehp": 0.4596
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 2.1813,
+     "tag": 1.9536,
+     "parts": {
+      "ehp": 0.4888
+     }
+    },
+    {
+     "name": "원형질 안전벨트",
+     "score": 2.1427,
+     "tag": 2.2747,
+     "parts": {
+      "dps": 0.0272,
+      "ehp": 0.4276
+     }
+    },
+    {
+     "name": "강철심장",
+     "score": 1.9382,
+     "tag": 2.1928,
+     "parts": {
+      "combo": 0.1096,
+      "ehp": 0.3385
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "케이닉 루컨",
+    "해신 작쇼",
+    "거대한 히드라",
+    "워모그의 갑옷",
+    "원형질 안전벨트",
+    "대자연의 힘"
+   ],
+   "build": [
+    "판금 장화",
+    "스테락의 도전",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "정령의 형상"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Garen:ARAM_DrawYourSword": {
+   "top": [
+    {
+     "name": "거대한 히드라",
+     "score": 2.8416,
+     "tag": 3.2157,
+     "parts": {
+      "combo": 0.1522,
+      "dps": 1.1289,
+      "ehp": 0.2268
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 2.6937,
+     "tag": 2.4048,
+     "parts": {
+      "combo": 0.53,
+      "dps": 0.6052,
+      "ehp": 0.1317,
+      "mobility": 0.0387
+     }
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 2.5356,
+     "tag": 2.9011,
+     "parts": {
+      "combo": 0.1817,
+      "dps": 0.9315,
+      "ehp": 0.1748
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.3185,
+     "tag": 2.6058,
+     "parts": {
+      "combo": 0.2332,
+      "dps": 0.9597,
+      "ehp": 0.0254
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.4035,
+     "tag": 1.7594,
+     "parts": {
+      "combo": 0.0551,
+      "dps": 1.9156,
+      "ehp": 0.0227
+     }
+    },
+    {
+     "name": "지배자의 피갑옷",
+     "score": 2.1217,
+     "tag": 3.0096,
+     "parts": {
+      "combo": 0.1031,
+      "dps": 0.489,
+      "ehp": 0.213
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "거대한 히드라",
+    "삼위일체",
+    "발걸음 분쇄기",
+    "몰락한 왕의 검",
+    "굶주린 히드라",
+    "선체파괴자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "발걸음 분쇄기",
+    "구인수의 격노검",
+    "지배자의 피갑옷",
+    "스테락의 도전",
+    "경계"
+   ],
+   "input": {
+    "fixed": true
    }
   },
   "aug:Jhin:GiftoftheDrowned": {
@@ -18111,7 +15508,10 @@
     "정수 약탈자",
     "루난의 허리케인",
     "무한의 대검"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Jhin:HeavyIsTheCrown": {
    "top": [
@@ -18194,7 +15594,10 @@
     "무한의 대검",
     "루난의 허리케인",
     "그림자 검"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Jhin:BigShot": {
    "top": [
@@ -18276,31 +15679,273 @@
     "루난의 허리케인",
     "윤 탈 야생화살",
     "불경한 히드라"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
-  "tiers:Jhin": {
-   "tiers": {
-    "0": [
-     "GiftoftheDrowned:S",
-     "ARAM_BluntForce:S",
-     "ForgedByTheMaster:S",
-     "ARAM_escAPADe:S",
-     "TrustyWeapon:S"
-    ],
-    "1": [
-     "HeavyIsTheCrown:S",
-     "CrimsonCobalt:S",
-     "BurstingTeeth:S",
-     "TakeemDownDownDown:S",
-     "BEES:S"
-    ],
-    "2": [
-     "BigShot:S",
-     "ARAM_DrawYourSword:S",
-     "ARAM_GiantSlayer:S",
-     "GlassCannon:S",
-     "ARAM_ClownCollege:S"
-    ]
+  "aug:Jinx:ForgedByTheMaster": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 6.9232,
+     "tag": 2.374,
+     "parts": {
+      "combo": 0.0878,
+      "dps": 2.5779,
+      "ehp": 0.0156
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.8895,
+     "tag": 2.624,
+     "parts": {
+      "combo": 0.0987,
+      "dps": 1.1937,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.4971,
+     "tag": 2.159,
+     "parts": {
+      "combo": 0.6465,
+      "dps": 0.8041,
+      "ehp": 0.1191,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.4872,
+     "tag": 2.694,
+     "parts": {
+      "dps": 1.0565,
+      "mobility": 0.0428
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.4871,
+     "tag": 2.047,
+     "parts": {
+      "combo": 0.4966,
+      "dps": 0.909
+     }
+    },
+    {
+     "name": "경계",
+     "score": 3.3086,
+     "tag": 2.139,
+     "parts": {
+      "combo": 0.1846,
+      "dps": 0.9742,
+      "ehp": 0.0917
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "삼위일체",
+    "루난의 허리케인",
+    "정수 약탈자",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "무한의 대검",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Jinx:HeavyIsTheCrown": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.7422,
+     "tag": 1.5137,
+     "parts": {
+      "combo": 0.1084,
+      "dps": 1.9448,
+      "ehp": 0.0236
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6541,
+     "tag": 1.8088,
+     "parts": {
+      "combo": 0.1219,
+      "dps": 1.0632,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.6082,
+     "tag": 1.3325,
+     "parts": {
+      "combo": 0.2032,
+      "dps": 1.0594
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.5766,
+     "tag": 1.9055,
+     "parts": {
+      "combo": 0.1355,
+      "dps": 1.008
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.4759,
+     "tag": 1.4115,
+     "parts": {
+      "combo": 0.293,
+      "dps": 0.9253,
+      "ehp": 0.0305
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.4106,
+     "tag": 1.1061,
+     "parts": {
+      "combo": 0.2827,
+      "dps": 0.9566
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "무한의 대검",
+    "윤 탈 야생화살",
+    "정수 약탈자",
+    "굶주린 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "무한의 대검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Jinx:ARAM_DrawYourSword": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.4382,
+     "tag": 1.8989,
+     "parts": {
+      "combo": 0.1029,
+      "dps": 1.9251,
+      "ehp": 0.0271
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.7047,
+     "tag": 2.555,
+     "parts": {
+      "combo": 0.1973,
+      "dps": 1.1944,
+      "ehp": 0.2179
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.4639,
+     "tag": 2.4483,
+     "parts": {
+      "combo": 0.2888,
+      "dps": 1.0427,
+      "ehp": 0.0339
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.4288,
+     "tag": 1.9844,
+     "parts": {
+      "combo": 0.329,
+      "dps": 1.0873,
+      "ehp": 0.014
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0559,
+     "tag": 2.5636,
+     "parts": {
+      "combo": 0.2071,
+      "dps": 0.8364,
+      "ehp": 0.1682
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.0674,
+     "tag": 2.0485,
+     "parts": {
+      "combo": 0.3808,
+      "dps": 0.8112,
+      "ehp": 0.0159
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "굶주린 히드라",
+    "불경한 히드라",
+    "삼위일체",
+    "정수 약탈자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "fixed": true
    }
   },
   "aug:Kayle:ForgedByTheMaster": {
@@ -18393,7 +16038,10 @@
     "경계",
     "루난의 허리케인",
     "윤 탈 야생화살"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Kayle:HeavyIsTheCrown": {
    "top": [
@@ -18479,7 +16127,10 @@
     "윤 탈 야생화살",
     "루난의 허리케인",
     "도미닉 경의 인사"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
   },
   "aug:Kayle:ARAM_DoubleTap": {
    "top": [
@@ -18564,7 +16215,6751 @@
     "루난의 허리케인",
     "무한의 대검",
     "경계"
-   ]
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Lux:ARAM_DiveBomber": {
+   "top": [
+    {
+     "name": "불타는 향로",
+     "score": 1.9548,
+     "tag": 1.551,
+     "parts": {
+      "combo": 0.078,
+      "dps": 0.3551,
+      "ehp": 0.0108,
+      "support": 0.4689,
+      "mobility": 0.0347
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.5311,
+     "tag": 2.085,
+     "parts": {
+      "combo": 0.1923,
+      "dps": 0.2084,
+      "ehp": 0.0145,
+      "support": 0.0309
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.536,
+     "tag": 1.818,
+     "parts": {
+      "combo": 0.2328,
+      "dps": 0.0816,
+      "ehp": 0.013,
+      "support": 0.0279,
+      "mobility": 0.0521
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.4198,
+     "tag": 1.521,
+     "parts": {
+      "combo": 0.2336,
+      "dps": 0.1107,
+      "ehp": 0.0138,
+      "support": 0.0294
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.4565,
+     "tag": 1.86,
+     "parts": {
+      "combo": 0.199,
+      "dps": 0.095,
+      "ehp": 0.0159,
+      "support": 0.034
+     }
+    },
+    {
+     "name": "리치베인",
+     "score": 1.4322,
+     "tag": 2.055,
+     "parts": {
+      "combo": 0.1655,
+      "dps": 0.121,
+      "ehp": 0.0145,
+      "support": 0.0309,
+      "mobility": 0.0521
+     }
+    }
+   ],
+   "raw": [
+    "불타는 향로",
+    "폭풍 쇄도",
+    "루덴의 메아리",
+    "그림자불꽃",
+    "리치베인",
+    "구원"
+   ],
+   "build": [
+    "마법사의 신발",
+    "루덴의 메아리",
+    "리안드리의 고통",
+    "공허의 지팡이",
+    "라바돈의 죽음모자",
+    "지평선의 초점"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Lux:BrassBlast": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.181,
+     "tag": 1.3891,
+     "parts": {
+      "combo": 0.396,
+      "dps": 0.1107,
+      "ehp": 0.0138,
+      "support": 0.0365
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 2.0207,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.3333,
+      "dps": 0.1024,
+      "ehp": 0.0245,
+      "support": 0.0649
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.0539,
+     "tag": 1.4427,
+     "parts": {
+      "combo": 0.3604,
+      "dps": 0.0816,
+      "ehp": 0.013,
+      "support": 0.0346,
+      "mobility": 0.0521
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 2.0136,
+     "tag": 1.6446,
+     "parts": {
+      "combo": 0.3276,
+      "dps": 0.095,
+      "ehp": 0.0159,
+      "support": 0.0422
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.8561,
+     "tag": 1.6297,
+     "parts": {
+      "combo": 0.28,
+      "dps": 0.2084,
+      "ehp": 0.0145,
+      "support": 0.0384
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.827,
+     "tag": 0.8287,
+     "parts": {
+      "combo": 0.3506,
+      "dps": 0.2484,
+      "ehp": 0.1173,
+      "support": 0.023
+     }
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "라바돈의 죽음모자",
+    "그림자불꽃",
+    "루덴의 메아리",
+    "리안드리의 고통"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "폭풍 쇄도",
+    "지평선의 초점"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Lux:ARAM_BladeWaltz": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.3406,
+     "tag": 1.3891,
+     "parts": {
+      "combo": 0.3332,
+      "dps": 0.1107,
+      "ehp": 0.0138,
+      "support": 0.0278
+     },
+     "link": true
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 2.0553,
+     "tag": 1.6446,
+     "parts": {
+      "combo": 0.2581,
+      "dps": 0.095,
+      "ehp": 0.0159,
+      "support": 0.0322
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.1099,
+     "tag": 1.4427,
+     "parts": {
+      "combo": 0.2859,
+      "dps": 0.0816,
+      "ehp": 0.013,
+      "support": 0.0264,
+      "mobility": 0.0521
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.9107,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.233,
+      "dps": 0.1024,
+      "ehp": 0.0245,
+      "support": 0.0495
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.8411,
+     "tag": 0.8287,
+     "parts": {
+      "combo": 0.2703,
+      "dps": 0.2484,
+      "ehp": 0.1173,
+      "support": 0.0176
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.791,
+     "tag": 1.6297,
+     "parts": {
+      "combo": 0.201,
+      "dps": 0.2084,
+      "ehp": 0.0145,
+      "support": 0.0293
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "무덤꽃",
+    "리안드리의 고통"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "지평선의 초점"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Malphite:ARAM_DiveBomber": {
+   "top": [
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 2.2721,
+     "tag": 3.385,
+     "parts": {
+      "combo": 0.1903,
+      "dps": 0.1614,
+      "ehp": 0.2409
+     }
+    },
+    {
+     "name": "지크의 융합",
+     "score": 2.2108,
+     "tag": 3.343,
+     "parts": {
+      "combo": 0.0785,
+      "dps": 0.0492,
+      "ehp": 0.2409,
+      "control": 0.4545
+     }
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 2.1697,
+     "tag": 3.225,
+     "parts": {
+      "ehp": 0.5521
+     }
+    },
+    {
+     "name": "란두인의 예언",
+     "score": 2.1341,
+     "tag": 3.585,
+     "parts": {
+      "combo": 0.0226,
+      "dps": 0.0139,
+      "ehp": 0.4005
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 2.1255,
+     "tag": 3.39,
+     "parts": {
+      "combo": 0.0176,
+      "dps": 0.0108,
+      "ehp": 0.4526
+     }
+    },
+    {
+     "name": "망자의 갑옷",
+     "score": 2.0363,
+     "tag": 3.468,
+     "parts": {
+      "combo": 0.0802,
+      "dps": 0.0102,
+      "ehp": 0.2739,
+      "mobility": 0.0353
+     }
+    }
+   ],
+   "raw": [
+    "얼어붙은 건틀릿",
+    "지크의 융합",
+    "케이닉 루컨",
+    "란두인의 예언",
+    "해신 작쇼",
+    "망자의 갑옷"
+   ],
+   "build": [
+    "마법사의 신발",
+    "리안드리의 고통",
+    "존야의 모래시계",
+    "균열 생성기",
+    "밴시의 장막",
+    "공허의 지팡이"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Malphite:Salvation": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.854,
+     "tag": 1.509,
+     "parts": {
+      "combo": 0.4306,
+      "dps": 0.1784,
+      "ehp": 0.0309,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.6436,
+     "tag": 1.2222,
+     "parts": {
+      "combo": 0.4079,
+      "dps": 0.081,
+      "ehp": 0.0293
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.6944,
+     "tag": 1.0913,
+     "parts": {
+      "combo": 0.409,
+      "dps": 0.2292,
+      "ehp": 0.1034
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.5831,
+     "tag": 1.395,
+     "parts": {
+      "combo": 0.3543,
+      "dps": 0.0791,
+      "ehp": 0.0522
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5565,
+     "tag": 1.4577,
+     "parts": {
+      "combo": 0.3411,
+      "dps": 0.0709,
+      "ehp": 0.034
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "존야의 모래시계",
+     "score": 1.5768,
+     "tag": 1.6208,
+     "parts": {
+      "combo": 0.2407,
+      "dps": 0.0584,
+      "ehp": 0.3543
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "리안드리의 고통",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "라바돈의 죽음모자",
+    "존야의 모래시계"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "라바돈의 죽음모자",
+    "리치베인",
+    "그림자불꽃",
+    "폭풍 쇄도"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Malphite:ARAM_BladeWaltz": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.183,
+     "tag": 1.2222,
+     "parts": {
+      "combo": 0.3268,
+      "dps": 0.081
+     },
+     "link": true
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 2.0732,
+     "tag": 1.0913,
+     "parts": {
+      "combo": 0.2881,
+      "dps": 0.2292,
+      "ehp": 0.0989
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "리치베인",
+     "score": 2.1252,
+     "tag": 1.509,
+     "parts": {
+      "combo": 0.2845,
+      "dps": 0.1784,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.0127,
+     "tag": 1.3041,
+     "parts": {
+      "combo": 0.2879,
+      "dps": 0.0608,
+      "mobility": 0.0529
+     },
+     "link": true
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.8883,
+     "tag": 1.4577,
+     "parts": {
+      "combo": 0.2511,
+      "dps": 0.0709
+     },
+     "link": true
+    },
+    {
+     "name": "무덤꽃",
+     "score": 1.7557,
+     "tag": 1.1577,
+     "parts": {
+      "combo": 0.2401,
+      "dps": 0.1105,
+      "ehp": 0.0345
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "리치베인",
+    "리안드리의 고통",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "무덤꽃"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Nami:ARAM_DiveBomber": {
+   "top": [
+    {
+     "name": "불타는 향로",
+     "score": 1.8321,
+     "tag": 1.678,
+     "parts": {
+      "combo": 0.0297,
+      "dps": 0.3694,
+      "support": 0.4325,
+      "mobility": 0.0353
+     }
+    },
+    {
+     "name": "리치베인",
+     "score": 1.4532,
+     "tag": 2.11,
+     "parts": {
+      "combo": 0.1588,
+      "dps": 0.1382,
+      "support": 0.0523,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "구원",
+     "score": 1.3723,
+     "tag": 1.92,
+     "parts": {
+      "combo": 0.1033,
+      "dps": 0.0402,
+      "support": 0.128
+     }
+    },
+    {
+     "name": "헬리아의 메아리",
+     "score": 1.2867,
+     "tag": 1.875,
+     "parts": {
+      "combo": 0.0231,
+      "dps": 0.0522,
+      "ehp": 0.0814,
+      "support": 0.1905
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.3339,
+     "tag": 1.856,
+     "parts": {
+      "combo": 0.161,
+      "dps": 0.0535,
+      "support": 0.0471,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.3134,
+     "tag": 1.96,
+     "parts": {
+      "combo": 0.132,
+      "dps": 0.1907,
+      "support": 0.0523
+     }
+    }
+   ],
+   "raw": [
+    "불타는 향로",
+    "리치베인",
+    "구원",
+    "폭풍 쇄도",
+    "루덴의 메아리",
+    "헬리아의 메아리"
+   ],
+   "build": [
+    "신속의 장화",
+    "불타는 향로",
+    "리안드리의 고통",
+    "지평선의 초점",
+    "균열 생성기",
+    "제국의 명령"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Nami:ChainReaction": {
+   "top": [
+    {
+     "name": "불타는 향로",
+     "score": 1.8321,
+     "tag": 1.678,
+     "parts": {
+      "combo": 0.0281,
+      "dps": 0.3694,
+      "support": 0.4097,
+      "mobility": 0.0353
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.4746,
+     "tag": 1.856,
+     "parts": {
+      "combo": 0.1988,
+      "dps": 0.0535,
+      "support": 0.0446,
+      "mobility": 0.0529
+     },
+     "link": true
+    },
+    {
+     "name": "리치베인",
+     "score": 1.4532,
+     "tag": 2.11,
+     "parts": {
+      "combo": 0.1505,
+      "dps": 0.1382,
+      "support": 0.0496,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.359,
+     "tag": 1.372,
+     "parts": {
+      "combo": 0.2246,
+      "dps": 0.0758,
+      "support": 0.0471
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "구원",
+     "score": 1.3723,
+     "tag": 1.92,
+     "parts": {
+      "combo": 0.0979,
+      "dps": 0.0402,
+      "support": 0.1212
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.2919,
+     "tag": 1.692,
+     "parts": {
+      "combo": 0.155,
+      "dps": 0.0613,
+      "support": 0.0545
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "불타는 향로",
+    "폭풍 쇄도",
+    "리치베인",
+    "구원",
+    "공허의 지팡이",
+    "루덴의 메아리"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Nami:ARAM_ClownCollege": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.5936,
+     "tag": 1.6385,
+     "parts": {
+      "combo": 0.1547,
+      "dps": 0.1382,
+      "support": 0.0458,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.5851,
+     "tag": 0.7894,
+     "parts": {
+      "combo": 0.2129,
+      "dps": 0.2415,
+      "ehp": 0.1221,
+      "support": 0.0275
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.4874,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.1551,
+      "dps": 0.0535,
+      "support": 0.0412,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.4605,
+     "tag": 1.586,
+     "parts": {
+      "combo": 0.1312,
+      "dps": 0.1907,
+      "support": 0.0458
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.3814,
+     "tag": 1.5,
+     "parts": {
+      "combo": 0.1242,
+      "dps": 0.06,
+      "support": 0.0774
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.3633,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.1396,
+      "dps": 0.0758,
+      "support": 0.0435
+     }
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "리안드리의 고통",
+    "폭풍 쇄도",
+    "루덴의 메아리",
+    "라바돈의 죽음모자",
+    "공허의 지팡이"
+   ],
+   "build": [
+    "마법사의 신발",
+    "라바돈의 죽음모자",
+    "리치베인",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "지평선의 초점"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Sona:ARAM_SlimeTime": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.79,
+     "tag": 1.7015,
+     "parts": {
+      "combo": 0.2971,
+      "dps": 0.173,
+      "ehp": 0.0167,
+      "support": 0.0262,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.6976,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.3096,
+      "dps": 0.2028,
+      "ehp": 0.0159,
+      "support": 0.0249
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.6768,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.2986,
+      "dps": 0.1413,
+      "ehp": 0.015,
+      "support": 0.0236,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.568,
+     "tag": 0.7763,
+     "parts": {
+      "combo": 0.3348,
+      "dps": 0.2222,
+      "ehp": 0.1215,
+      "support": 0.0157
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5345,
+     "tag": 1.5858,
+     "parts": {
+      "combo": 0.2367,
+      "dps": 0.1612,
+      "ehp": 0.0184,
+      "support": 0.0288
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.5069,
+     "tag": 1.6175,
+     "parts": {
+      "combo": 0.2198,
+      "dps": 0.1931,
+      "ehp": 0.0167,
+      "support": 0.0262
+     }
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "리안드리의 고통",
+    "그림자불꽃",
+    "루덴의 메아리"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "리치베인",
+    "폭풍 쇄도"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Sona:BrassBlast": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.7821,
+     "tag": 1.7015,
+     "parts": {
+      "combo": 0.2645,
+      "dps": 0.1516,
+      "ehp": 0.0167,
+      "support": 0.0226,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.7495,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.3028,
+      "dps": 0.0754,
+      "ehp": 0.0159,
+      "support": 0.0215
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.7004,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.2794,
+      "dps": 0.0506,
+      "ehp": 0.015,
+      "support": 0.0203,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.5774,
+     "tag": 0.7763,
+     "parts": {
+      "combo": 0.3001,
+      "dps": 0.2394,
+      "ehp": 0.1215,
+      "support": 0.0136
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5564,
+     "tag": 1.5858,
+     "parts": {
+      "combo": 0.2279,
+      "dps": 0.0569,
+      "ehp": 0.0184,
+      "support": 0.0249
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.499,
+     "tag": 1.6175,
+     "parts": {
+      "combo": 0.1979,
+      "dps": 0.1816,
+      "ehp": 0.0167,
+      "support": 0.0226
+     }
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "리안드리의 고통",
+    "그림자불꽃",
+    "루덴의 메아리"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자",
+    "폭풍 쇄도"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Sona:ARAM_BladeWaltz": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 1.9069,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.2619,
+      "dps": 0.0754,
+      "ehp": 0.0159,
+      "support": 0.0164
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "리치베인",
+     "score": 1.7179,
+     "tag": 1.7015,
+     "parts": {
+      "combo": 0.1889,
+      "dps": 0.1516,
+      "ehp": 0.0167,
+      "support": 0.0172,
+      "mobility": 0.0513
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.7557,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.2238,
+      "dps": 0.0506,
+      "ehp": 0.015,
+      "support": 0.0155,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5976,
+     "tag": 1.5858,
+     "parts": {
+      "combo": 0.1818,
+      "dps": 0.0569,
+      "ehp": 0.0184,
+      "support": 0.0189
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.5913,
+     "tag": 0.7763,
+     "parts": {
+      "combo": 0.2314,
+      "dps": 0.2394,
+      "ehp": 0.1215,
+      "support": 0.0103
+     }
+    },
+    {
+     "name": "무덤꽃",
+     "score": 1.5343,
+     "tag": 1.2865,
+     "parts": {
+      "combo": 0.1906,
+      "dps": 0.0989,
+      "ehp": 0.0553,
+      "support": 0.0129
+     }
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "리치베인",
+    "그림자불꽃",
+    "리안드리의 고통",
+    "무덤꽃"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Varus:ForgedByTheMaster": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.8659,
+     "tag": 2.141,
+     "parts": {
+      "combo": 0.0588,
+      "dps": 2.7061,
+      "ehp": 0.0167
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.4169,
+     "tag": 2.055,
+     "parts": {
+      "combo": 0.0662,
+      "dps": 1.3705,
+      "mobility": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.2336,
+     "tag": 2.374,
+     "parts": {
+      "combo": 0.6681,
+      "dps": 0.6631,
+      "ehp": 0.1196,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.1595,
+     "tag": 2.095,
+     "parts": {
+      "dps": 1.2768,
+      "mobility": 0.0434
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.09,
+     "tag": 2.361,
+     "parts": {
+      "combo": 0.0736,
+      "dps": 1.1182
+     }
+    },
+    {
+     "name": "경계",
+     "score": 3.0885,
+     "tag": 2.0255,
+     "parts": {
+      "combo": 0.1477,
+      "dps": 1.115,
+      "ehp": 0.0931
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "삼위일체",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "무한의 대검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Varus:HeavyIsTheCrown": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.384,
+     "tag": 1.4322,
+     "parts": {
+      "combo": 0.0733,
+      "dps": 1.8698,
+      "ehp": 0.0264
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.9026,
+     "tag": 1.8236,
+     "parts": {
+      "combo": 0.0916,
+      "dps": 1.1976
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6683,
+     "tag": 1.6097,
+     "parts": {
+      "combo": 0.0824,
+      "dps": 1.145,
+      "mobility": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 3.5198,
+     "tag": 1.2359,
+     "parts": {
+      "combo": 0.0835,
+      "dps": 1.1451
+     },
+     "link": true
+    },
+    {
+     "name": "경계",
+     "score": 3.4322,
+     "tag": 1.3905,
+     "parts": {
+      "combo": 0.1599,
+      "dps": 1.0159,
+      "ehp": 0.0931
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.1852,
+     "tag": 1.2888,
+     "parts": {
+      "combo": 0.1374,
+      "dps": 0.9566
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "크라켄 학살자",
+    "구인수의 격노검",
+    "경계",
+    "무한의 대검"
+   ],
+   "build": [
+    "광전사의 군화",
+    "불경한 히드라",
+    "윤 탈 야생화살",
+    "루난의 허리케인",
+    "무한의 대검",
+    "도미닉 경의 인사"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Varus:ARAM_DrawYourSword": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.1624,
+     "tag": 1.8174,
+     "parts": {
+      "combo": 0.0701,
+      "dps": 1.982,
+      "ehp": 0.0303
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.445,
+     "tag": 2.6445,
+     "parts": {
+      "combo": 0.1677,
+      "dps": 1.1395,
+      "ehp": 0.2182
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.1832,
+     "tag": 2.5596,
+     "parts": {
+      "combo": 0.2449,
+      "dps": 0.9732,
+      "ehp": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.0563,
+     "tag": 2.0996,
+     "parts": {
+      "combo": 0.2502,
+      "dps": 1.0096,
+      "ehp": 0.0133
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0538,
+     "tag": 2.5604,
+     "parts": {
+      "combo": 0.1831,
+      "dps": 0.9214,
+      "ehp": 0.17
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.0148,
+     "tag": 2.3885,
+     "parts": {
+      "combo": 0.4705,
+      "dps": 0.5742,
+      "ehp": 0.129,
+      "mobility": 0.0455
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "굶주린 히드라",
+    "불경한 히드라",
+    "발걸음 분쇄기",
+    "삼위일체"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "구인수의 격노검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Vayne:ARAM_Deft": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.081,
+     "tag": 2.49,
+     "parts": {
+      "combo": 0.1043,
+      "dps": 0.9993,
+      "ehp": 0.0155
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.6245,
+     "tag": 2.673,
+     "parts": {
+      "combo": 1.0412,
+      "dps": 0.3618,
+      "ehp": 0.1259,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.1507,
+     "tag": 3.073,
+     "parts": {
+      "combo": 0.1173,
+      "dps": 0.595,
+      "mobility": 0.0347
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.1015,
+     "tag": 2.931,
+     "parts": {
+      "combo": 0.1303,
+      "dps": 0.5941
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.1659,
+     "tag": 2.8345,
+     "parts": {
+      "combo": 0.7817,
+      "dps": 0.3168
+     }
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 2.8697,
+     "tag": 1.81,
+     "parts": {
+      "combo": 0.1019,
+      "dps": 0.6815
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "삼위일체",
+    "정수 약탈자",
+    "크라켄 학살자",
+    "윤 탈 야생화살",
+    "구인수의 격노검"
+   ],
+   "build": [
+    "광전사의 군화",
+    "윤 탈 야생화살",
+    "무한의 대검",
+    "루난의 허리케인",
+    "도미닉 경의 인사",
+    "몰락한 왕의 검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Vayne:HeavyIsTheCrown": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 3.8413,
+     "tag": 1.6291,
+     "parts": {
+      "combo": 1.0694,
+      "dps": 0.4624,
+      "ehp": 0.1259,
+      "mobility": 0.0336
+     }
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 3.5582,
+     "tag": 1.5543,
+     "parts": {
+      "combo": 0.1355,
+      "dps": 1.0822,
+      "ehp": 0.0176
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.1131,
+     "tag": 2.0231,
+     "parts": {
+      "combo": 0.1694,
+      "dps": 0.801
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.0946,
+     "tag": 1.5249,
+     "parts": {
+      "combo": 0.8208,
+      "dps": 0.3738
+     }
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 2.8794,
+     "tag": 1.9659,
+     "parts": {
+      "combo": 0.1525,
+      "dps": 0.7269,
+      "mobility": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 2.8213,
+     "tag": 1.3475,
+     "parts": {
+      "combo": 0.1325,
+      "dps": 0.8207
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "정수 약탈자",
+    "크라켄 학살자",
+    "구인수의 격노검"
+   ],
+   "build": [
+    "광전사의 군화",
+    "불경한 히드라",
+    "윤 탈 야생화살",
+    "루난의 허리케인",
+    "무한의 대검",
+    "도미닉 경의 인사"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Vayne:ARAM_DrawYourSword": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 3.934,
+     "tag": 2.4932,
+     "parts": {
+      "combo": 1.0638,
+      "dps": 0.4324,
+      "ehp": 0.1334,
+      "mobility": 0.0455
+     }
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.1809,
+     "tag": 2.3241,
+     "parts": {
+      "combo": 0.813,
+      "dps": 0.368,
+      "ehp": 0.0122
+     }
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.9821,
+     "tag": 2.7003,
+     "parts": {
+      "combo": 0.5332,
+      "dps": 0.4876,
+      "ehp": 0.0257
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 2.9786,
+     "tag": 2.7169,
+     "parts": {
+      "combo": 0.3836,
+      "dps": 0.5882,
+      "ehp": 0.2295
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 2.8586,
+     "tag": 2.6339,
+     "parts": {
+      "combo": 0.4034,
+      "dps": 0.5314,
+      "ehp": 0.177
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.9781,
+     "tag": 1.9395,
+     "parts": {
+      "combo": 0.1293,
+      "dps": 1.1455,
+      "ehp": 0.0222
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "정수 약탈자",
+    "굶주린 히드라",
+    "거대한 히드라",
+    "몰락한 왕의 검",
+    "발걸음 분쇄기"
+   ],
+   "build": [
+    "광전사의 군화",
+    "윤 탈 야생화살",
+    "몰락한 왕의 검",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "무한의 대검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Yasuo:GiftoftheDrowned": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 2.4331,
+     "tag": 0.2963,
+     "parts": {
+      "combo": 0.9839,
+      "dps": 1.1539,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.1142,
+     "tag": 0.1369,
+     "parts": {
+      "combo": 0.1256,
+      "dps": 3.0582,
+      "ehp": 0.0106
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 2.031,
+     "tag": 0.4075,
+     "parts": {
+      "combo": 0.4762,
+      "dps": 1.8077
+     },
+     "link": true
+    },
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 1.9237,
+     "tag": 0.9795,
+     "parts": {
+      "combo": 0.6516,
+      "dps": 0.446,
+      "ehp": 0.1326
+     }
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 1.914,
+     "tag": 0.1581,
+     "parts": {
+      "combo": 0.6866,
+      "dps": 1.2042
+     }
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 1.6758,
+     "tag": 0.3369,
+     "parts": {
+      "combo": 0.443,
+      "dps": 1.3542
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "얼어붙은 건틀릿",
+    "정수 약탈자",
+    "발걸음 분쇄기"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "워모그의 갑옷",
+    "발걸음 분쇄기",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Yasuo:HeavyIsTheCrown": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.3116,
+     "tag": 1.1392,
+     "parts": {
+      "combo": 0.1511,
+      "dps": 2.9633,
+      "ehp": 0.0142
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.844,
+     "tag": 1.0599,
+     "parts": {
+      "combo": 0.6739,
+      "dps": 1.2319
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.6205,
+     "tag": 1.1578,
+     "parts": {
+      "combo": 0.4724,
+      "dps": 1.3638
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.6132,
+     "tag": 1.3926,
+     "parts": {
+      "combo": 0.4567,
+      "dps": 1.3155,
+      "ehp": 0.0177
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.7561,
+     "tag": 1.283,
+     "parts": {
+      "combo": 0.7853,
+      "dps": 0.9172,
+      "ehp": 0.091,
+      "mobility": 0.0336
+     }
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.486,
+     "tag": 1.3626,
+     "parts": {
+      "combo": 0.1889,
+      "dps": 1.6501
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "정수 약탈자",
+    "삼위일체",
+    "불경한 히드라",
+    "굶주린 히드라",
+    "거대한 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라",
+    "구인수의 격노검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Yasuo:ARAM_DoubleTap": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 10.5563,
+     "tag": 0.3097,
+     "parts": {
+      "combo": 0.1242,
+      "dps": 3.5132,
+      "ehp": 0.0124
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 5.6739,
+     "tag": 0.3643,
+     "parts": {
+      "combo": 0.2893,
+      "dps": 1.7673,
+      "ehp": 0.1639
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "무한의 대검",
+     "score": 4.3925,
+     "tag": 0.342,
+     "parts": {
+      "combo": 0.2328,
+      "dps": 1.3785
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 4.3518,
+     "tag": 0.2926,
+     "parts": {
+      "combo": 0.4165,
+      "dps": 1.3154
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 4.1959,
+     "tag": 0.3832,
+     "parts": {
+      "combo": 0.3907,
+      "dps": 1.2553,
+      "ehp": 0.0152
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "고속 연사포",
+     "score": 4.1776,
+     "tag": 1.3623,
+     "parts": {
+      "dps": 1.2361,
+      "mobility": 0.0363
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "무한의 대검",
+    "불경한 히드라",
+    "윤 탈 야생화살",
+    "굶주린 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "불경한 히드라",
+    "경계",
+    "구인수의 격노검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Zed:ARAM_DiveBomber": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 4.4415,
+     "tag": 1.5075,
+     "parts": {
+      "combo": 0.4195,
+      "dps": 0.7996,
+      "ehp": 0.1134,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.1154,
+     "tag": 2.182,
+     "parts": {
+      "combo": 0.206,
+      "dps": 1.0612
+     }
+    },
+    {
+     "name": "그림자 검",
+     "score": 3.0926,
+     "tag": 2.4545,
+     "parts": {
+      "combo": 0.2209,
+      "dps": 0.624
+     }
+    },
+    {
+     "name": "월식",
+     "score": 2.7995,
+     "tag": 1.7765,
+     "parts": {
+      "combo": 0.2254,
+      "dps": 0.4855,
+      "ehp": 0.0613
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.9215,
+     "tag": 1.908,
+     "parts": {
+      "combo": 0.1991,
+      "dps": 1.0002,
+      "ehp": 0.0154
+     }
+    },
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 2.7506,
+     "tag": 0.9175,
+     "parts": {
+      "combo": 0.2703,
+      "dps": 0.2597,
+      "ehp": 0.2488
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "불경한 히드라",
+    "그림자 검",
+    "굶주린 히드라",
+    "월식",
+    "얼어붙은 건틀릿"
+   ],
+   "build": [
+    "판금 장화",
+    "삼위일체",
+    "세릴다의 원한",
+    "불경한 히드라",
+    "그림자 검",
+    "요우무의 유령검"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Zed:GetJinxed": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 5.0934,
+     "tag": 1.1036,
+     "parts": {
+      "combo": 0.673,
+      "dps": 0.7996,
+      "ehp": 0.1134,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "그림자 검",
+     "score": 3.7765,
+     "tag": 1.8167,
+     "parts": {
+      "combo": 0.4345,
+      "dps": 0.624
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.7735,
+     "tag": 1.6421,
+     "parts": {
+      "combo": 0.4074,
+      "dps": 1.0612
+     }
+    },
+    {
+     "name": "세릴다의 원한",
+     "score": 3.4757,
+     "tag": 1.4179,
+     "parts": {
+      "combo": 0.4058,
+      "dps": 0.6823,
+      "control": 0.1
+     },
+     "link": true
+    },
+    {
+     "name": "월식",
+     "score": 3.346,
+     "tag": 1.5794,
+     "parts": {
+      "combo": 0.3915,
+      "dps": 0.4855,
+      "ehp": 0.0613
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.4378,
+     "tag": 1.7046,
+     "parts": {
+      "combo": 0.3546,
+      "dps": 1.0002,
+      "ehp": 0.0154
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "그림자 검",
+    "불경한 히드라",
+    "세릴다의 원한",
+    "굶주린 히드라",
+    "월식"
+   ],
+   "build": [
+    "광전사의 군화",
+    "세릴다의 원한",
+    "불경한 히드라",
+    "그림자 검",
+    "원칙의 원형낫",
+    "오만"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "aug:Zed:ARAM_ClownCollege": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 5.1864,
+     "tag": 1.1036,
+     "parts": {
+      "combo": 0.3667,
+      "dps": 0.7996,
+      "ehp": 0.1134,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "그림자 검",
+     "score": 3.7049,
+     "tag": 1.8167,
+     "parts": {
+      "combo": 0.2255,
+      "dps": 0.624
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.6879,
+     "tag": 1.6421,
+     "parts": {
+      "combo": 0.2099,
+      "dps": 1.0612
+     }
+    },
+    {
+     "name": "월식",
+     "score": 3.5011,
+     "tag": 1.5794,
+     "parts": {
+      "combo": 0.2219,
+      "dps": 0.4855,
+      "ehp": 0.0613
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.6058,
+     "tag": 1.7046,
+     "parts": {
+      "combo": 0.2034,
+      "dps": 1.0002,
+      "ehp": 0.0154
+     }
+    },
+    {
+     "name": "세릴다의 원한",
+     "score": 3.035,
+     "tag": 1.4179,
+     "parts": {
+      "combo": 0.1787,
+      "dps": 0.6823,
+      "control": 0.1
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "그림자 검",
+    "불경한 히드라",
+    "굶주린 히드라",
+    "월식",
+    "선체파괴자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "오만",
+    "불경한 히드라",
+    "세릴다의 원한",
+    "그림자 검",
+    "원칙의 원형낫"
+   ],
+   "input": {
+    "fixed": true
+   }
+  },
+  "augdyn:Jinx:0": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 6.9232,
+     "tag": 2.374,
+     "parts": {
+      "combo": 0.0878,
+      "dps": 2.5779,
+      "ehp": 0.0156
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.8895,
+     "tag": 2.624,
+     "parts": {
+      "combo": 0.0987,
+      "dps": 1.1937,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.4971,
+     "tag": 2.159,
+     "parts": {
+      "combo": 0.6465,
+      "dps": 0.8041,
+      "ehp": 0.1191,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.4872,
+     "tag": 2.694,
+     "parts": {
+      "dps": 1.0565,
+      "mobility": 0.0428
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.4871,
+     "tag": 2.047,
+     "parts": {
+      "combo": 0.4966,
+      "dps": 0.909
+     }
+    },
+    {
+     "name": "경계",
+     "score": 3.3086,
+     "tag": 2.139,
+     "parts": {
+      "combo": 0.1846,
+      "dps": 0.9742,
+      "ehp": 0.0917
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "삼위일체",
+    "루난의 허리케인",
+    "정수 약탈자",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "무한의 대검",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살"
+   ],
+   "input": {
+    "pickedAug": "ForgedByTheMaster",
+    "pickedName": "장인의 솜씨"
+   }
+  },
+  "augdyn:Jinx:1": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.7422,
+     "tag": 1.5137,
+     "parts": {
+      "combo": 0.1084,
+      "dps": 1.9448,
+      "ehp": 0.0236
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6541,
+     "tag": 1.8088,
+     "parts": {
+      "combo": 0.1219,
+      "dps": 1.0632,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.6082,
+     "tag": 1.3325,
+     "parts": {
+      "combo": 0.2032,
+      "dps": 1.0594
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.5766,
+     "tag": 1.9055,
+     "parts": {
+      "combo": 0.1355,
+      "dps": 1.008
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.4759,
+     "tag": 1.4115,
+     "parts": {
+      "combo": 0.293,
+      "dps": 0.9253,
+      "ehp": 0.0305
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.4106,
+     "tag": 1.1061,
+     "parts": {
+      "combo": 0.2827,
+      "dps": 0.9566
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "무한의 대검",
+    "윤 탈 야생화살",
+    "정수 약탈자",
+    "굶주린 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "무한의 대검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Jinx:2": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.4382,
+     "tag": 1.8989,
+     "parts": {
+      "combo": 0.1029,
+      "dps": 1.9251,
+      "ehp": 0.0271
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.7047,
+     "tag": 2.555,
+     "parts": {
+      "combo": 0.1973,
+      "dps": 1.1944,
+      "ehp": 0.2179
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.4639,
+     "tag": 2.4483,
+     "parts": {
+      "combo": 0.2888,
+      "dps": 1.0427,
+      "ehp": 0.0339
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.4288,
+     "tag": 1.9844,
+     "parts": {
+      "combo": 0.329,
+      "dps": 1.0873,
+      "ehp": 0.014
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0559,
+     "tag": 2.5636,
+     "parts": {
+      "combo": 0.2071,
+      "dps": 0.8364,
+      "ehp": 0.1682
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.0674,
+     "tag": 2.0485,
+     "parts": {
+      "combo": 0.3808,
+      "dps": 0.8112,
+      "ehp": 0.0159
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "굶주린 히드라",
+    "불경한 히드라",
+    "삼위일체",
+    "정수 약탈자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DrawYourSword",
+    "pickedName": "검을 뽑아라"
+   }
+  },
+  "tiers:Jinx": {
+   "tiers": {
+    "0": [
+     "ForgedByTheMaster:S",
+     "GiftoftheDrowned:S",
+     "ARAM_BluntForce:S",
+     "ARAM_Deft:S",
+     "FlowOfSpirit:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "ARAM_Vulnerability:S",
+     "CriticalRhythm:S",
+     "StillHere:S",
+     "BurstingTeeth:S"
+    ],
+    "2": [
+     "ARAM_DrawYourSword:S",
+     "ARAM_DoubleTap:S",
+     "Upgrade_SwordOfBlossom:S",
+     "ARAM_GiantSlayer:S",
+     "GlassCannon:S"
+    ]
+   }
+  },
+  "augdyn:Ezreal:0": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 6.355,
+     "tag": 1.883,
+     "parts": {
+      "combo": 0.0939,
+      "dps": 2.6833,
+      "ehp": 0.0145
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.589,
+     "tag": 2.069,
+     "parts": {
+      "combo": 0.1056,
+      "dps": 1.2711,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.5047,
+     "tag": 2.159,
+     "parts": {
+      "dps": 1.3017,
+      "mobility": 0.0428
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.4626,
+     "tag": 2.214,
+     "parts": {
+      "combo": 0.6002,
+      "dps": 0.7473,
+      "ehp": 0.1218,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.4179,
+     "tag": 2.4105,
+     "parts": {
+      "combo": 0.4657,
+      "dps": 0.8125
+     }
+    },
+    {
+     "name": "경계",
+     "score": 3.2274,
+     "tag": 2.0585,
+     "parts": {
+      "combo": 0.1685,
+      "dps": 1.0353,
+      "ehp": 0.0922
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "루난의 허리케인",
+    "삼위일체",
+    "정수 약탈자",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ForgedByTheMaster",
+    "pickedName": "장인의 솜씨"
+   }
+  },
+  "augdyn:Ezreal:1": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.5541,
+     "tag": 1.3419,
+     "parts": {
+      "combo": 0.1115,
+      "dps": 1.9834,
+      "ehp": 0.0218
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.7254,
+     "tag": 1.8299,
+     "parts": {
+      "combo": 0.1394,
+      "dps": 1.1134
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6079,
+     "tag": 1.6146,
+     "parts": {
+      "combo": 0.1254,
+      "dps": 1.1132,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "경계",
+     "score": 3.3701,
+     "tag": 1.4021,
+     "parts": {
+      "combo": 0.183,
+      "dps": 0.9914,
+      "ehp": 0.0922
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.3599,
+     "tag": 1.2188,
+     "parts": {
+      "combo": 0.2091,
+      "dps": 0.9955
+     },
+     "link": true
+    },
+    {
+     "name": "폭풍갈퀴",
+     "score": 3.1653,
+     "tag": 1.4233,
+     "parts": {
+      "combo": 0.1394,
+      "dps": 0.9457,
+      "mobility": 0.1112
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "크라켄 학살자",
+    "경계",
+    "무한의 대검",
+    "정수 약탈자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "무한의 대검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Ezreal:2": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.2895,
+     "tag": 1.7271,
+     "parts": {
+      "combo": 0.1089,
+      "dps": 1.9881,
+      "ehp": 0.0259
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.4971,
+     "tag": 2.5083,
+     "parts": {
+      "combo": 0.1829,
+      "dps": 1.1496,
+      "ehp": 0.2216
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.3511,
+     "tag": 2.5092,
+     "parts": {
+      "combo": 0.2817,
+      "dps": 0.9975,
+      "ehp": 0.0303
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.1717,
+     "tag": 2.0464,
+     "parts": {
+      "combo": 0.2535,
+      "dps": 1.0472,
+      "ehp": 0.0122
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0352,
+     "tag": 2.3917,
+     "parts": {
+      "combo": 0.1998,
+      "dps": 0.8972,
+      "ehp": 0.1714
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.0339,
+     "tag": 2.3325,
+     "parts": {
+      "combo": 0.4304,
+      "dps": 0.6036,
+      "ehp": 0.1294,
+      "mobility": 0.0462
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "굶주린 히드라",
+    "불경한 히드라",
+    "발걸음 분쇄기",
+    "삼위일체"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DrawYourSword",
+    "pickedName": "검을 뽑아라"
+   }
+  },
+  "tiers:Ezreal": {
+   "tiers": {
+    "0": [
+     "ForgedByTheMaster:S",
+     "ARAM_Deft:S",
+     "FlowOfSpirit:S",
+     "ARAM_BluntForce:S",
+     "GiftoftheDrowned:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "ARAM_Vulnerability:S",
+     "CriticalRhythm:S",
+     "StillHere:S",
+     "BurstingTeeth:S"
+    ],
+    "2": [
+     "ARAM_DrawYourSword:S",
+     "ARAM_DoubleTap:S",
+     "Upgrade_SwordOfBlossom:S",
+     "ARAM_GiantSlayer:S",
+     "GlassCannon:S"
+    ]
+   }
+  },
+  "augdyn:Lux:0": {
+   "top": [
+    {
+     "name": "불타는 향로",
+     "score": 1.9548,
+     "tag": 1.551,
+     "parts": {
+      "combo": 0.078,
+      "dps": 0.3551,
+      "ehp": 0.0108,
+      "support": 0.4689,
+      "mobility": 0.0347
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.5311,
+     "tag": 2.085,
+     "parts": {
+      "combo": 0.1923,
+      "dps": 0.2084,
+      "ehp": 0.0145,
+      "support": 0.0309
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.536,
+     "tag": 1.818,
+     "parts": {
+      "combo": 0.2328,
+      "dps": 0.0816,
+      "ehp": 0.013,
+      "support": 0.0279,
+      "mobility": 0.0521
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.4198,
+     "tag": 1.521,
+     "parts": {
+      "combo": 0.2336,
+      "dps": 0.1107,
+      "ehp": 0.0138,
+      "support": 0.0294
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.4565,
+     "tag": 1.86,
+     "parts": {
+      "combo": 0.199,
+      "dps": 0.095,
+      "ehp": 0.0159,
+      "support": 0.034
+     }
+    },
+    {
+     "name": "리치베인",
+     "score": 1.4322,
+     "tag": 2.055,
+     "parts": {
+      "combo": 0.1655,
+      "dps": 0.121,
+      "ehp": 0.0145,
+      "support": 0.0309,
+      "mobility": 0.0521
+     }
+    }
+   ],
+   "raw": [
+    "불타는 향로",
+    "폭풍 쇄도",
+    "루덴의 메아리",
+    "그림자불꽃",
+    "리치베인",
+    "구원"
+   ],
+   "build": [
+    "마법사의 신발",
+    "루덴의 메아리",
+    "리안드리의 고통",
+    "공허의 지팡이",
+    "라바돈의 죽음모자",
+    "지평선의 초점"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DiveBomber",
+    "pickedName": "폭격기"
+   }
+  },
+  "augdyn:Lux:1": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.181,
+     "tag": 1.3891,
+     "parts": {
+      "combo": 0.396,
+      "dps": 0.1107,
+      "ehp": 0.0138,
+      "support": 0.0365
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 2.0207,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.3333,
+      "dps": 0.1024,
+      "ehp": 0.0245,
+      "support": 0.0649
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.0539,
+     "tag": 1.4427,
+     "parts": {
+      "combo": 0.3604,
+      "dps": 0.0816,
+      "ehp": 0.013,
+      "support": 0.0346,
+      "mobility": 0.0521
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 2.0136,
+     "tag": 1.6446,
+     "parts": {
+      "combo": 0.3276,
+      "dps": 0.095,
+      "ehp": 0.0159,
+      "support": 0.0422
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.8561,
+     "tag": 1.6297,
+     "parts": {
+      "combo": 0.28,
+      "dps": 0.2084,
+      "ehp": 0.0145,
+      "support": 0.0384
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.827,
+     "tag": 0.8287,
+     "parts": {
+      "combo": 0.3506,
+      "dps": 0.2484,
+      "ehp": 0.1173,
+      "support": 0.023
+     }
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "라바돈의 죽음모자",
+    "그림자불꽃",
+    "루덴의 메아리",
+    "리안드리의 고통"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "폭풍 쇄도",
+    "지평선의 초점"
+   ],
+   "input": {
+    "pickedAug": "BrassBlast",
+    "pickedName": "트럼펫 폭발"
+   }
+  },
+  "augdyn:Lux:2": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.3406,
+     "tag": 1.3891,
+     "parts": {
+      "combo": 0.3332,
+      "dps": 0.1107,
+      "ehp": 0.0138,
+      "support": 0.0278
+     },
+     "link": true
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 2.0553,
+     "tag": 1.6446,
+     "parts": {
+      "combo": 0.2581,
+      "dps": 0.095,
+      "ehp": 0.0159,
+      "support": 0.0322
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.1099,
+     "tag": 1.4427,
+     "parts": {
+      "combo": 0.2859,
+      "dps": 0.0816,
+      "ehp": 0.013,
+      "support": 0.0264,
+      "mobility": 0.0521
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.9107,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.233,
+      "dps": 0.1024,
+      "ehp": 0.0245,
+      "support": 0.0495
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.8411,
+     "tag": 0.8287,
+     "parts": {
+      "combo": 0.2703,
+      "dps": 0.2484,
+      "ehp": 0.1173,
+      "support": 0.0176
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.791,
+     "tag": 1.6297,
+     "parts": {
+      "combo": 0.201,
+      "dps": 0.2084,
+      "ehp": 0.0145,
+      "support": 0.0293
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "무덤꽃",
+    "리안드리의 고통"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "지평선의 초점"
+   ],
+   "input": {
+    "pickedAug": "ARAM_BladeWaltz",
+    "pickedName": "검무"
+   }
+  },
+  "tiers:Lux": {
+   "tiers": {
+    "0": [
+     "ARAM_DiveBomber:S",
+     "ARAM_SlimeTime:S",
+     "ARAM_Flashbang:S",
+     "NoManaNoProblem:S",
+     "ARAM_Firefox:S"
+    ],
+    "1": [
+     "BrassBlast:S",
+     "Salvation:S",
+     "Upgrade_Stormsurge:S",
+     "HeavyIsTheCrown:S",
+     "DarkWind:S"
+    ],
+    "2": [
+     "ARAM_BladeWaltz:S",
+     "ARAM_ClownCollege:S",
+     "BiggestSnowballEver:S",
+     "ARAM_JeweledGauntlet:S",
+     "OminousPact:S"
+    ]
+   }
+  },
+  "augdyn:Annie:0": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.0346,
+     "tag": 1.4207,
+     "parts": {
+      "combo": 0.3841,
+      "dps": 0.284,
+      "support": 0.0402
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.9706,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.3486,
+      "dps": 0.2502,
+      "support": 0.0715
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.0223,
+     "tag": 1.6002,
+     "parts": {
+      "combo": 0.3704,
+      "dps": 0.2065,
+      "support": 0.0381,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.8517,
+     "tag": 1.6613,
+     "parts": {
+      "combo": 0.3026,
+      "dps": 0.2698,
+      "support": 0.0423
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.9256,
+     "tag": 1.6761,
+     "parts": {
+      "combo": 0.3271,
+      "dps": 0.2391,
+      "support": 0.0465
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.8055,
+     "tag": 0.8156,
+     "parts": {
+      "combo": 0.3815,
+      "dps": 0.3249,
+      "ehp": 0.1157,
+      "support": 0.0254
+     }
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "라바돈의 죽음모자",
+    "그림자불꽃",
+    "루덴의 메아리",
+    "리안드리의 고통"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "라바돈의 죽음모자",
+    "그림자불꽃",
+    "폭풍 쇄도",
+    "리치베인"
+   ],
+   "input": {
+    "pickedAug": "ARAM_SlimeTime",
+    "pickedName": "점액 천지"
+   }
+  },
+  "augdyn:Annie:1": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.0876,
+     "tag": 1.4207,
+     "parts": {
+      "combo": 0.3671,
+      "dps": 0.1756,
+      "support": 0.0347
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.9579,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.3149,
+      "dps": 0.1741,
+      "support": 0.0617
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.0467,
+     "tag": 1.6002,
+     "parts": {
+      "combo": 0.3413,
+      "dps": 0.1323,
+      "support": 0.0328,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.9483,
+     "tag": 1.6761,
+     "parts": {
+      "combo": 0.3059,
+      "dps": 0.155,
+      "support": 0.0401
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.8442,
+     "tag": 1.6613,
+     "parts": {
+      "combo": 0.2694,
+      "dps": 0.2706,
+      "support": 0.0365
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.8153,
+     "tag": 0.8156,
+     "parts": {
+      "combo": 0.3405,
+      "dps": 0.3602,
+      "ehp": 0.1157,
+      "support": 0.0219
+     }
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "라바돈의 죽음모자",
+    "그림자불꽃",
+    "루덴의 메아리",
+    "리안드리의 고통"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "폭풍 쇄도",
+    "리치베인"
+   ],
+   "input": {
+    "pickedAug": "BrassBlast",
+    "pickedName": "트럼펫 폭발"
+   }
+  },
+  "augdyn:Annie:2": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.2455,
+     "tag": 1.4207,
+     "parts": {
+      "combo": 0.311,
+      "dps": 0.1756,
+      "support": 0.0264
+     },
+     "link": true
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.1021,
+     "tag": 1.6002,
+     "parts": {
+      "combo": 0.2712,
+      "dps": 0.1323,
+      "support": 0.025,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.9896,
+     "tag": 1.6761,
+     "parts": {
+      "combo": 0.2414,
+      "dps": 0.155,
+      "support": 0.0306
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.8491,
+     "tag": 1.5525,
+     "parts": {
+      "combo": 0.2187,
+      "dps": 0.1741,
+      "support": 0.047
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.8293,
+     "tag": 0.8156,
+     "parts": {
+      "combo": 0.2624,
+      "dps": 0.3602,
+      "ehp": 0.1157,
+      "support": 0.0167
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.7798,
+     "tag": 1.6613,
+     "parts": {
+      "combo": 0.1928,
+      "dps": 0.2706,
+      "support": 0.0278
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "리안드리의 고통",
+    "무덤꽃"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "리안드리의 고통"
+   ],
+   "input": {
+    "pickedAug": "ARAM_BladeWaltz",
+    "pickedName": "검무"
+   }
+  },
+  "tiers:Annie": {
+   "tiers": {
+    "0": [
+     "ARAM_SlimeTime:S",
+     "ARAM_DiveBomber:S",
+     "ARAM_Flashbang:S",
+     "ARAM_Firefox:S",
+     "NoManaNoProblem:S"
+    ],
+    "1": [
+     "BrassBlast:S",
+     "Salvation:S",
+     "Upgrade_Stormsurge:S",
+     "DarkWind:S",
+     "Recoil:S"
+    ],
+    "2": [
+     "ARAM_BladeWaltz:S",
+     "ARAM_ClownCollege:S",
+     "BiggestSnowballEver:S",
+     "ARAM_JeweledGauntlet:S",
+     "OminousPact:S"
+    ]
+   }
+  },
+  "augdyn:Malphite:0": {
+   "top": [
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 2.2721,
+     "tag": 3.385,
+     "parts": {
+      "combo": 0.1903,
+      "dps": 0.1614,
+      "ehp": 0.2409
+     }
+    },
+    {
+     "name": "지크의 융합",
+     "score": 2.2108,
+     "tag": 3.343,
+     "parts": {
+      "combo": 0.0785,
+      "dps": 0.0492,
+      "ehp": 0.2409,
+      "control": 0.4545
+     }
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 2.1697,
+     "tag": 3.225,
+     "parts": {
+      "ehp": 0.5521
+     }
+    },
+    {
+     "name": "란두인의 예언",
+     "score": 2.1341,
+     "tag": 3.585,
+     "parts": {
+      "combo": 0.0226,
+      "dps": 0.0139,
+      "ehp": 0.4005
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 2.1255,
+     "tag": 3.39,
+     "parts": {
+      "combo": 0.0176,
+      "dps": 0.0108,
+      "ehp": 0.4526
+     }
+    },
+    {
+     "name": "망자의 갑옷",
+     "score": 2.0363,
+     "tag": 3.468,
+     "parts": {
+      "combo": 0.0802,
+      "dps": 0.0102,
+      "ehp": 0.2739,
+      "mobility": 0.0353
+     }
+    }
+   ],
+   "raw": [
+    "얼어붙은 건틀릿",
+    "지크의 융합",
+    "케이닉 루컨",
+    "란두인의 예언",
+    "해신 작쇼",
+    "망자의 갑옷"
+   ],
+   "build": [
+    "마법사의 신발",
+    "리안드리의 고통",
+    "존야의 모래시계",
+    "균열 생성기",
+    "밴시의 장막",
+    "공허의 지팡이"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DiveBomber",
+    "pickedName": "폭격기"
+   }
+  },
+  "augdyn:Malphite:1": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.854,
+     "tag": 1.509,
+     "parts": {
+      "combo": 0.4306,
+      "dps": 0.1784,
+      "ehp": 0.0309,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.6436,
+     "tag": 1.2222,
+     "parts": {
+      "combo": 0.4079,
+      "dps": 0.081,
+      "ehp": 0.0293
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.6944,
+     "tag": 1.0913,
+     "parts": {
+      "combo": 0.409,
+      "dps": 0.2292,
+      "ehp": 0.1034
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.5831,
+     "tag": 1.395,
+     "parts": {
+      "combo": 0.3543,
+      "dps": 0.0791,
+      "ehp": 0.0522
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5565,
+     "tag": 1.4577,
+     "parts": {
+      "combo": 0.3411,
+      "dps": 0.0709,
+      "ehp": 0.034
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "존야의 모래시계",
+     "score": 1.5768,
+     "tag": 1.6208,
+     "parts": {
+      "combo": 0.2407,
+      "dps": 0.0584,
+      "ehp": 0.3543
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "리안드리의 고통",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "라바돈의 죽음모자",
+    "존야의 모래시계"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "라바돈의 죽음모자",
+    "리치베인",
+    "그림자불꽃",
+    "폭풍 쇄도"
+   ],
+   "input": {
+    "pickedAug": "Salvation",
+    "pickedName": "구원"
+   }
+  },
+  "augdyn:Malphite:2": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 2.183,
+     "tag": 1.2222,
+     "parts": {
+      "combo": 0.3268,
+      "dps": 0.081
+     },
+     "link": true
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 2.0732,
+     "tag": 1.0913,
+     "parts": {
+      "combo": 0.2881,
+      "dps": 0.2292,
+      "ehp": 0.0989
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "리치베인",
+     "score": 2.1252,
+     "tag": 1.509,
+     "parts": {
+      "combo": 0.2845,
+      "dps": 0.1784,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 2.0127,
+     "tag": 1.3041,
+     "parts": {
+      "combo": 0.2879,
+      "dps": 0.0608,
+      "mobility": 0.0529
+     },
+     "link": true
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.8883,
+     "tag": 1.4577,
+     "parts": {
+      "combo": 0.2511,
+      "dps": 0.0709
+     },
+     "link": true
+    },
+    {
+     "name": "무덤꽃",
+     "score": 1.7557,
+     "tag": 1.1577,
+     "parts": {
+      "combo": 0.2401,
+      "dps": 0.1105,
+      "ehp": 0.0345
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "리치베인",
+    "리안드리의 고통",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "무덤꽃"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자"
+   ],
+   "input": {
+    "pickedAug": "ARAM_BladeWaltz",
+    "pickedName": "검무"
+   }
+  },
+  "tiers:Malphite": {
+   "tiers": {
+    "0": [
+     "ARAM_DiveBomber:S",
+     "ARAM_SlimeTime:S",
+     "EscapePlan:S",
+     "ARAM_Flashbang:S",
+     "ARAM_Firefox:S"
+    ],
+    "1": [
+     "Salvation:S",
+     "DarkWind:S",
+     "TakeemDownDownDown:S",
+     "TheBoomAndTheBass:S",
+     "BrassBlast:S"
+    ],
+    "2": [
+     "ARAM_BladeWaltz:S",
+     "ARAM_ClownCollege:S",
+     "ARAM_Goliath:S",
+     "OminousPact:S",
+     "BiggestSnowballEver:S"
+    ]
+   }
+  },
+  "augdyn:Garen:0": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.5448,
+     "tag": 1.954,
+     "parts": {
+      "combo": 0.0867,
+      "dps": 0.4618,
+      "ehp": 0.1473,
+      "support": 1.0595,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 2.0645,
+     "tag": 1.9536,
+     "parts": {
+      "ehp": 0.4852
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 2.0148,
+     "tag": 2.1487,
+     "parts": {
+      "ehp": 0.4369
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 2.0756,
+     "tag": 2.01,
+     "parts": {
+      "ehp": 0.4809
+     }
+    },
+    {
+     "name": "대자연의 힘",
+     "score": 1.9141,
+     "tag": 1.954,
+     "parts": {
+      "ehp": 0.4263,
+      "mobility": 0.0716
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정령의 형상",
+     "score": 1.8785,
+     "tag": 1.9435,
+     "parts": {
+      "dps": 0.0136,
+      "ehp": 0.4152
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "케이닉 루컨",
+    "해신 작쇼",
+    "워모그의 갑옷",
+    "원형질 안전벨트",
+    "거대한 히드라"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "워모그의 갑옷",
+    "케이닉 루컨",
+    "대자연의 힘"
+   ],
+   "input": {
+    "pickedAug": "EscapePlan",
+    "pickedName": "도주 계획"
+   }
+  },
+  "augdyn:Garen:1": {
+   "top": [
+    {
+     "name": "케이닉 루컨",
+     "score": 2.3875,
+     "tag": 2.01,
+     "parts": {
+      "ehp": 0.5529
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 2.1771,
+     "tag": 2.5077,
+     "parts": {
+      "combo": 0.148,
+      "dps": 1.3124,
+      "ehp": 0.2257
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 2.1758,
+     "tag": 2.1487,
+     "parts": {
+      "ehp": 0.4596
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 2.1813,
+     "tag": 1.9536,
+     "parts": {
+      "ehp": 0.4888
+     }
+    },
+    {
+     "name": "원형질 안전벨트",
+     "score": 2.1427,
+     "tag": 2.2747,
+     "parts": {
+      "dps": 0.0272,
+      "ehp": 0.4276
+     }
+    },
+    {
+     "name": "강철심장",
+     "score": 1.9382,
+     "tag": 2.1928,
+     "parts": {
+      "combo": 0.1096,
+      "ehp": 0.3385
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "케이닉 루컨",
+    "해신 작쇼",
+    "거대한 히드라",
+    "워모그의 갑옷",
+    "원형질 안전벨트",
+    "대자연의 힘"
+   ],
+   "build": [
+    "판금 장화",
+    "스테락의 도전",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "정령의 형상"
+   ],
+   "input": {
+    "pickedAug": "ARAM_TankEngine",
+    "pickedName": "탱크 엔진"
+   }
+  },
+  "augdyn:Garen:2": {
+   "top": [
+    {
+     "name": "거대한 히드라",
+     "score": 2.8416,
+     "tag": 3.2157,
+     "parts": {
+      "combo": 0.1522,
+      "dps": 1.1289,
+      "ehp": 0.2268
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 2.6937,
+     "tag": 2.4048,
+     "parts": {
+      "combo": 0.53,
+      "dps": 0.6052,
+      "ehp": 0.1317,
+      "mobility": 0.0387
+     }
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 2.5356,
+     "tag": 2.9011,
+     "parts": {
+      "combo": 0.1817,
+      "dps": 0.9315,
+      "ehp": 0.1748
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.3185,
+     "tag": 2.6058,
+     "parts": {
+      "combo": 0.2332,
+      "dps": 0.9597,
+      "ehp": 0.0254
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.4035,
+     "tag": 1.7594,
+     "parts": {
+      "combo": 0.0551,
+      "dps": 1.9156,
+      "ehp": 0.0227
+     }
+    },
+    {
+     "name": "지배자의 피갑옷",
+     "score": 2.1217,
+     "tag": 3.0096,
+     "parts": {
+      "combo": 0.1031,
+      "dps": 0.489,
+      "ehp": 0.213
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "거대한 히드라",
+    "삼위일체",
+    "발걸음 분쇄기",
+    "몰락한 왕의 검",
+    "굶주린 히드라",
+    "선체파괴자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "발걸음 분쇄기",
+    "구인수의 격노검",
+    "지배자의 피갑옷",
+    "스테락의 도전",
+    "경계"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DrawYourSword",
+    "pickedName": "검을 뽑아라"
+   }
+  },
+  "tiers:Garen": {
+   "tiers": {
+    "0": [
+     "EscapePlan:S",
+     "LonelyWarrior:S",
+     "ARAM_DiveBomber:S",
+     "ForgedByTheMaster:S",
+     "ARAM_HeavyHitter:S"
+    ],
+    "1": [
+     "ARAM_TankEngine:S",
+     "ARAM_CelestialBody:S",
+     "TakeemDownDownDown:S",
+     "GrowthSpurt:S",
+     "Salvation:S"
+    ],
+    "2": [
+     "ARAM_DrawYourSword:S",
+     "ARAM_Goliath:S",
+     "FinalForm:S",
+     "ARAM_ClownCollege:S",
+     "ARAM_ProteinShake:S"
+    ]
+   }
+  },
+  "augdyn:Zed:0": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 4.4415,
+     "tag": 1.5075,
+     "parts": {
+      "combo": 0.4195,
+      "dps": 0.7996,
+      "ehp": 0.1134,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.1154,
+     "tag": 2.182,
+     "parts": {
+      "combo": 0.206,
+      "dps": 1.0612
+     }
+    },
+    {
+     "name": "그림자 검",
+     "score": 3.0926,
+     "tag": 2.4545,
+     "parts": {
+      "combo": 0.2209,
+      "dps": 0.624
+     }
+    },
+    {
+     "name": "월식",
+     "score": 2.7995,
+     "tag": 1.7765,
+     "parts": {
+      "combo": 0.2254,
+      "dps": 0.4855,
+      "ehp": 0.0613
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.9215,
+     "tag": 1.908,
+     "parts": {
+      "combo": 0.1991,
+      "dps": 1.0002,
+      "ehp": 0.0154
+     }
+    },
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 2.7506,
+     "tag": 0.9175,
+     "parts": {
+      "combo": 0.2703,
+      "dps": 0.2597,
+      "ehp": 0.2488
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "불경한 히드라",
+    "그림자 검",
+    "굶주린 히드라",
+    "월식",
+    "얼어붙은 건틀릿"
+   ],
+   "build": [
+    "판금 장화",
+    "삼위일체",
+    "세릴다의 원한",
+    "불경한 히드라",
+    "그림자 검",
+    "요우무의 유령검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DiveBomber",
+    "pickedName": "폭격기"
+   }
+  },
+  "augdyn:Zed:1": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 5.0934,
+     "tag": 1.1036,
+     "parts": {
+      "combo": 0.673,
+      "dps": 0.7996,
+      "ehp": 0.1134,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "그림자 검",
+     "score": 3.7765,
+     "tag": 1.8167,
+     "parts": {
+      "combo": 0.4345,
+      "dps": 0.624
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.7735,
+     "tag": 1.6421,
+     "parts": {
+      "combo": 0.4074,
+      "dps": 1.0612
+     }
+    },
+    {
+     "name": "세릴다의 원한",
+     "score": 3.4757,
+     "tag": 1.4179,
+     "parts": {
+      "combo": 0.4058,
+      "dps": 0.6823,
+      "control": 0.1
+     },
+     "link": true
+    },
+    {
+     "name": "월식",
+     "score": 3.346,
+     "tag": 1.5794,
+     "parts": {
+      "combo": 0.3915,
+      "dps": 0.4855,
+      "ehp": 0.0613
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.4378,
+     "tag": 1.7046,
+     "parts": {
+      "combo": 0.3546,
+      "dps": 1.0002,
+      "ehp": 0.0154
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "그림자 검",
+    "불경한 히드라",
+    "세릴다의 원한",
+    "굶주린 히드라",
+    "월식"
+   ],
+   "build": [
+    "광전사의 군화",
+    "세릴다의 원한",
+    "불경한 히드라",
+    "그림자 검",
+    "원칙의 원형낫",
+    "오만"
+   ],
+   "input": {
+    "pickedAug": "GetJinxed",
+    "pickedName": "떴다, 징크스"
+   }
+  },
+  "augdyn:Zed:2": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 5.1864,
+     "tag": 1.1036,
+     "parts": {
+      "combo": 0.3667,
+      "dps": 0.7996,
+      "ehp": 0.1134,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "그림자 검",
+     "score": 3.7049,
+     "tag": 1.8167,
+     "parts": {
+      "combo": 0.2255,
+      "dps": 0.624
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.6879,
+     "tag": 1.6421,
+     "parts": {
+      "combo": 0.2099,
+      "dps": 1.0612
+     }
+    },
+    {
+     "name": "월식",
+     "score": 3.5011,
+     "tag": 1.5794,
+     "parts": {
+      "combo": 0.2219,
+      "dps": 0.4855,
+      "ehp": 0.0613
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.6058,
+     "tag": 1.7046,
+     "parts": {
+      "combo": 0.2034,
+      "dps": 1.0002,
+      "ehp": 0.0154
+     }
+    },
+    {
+     "name": "세릴다의 원한",
+     "score": 3.035,
+     "tag": 1.4179,
+     "parts": {
+      "combo": 0.1787,
+      "dps": 0.6823,
+      "control": 0.1
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "그림자 검",
+    "불경한 히드라",
+    "굶주린 히드라",
+    "월식",
+    "선체파괴자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "오만",
+    "불경한 히드라",
+    "세릴다의 원한",
+    "그림자 검",
+    "원칙의 원형낫"
+   ],
+   "input": {
+    "pickedAug": "ARAM_ClownCollege",
+    "pickedName": "광대 대학"
+   }
+  },
+  "tiers:Zed": {
+   "tiers": {
+    "0": [
+     "ARAM_DiveBomber:S",
+     "GiftoftheDrowned:S",
+     "ForgedByTheMaster:S",
+     "ARAM_Flashbang:S",
+     "ARAM_BluntForce:S"
+    ],
+    "1": [
+     "GetJinxed:S",
+     "TheBoomAndTheBass:S",
+     "TakeemDownDownDown:S",
+     "HeavyIsTheCrown:S",
+     "EndlessDecimation:S"
+    ],
+    "2": [
+     "ARAM_ClownCollege:S",
+     "ARAM_BladeWaltz:S",
+     "GlassCannon:S",
+     "ARAM_DrawYourSword:S",
+     "ARAM_Earthwake:S"
+    ]
+   }
+  },
+  "augdyn:Sona:0": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.79,
+     "tag": 1.7015,
+     "parts": {
+      "combo": 0.2971,
+      "dps": 0.173,
+      "ehp": 0.0167,
+      "support": 0.0262,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.6976,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.3096,
+      "dps": 0.2028,
+      "ehp": 0.0159,
+      "support": 0.0249
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.6768,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.2986,
+      "dps": 0.1413,
+      "ehp": 0.015,
+      "support": 0.0236,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.568,
+     "tag": 0.7763,
+     "parts": {
+      "combo": 0.3348,
+      "dps": 0.2222,
+      "ehp": 0.1215,
+      "support": 0.0157
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5345,
+     "tag": 1.5858,
+     "parts": {
+      "combo": 0.2367,
+      "dps": 0.1612,
+      "ehp": 0.0184,
+      "support": 0.0288
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.5069,
+     "tag": 1.6175,
+     "parts": {
+      "combo": 0.2198,
+      "dps": 0.1931,
+      "ehp": 0.0167,
+      "support": 0.0262
+     }
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "리안드리의 고통",
+    "그림자불꽃",
+    "루덴의 메아리"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "라바돈의 죽음모자",
+    "리치베인",
+    "폭풍 쇄도"
+   ],
+   "input": {
+    "pickedAug": "ARAM_SlimeTime",
+    "pickedName": "점액 천지"
+   }
+  },
+  "augdyn:Sona:1": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.7821,
+     "tag": 1.7015,
+     "parts": {
+      "combo": 0.2645,
+      "dps": 0.1516,
+      "ehp": 0.0167,
+      "support": 0.0226,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.7495,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.3028,
+      "dps": 0.0754,
+      "ehp": 0.0159,
+      "support": 0.0215
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.7004,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.2794,
+      "dps": 0.0506,
+      "ehp": 0.015,
+      "support": 0.0203,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.5774,
+     "tag": 0.7763,
+     "parts": {
+      "combo": 0.3001,
+      "dps": 0.2394,
+      "ehp": 0.1215,
+      "support": 0.0136
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5564,
+     "tag": 1.5858,
+     "parts": {
+      "combo": 0.2279,
+      "dps": 0.0569,
+      "ehp": 0.0184,
+      "support": 0.0249
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.499,
+     "tag": 1.6175,
+     "parts": {
+      "combo": 0.1979,
+      "dps": 0.1816,
+      "ehp": 0.0167,
+      "support": 0.0226
+     }
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "리안드리의 고통",
+    "그림자불꽃",
+    "루덴의 메아리"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자",
+    "폭풍 쇄도"
+   ],
+   "input": {
+    "pickedAug": "BrassBlast",
+    "pickedName": "트럼펫 폭발"
+   }
+  },
+  "augdyn:Sona:2": {
+   "top": [
+    {
+     "name": "공허의 지팡이",
+     "score": 1.9069,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.2619,
+      "dps": 0.0754,
+      "ehp": 0.0159,
+      "support": 0.0164
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "리치베인",
+     "score": 1.7179,
+     "tag": 1.7015,
+     "parts": {
+      "combo": 0.1889,
+      "dps": 0.1516,
+      "ehp": 0.0167,
+      "support": 0.0172,
+      "mobility": 0.0513
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.7557,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.2238,
+      "dps": 0.0506,
+      "ehp": 0.015,
+      "support": 0.0155,
+      "mobility": 0.0513
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.5976,
+     "tag": 1.5858,
+     "parts": {
+      "combo": 0.1818,
+      "dps": 0.0569,
+      "ehp": 0.0184,
+      "support": 0.0189
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.5913,
+     "tag": 0.7763,
+     "parts": {
+      "combo": 0.2314,
+      "dps": 0.2394,
+      "ehp": 0.1215,
+      "support": 0.0103
+     }
+    },
+    {
+     "name": "무덤꽃",
+     "score": 1.5343,
+     "tag": 1.2865,
+     "parts": {
+      "combo": 0.1906,
+      "dps": 0.0989,
+      "ehp": 0.0553,
+      "support": 0.0129
+     }
+    }
+   ],
+   "raw": [
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "리치베인",
+    "그림자불꽃",
+    "리안드리의 고통",
+    "무덤꽃"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자"
+   ],
+   "input": {
+    "pickedAug": "ARAM_BladeWaltz",
+    "pickedName": "검무"
+   }
+  },
+  "tiers:Sona": {
+   "tiers": {
+    "0": [
+     "ARAM_SlimeTime:S",
+     "ARAM_DiveBomber:S",
+     "ForgedByTheMaster:S",
+     "ARAM_Flashbang:S",
+     "ARAM_Firefox:S"
+    ],
+    "1": [
+     "BrassBlast:S",
+     "Salvation:S",
+     "Upgrade_Stormsurge:S",
+     "DarkWind:S",
+     "PinballSnowball:S"
+    ],
+    "2": [
+     "ARAM_BladeWaltz:S",
+     "ARAM_ClownCollege:S",
+     "OminousPact:S",
+     "BiggestSnowballEver:S",
+     "ARAM_GiantSlayer:S"
+    ]
+   }
+  },
+  "augdyn:Darius:0": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.2811,
+     "tag": 2.0135,
+     "parts": {
+      "combo": 0.1385,
+      "dps": 0.3303,
+      "ehp": 0.1254,
+      "support": 0.8692,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 1.9837,
+     "tag": 1.9225,
+     "parts": {
+      "ehp": 0.4781
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 1.8637,
+     "tag": 1.8598,
+     "parts": {
+      "ehp": 0.4407
+     },
+     "link": true
+    },
+    {
+     "name": "대자연의 힘",
+     "score": 1.8151,
+     "tag": 1.8385,
+     "parts": {
+      "ehp": 0.4238,
+      "mobility": 0.0716
+     },
+     "link": true
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 1.793,
+     "tag": 2.0963,
+     "parts": {
+      "ehp": 0.3757
+     },
+     "link": true
+    },
+    {
+     "name": "정령의 형상",
+     "score": 1.7815,
+     "tag": 1.9365,
+     "parts": {
+      "dps": 0.0283,
+      "ehp": 0.3938
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "케이닉 루컨",
+    "해신 작쇼",
+    "대자연의 힘",
+    "워모그의 갑옷",
+    "정령의 형상"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "대자연의 힘"
+   ],
+   "input": {
+    "pickedAug": "EscapePlan",
+    "pickedName": "도주 계획"
+   }
+  },
+  "augdyn:Darius:1": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.1452,
+     "tag": 2.2055,
+     "parts": {
+      "combo": 0.1212,
+      "dps": 0.3232,
+      "ehp": 0.1349,
+      "support": 0.8692,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "삼위일체",
+     "score": 1.5847,
+     "tag": 1.9107,
+     "parts": {
+      "combo": 0.3118,
+      "dps": 0.5381,
+      "ehp": 0.1123,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "지크의 융합",
+     "score": 1.5658,
+     "tag": 2.0155,
+     "parts": {
+      "combo": 0.0533,
+      "dps": 0.0528,
+      "ehp": 0.2415,
+      "control": 1
+     }
+    },
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 1.4477,
+     "tag": 2.0911,
+     "parts": {
+      "combo": 0.1229,
+      "dps": 0.1777,
+      "ehp": 0.2415
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "원형질 안전벨트",
+     "score": 1.5039,
+     "tag": 2.3573,
+     "parts": {
+      "combo": 0.0041,
+      "dps": 0.0684,
+      "ehp": 0.3617
+     }
+    },
+    {
+     "name": "쇼진의 창",
+     "score": 1.4607,
+     "tag": 2.2499,
+     "parts": {
+      "combo": 0.1612,
+      "dps": 0.2638,
+      "ehp": 0.1517
+     }
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "삼위일체",
+    "지크의 융합",
+    "원형질 안전벨트",
+    "쇼진의 창",
+    "거대한 히드라"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "대자연의 힘"
+   ],
+   "input": {
+    "pickedAug": "DarkWind",
+    "pickedName": "굶주린 속박"
+   }
+  },
+  "augdyn:Darius:2": {
+   "top": [
+    {
+     "name": "칠흑의 양날 도끼",
+     "score": 2.1882,
+     "tag": 1.7735,
+     "parts": {
+      "combo": 0.1385,
+      "dps": 0.3303,
+      "ehp": 0.1254,
+      "support": 0.8692,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "케이닉 루컨",
+     "score": 1.7224,
+     "tag": 1.6825,
+     "parts": {
+      "ehp": 0.4904
+     }
+    },
+    {
+     "name": "해신 작쇼",
+     "score": 1.6025,
+     "tag": 1.6486,
+     "parts": {
+      "ehp": 0.4407
+     },
+     "link": true
+    },
+    {
+     "name": "대자연의 힘",
+     "score": 1.5493,
+     "tag": 1.5985,
+     "parts": {
+      "ehp": 0.4238,
+      "mobility": 0.0716
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "란두인의 예언",
+     "score": 1.5273,
+     "tag": 1.7326,
+     "parts": {
+      "ehp": 0.3899
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "워모그의 갑옷",
+     "score": 1.5036,
+     "tag": 1.7363,
+     "parts": {
+      "ehp": 0.3781
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "칠흑의 양날 도끼",
+    "케이닉 루컨",
+    "해신 작쇼",
+    "지크의 융합",
+    "대자연의 힘",
+    "란두인의 예언"
+   ],
+   "build": [
+    "판금 장화",
+    "정령의 형상",
+    "해신 작쇼",
+    "케이닉 루컨",
+    "워모그의 갑옷",
+    "대자연의 힘"
+   ],
+   "input": {
+    "pickedAug": "FinalForm",
+    "pickedName": "최종 형태"
+   }
+  },
+  "tiers:Darius": {
+   "tiers": {
+    "0": [
+     "EscapePlan:S",
+     "BlueBarrier:S",
+     "LonelyWarrior:S",
+     "ARAM_DiveBomber:S",
+     "ARAM_MindtoMatter:S"
+    ],
+    "1": [
+     "DarkWind:S",
+     "ARAM_DawnbringersResolve:S",
+     "ARAM_Terror:S",
+     "Salvation:S",
+     "ARAM_TankEngine:S"
+    ],
+    "2": [
+     "FinalForm:S",
+     "ARAM_DrawYourSword:S",
+     "ARAM_Goliath:S",
+     "ARAM_StuckInHereWithMe:S",
+     "ARAM_FeyMagic:S"
+    ]
+   }
+  },
+  "augdyn:Yasuo:0": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 2.4331,
+     "tag": 0.2963,
+     "parts": {
+      "combo": 0.9839,
+      "dps": 1.1539,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.1142,
+     "tag": 0.1369,
+     "parts": {
+      "combo": 0.1256,
+      "dps": 3.0582,
+      "ehp": 0.0106
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 2.031,
+     "tag": 0.4075,
+     "parts": {
+      "combo": 0.4762,
+      "dps": 1.8077
+     },
+     "link": true
+    },
+    {
+     "name": "얼어붙은 건틀릿",
+     "score": 1.9237,
+     "tag": 0.9795,
+     "parts": {
+      "combo": 0.6516,
+      "dps": 0.446,
+      "ehp": 0.1326
+     }
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 1.914,
+     "tag": 0.1581,
+     "parts": {
+      "combo": 0.6866,
+      "dps": 1.2042
+     }
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 1.6758,
+     "tag": 0.3369,
+     "parts": {
+      "combo": 0.443,
+      "dps": 1.3542
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "얼어붙은 건틀릿",
+    "정수 약탈자",
+    "발걸음 분쇄기"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "워모그의 갑옷",
+    "발걸음 분쇄기",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "GiftoftheDrowned",
+    "pickedName": "가라앉은 자의 축복"
+   }
+  },
+  "augdyn:Yasuo:1": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.3116,
+     "tag": 1.1392,
+     "parts": {
+      "combo": 0.1511,
+      "dps": 2.9633,
+      "ehp": 0.0142
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.844,
+     "tag": 1.0599,
+     "parts": {
+      "combo": 0.6739,
+      "dps": 1.2319
+     }
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.6205,
+     "tag": 1.1578,
+     "parts": {
+      "combo": 0.4724,
+      "dps": 1.3638
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.6132,
+     "tag": 1.3926,
+     "parts": {
+      "combo": 0.4567,
+      "dps": 1.3155,
+      "ehp": 0.0177
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.7561,
+     "tag": 1.283,
+     "parts": {
+      "combo": 0.7853,
+      "dps": 0.9172,
+      "ehp": 0.091,
+      "mobility": 0.0336
+     }
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.486,
+     "tag": 1.3626,
+     "parts": {
+      "combo": 0.1889,
+      "dps": 1.6501
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "정수 약탈자",
+    "삼위일체",
+    "불경한 히드라",
+    "굶주린 히드라",
+    "거대한 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라",
+    "구인수의 격노검"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Yasuo:2": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 10.5563,
+     "tag": 0.3097,
+     "parts": {
+      "combo": 0.1242,
+      "dps": 3.5132,
+      "ehp": 0.0124
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 5.6739,
+     "tag": 0.3643,
+     "parts": {
+      "combo": 0.2893,
+      "dps": 1.7673,
+      "ehp": 0.1639
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "무한의 대검",
+     "score": 4.3925,
+     "tag": 0.342,
+     "parts": {
+      "combo": 0.2328,
+      "dps": 1.3785
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 4.3518,
+     "tag": 0.2926,
+     "parts": {
+      "combo": 0.4165,
+      "dps": 1.3154
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 4.1959,
+     "tag": 0.3832,
+     "parts": {
+      "combo": 0.3907,
+      "dps": 1.2553,
+      "ehp": 0.0152
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "고속 연사포",
+     "score": 4.1776,
+     "tag": 1.3623,
+     "parts": {
+      "dps": 1.2361,
+      "mobility": 0.0363
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "무한의 대검",
+    "불경한 히드라",
+    "윤 탈 야생화살",
+    "굶주린 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "불경한 히드라",
+    "경계",
+    "구인수의 격노검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DoubleTap",
+    "pickedName": "한 발에 두 놈"
+   }
+  },
+  "tiers:Yasuo": {
+   "tiers": {
+    "0": [
+     "GiftoftheDrowned:S",
+     "ARAM_Deft:S",
+     "FlowOfSpirit:S",
+     "ARAM_BluntForce:S",
+     "ARAM_Zealot:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "ARAM_Vulnerability:S",
+     "TakeemDownDownDown:S",
+     "CriticalRhythm:S",
+     "TheBoomAndTheBass:S"
+    ],
+    "2": [
+     "ARAM_DoubleTap:S",
+     "ARAM_DrawYourSword:S",
+     "ARAM_ClownCollege:S",
+     "GlassCannon:S",
+     "Upgrade_SwordOfBlossom:S"
+    ]
+   }
+  },
+  "augdyn:Vayne:0": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.081,
+     "tag": 2.49,
+     "parts": {
+      "combo": 0.1043,
+      "dps": 0.9993,
+      "ehp": 0.0155
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.6245,
+     "tag": 2.673,
+     "parts": {
+      "combo": 1.0412,
+      "dps": 0.3618,
+      "ehp": 0.1259,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.1507,
+     "tag": 3.073,
+     "parts": {
+      "combo": 0.1173,
+      "dps": 0.595,
+      "mobility": 0.0347
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.1015,
+     "tag": 2.931,
+     "parts": {
+      "combo": 0.1303,
+      "dps": 0.5941
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.1659,
+     "tag": 2.8345,
+     "parts": {
+      "combo": 0.7817,
+      "dps": 0.3168
+     }
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 2.8697,
+     "tag": 1.81,
+     "parts": {
+      "combo": 0.1019,
+      "dps": 0.6815
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "삼위일체",
+    "정수 약탈자",
+    "크라켄 학살자",
+    "윤 탈 야생화살",
+    "구인수의 격노검"
+   ],
+   "build": [
+    "광전사의 군화",
+    "윤 탈 야생화살",
+    "무한의 대검",
+    "루난의 허리케인",
+    "도미닉 경의 인사",
+    "몰락한 왕의 검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_Deft",
+    "pickedName": "능수능란"
+   }
+  },
+  "augdyn:Vayne:1": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 3.8413,
+     "tag": 1.6291,
+     "parts": {
+      "combo": 1.0694,
+      "dps": 0.4624,
+      "ehp": 0.1259,
+      "mobility": 0.0336
+     }
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 3.5582,
+     "tag": 1.5543,
+     "parts": {
+      "combo": 0.1355,
+      "dps": 1.0822,
+      "ehp": 0.0176
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.1131,
+     "tag": 2.0231,
+     "parts": {
+      "combo": 0.1694,
+      "dps": 0.801
+     },
+     "link": true
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.0946,
+     "tag": 1.5249,
+     "parts": {
+      "combo": 0.8208,
+      "dps": 0.3738
+     }
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 2.8794,
+     "tag": 1.9659,
+     "parts": {
+      "combo": 0.1525,
+      "dps": 0.7269,
+      "mobility": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 2.8213,
+     "tag": 1.3475,
+     "parts": {
+      "combo": 0.1325,
+      "dps": 0.8207
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "정수 약탈자",
+    "크라켄 학살자",
+    "구인수의 격노검"
+   ],
+   "build": [
+    "광전사의 군화",
+    "불경한 히드라",
+    "윤 탈 야생화살",
+    "루난의 허리케인",
+    "무한의 대검",
+    "도미닉 경의 인사"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Vayne:2": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 3.934,
+     "tag": 2.4932,
+     "parts": {
+      "combo": 1.0638,
+      "dps": 0.4324,
+      "ehp": 0.1334,
+      "mobility": 0.0455
+     }
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.1809,
+     "tag": 2.3241,
+     "parts": {
+      "combo": 0.813,
+      "dps": 0.368,
+      "ehp": 0.0122
+     }
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.9821,
+     "tag": 2.7003,
+     "parts": {
+      "combo": 0.5332,
+      "dps": 0.4876,
+      "ehp": 0.0257
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 2.9786,
+     "tag": 2.7169,
+     "parts": {
+      "combo": 0.3836,
+      "dps": 0.5882,
+      "ehp": 0.2295
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 2.8586,
+     "tag": 2.6339,
+     "parts": {
+      "combo": 0.4034,
+      "dps": 0.5314,
+      "ehp": 0.177
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.9781,
+     "tag": 1.9395,
+     "parts": {
+      "combo": 0.1293,
+      "dps": 1.1455,
+      "ehp": 0.0222
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "정수 약탈자",
+    "굶주린 히드라",
+    "거대한 히드라",
+    "몰락한 왕의 검",
+    "발걸음 분쇄기"
+   ],
+   "build": [
+    "광전사의 군화",
+    "윤 탈 야생화살",
+    "몰락한 왕의 검",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DrawYourSword",
+    "pickedName": "검을 뽑아라"
+   }
+  },
+  "tiers:Vayne": {
+   "tiers": {
+    "0": [
+     "ARAM_Deft:S",
+     "FlowOfSpirit:S",
+     "ForgedByTheMaster:S",
+     "GiftoftheDrowned:S",
+     "ARAM_BluntForce:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "ARAM_Vulnerability:S",
+     "CriticalRhythm:S",
+     "TickleMonster:S",
+     "StillHere:S"
+    ],
+    "2": [
+     "ARAM_DrawYourSword:S",
+     "Upgrade_SwordOfBlossom:S",
+     "ARAM_ClownCollege:S",
+     "ARAM_DoubleTap:S",
+     "ARAM_BladeWaltz:S"
+    ]
+   }
+  },
+  "augdyn:Nami:0": {
+   "top": [
+    {
+     "name": "불타는 향로",
+     "score": 1.8321,
+     "tag": 1.678,
+     "parts": {
+      "combo": 0.0297,
+      "dps": 0.3694,
+      "support": 0.4325,
+      "mobility": 0.0353
+     }
+    },
+    {
+     "name": "리치베인",
+     "score": 1.4532,
+     "tag": 2.11,
+     "parts": {
+      "combo": 0.1588,
+      "dps": 0.1382,
+      "support": 0.0523,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "구원",
+     "score": 1.3723,
+     "tag": 1.92,
+     "parts": {
+      "combo": 0.1033,
+      "dps": 0.0402,
+      "support": 0.128
+     }
+    },
+    {
+     "name": "헬리아의 메아리",
+     "score": 1.2867,
+     "tag": 1.875,
+     "parts": {
+      "combo": 0.0231,
+      "dps": 0.0522,
+      "ehp": 0.0814,
+      "support": 0.1905
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.3339,
+     "tag": 1.856,
+     "parts": {
+      "combo": 0.161,
+      "dps": 0.0535,
+      "support": 0.0471,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.3134,
+     "tag": 1.96,
+     "parts": {
+      "combo": 0.132,
+      "dps": 0.1907,
+      "support": 0.0523
+     }
+    }
+   ],
+   "raw": [
+    "불타는 향로",
+    "리치베인",
+    "구원",
+    "폭풍 쇄도",
+    "루덴의 메아리",
+    "헬리아의 메아리"
+   ],
+   "build": [
+    "신속의 장화",
+    "불타는 향로",
+    "리안드리의 고통",
+    "지평선의 초점",
+    "균열 생성기",
+    "제국의 명령"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DiveBomber",
+    "pickedName": "폭격기"
+   }
+  },
+  "augdyn:Nami:1": {
+   "top": [
+    {
+     "name": "불타는 향로",
+     "score": 1.8321,
+     "tag": 1.678,
+     "parts": {
+      "combo": 0.0281,
+      "dps": 0.3694,
+      "support": 0.4097,
+      "mobility": 0.0353
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.4746,
+     "tag": 1.856,
+     "parts": {
+      "combo": 0.1988,
+      "dps": 0.0535,
+      "support": 0.0446,
+      "mobility": 0.0529
+     },
+     "link": true
+    },
+    {
+     "name": "리치베인",
+     "score": 1.4532,
+     "tag": 2.11,
+     "parts": {
+      "combo": 0.1505,
+      "dps": 0.1382,
+      "support": 0.0496,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.359,
+     "tag": 1.372,
+     "parts": {
+      "combo": 0.2246,
+      "dps": 0.0758,
+      "support": 0.0471
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "구원",
+     "score": 1.3723,
+     "tag": 1.92,
+     "parts": {
+      "combo": 0.0979,
+      "dps": 0.0402,
+      "support": 0.1212
+     }
+    },
+    {
+     "name": "그림자불꽃",
+     "score": 1.2919,
+     "tag": 1.692,
+     "parts": {
+      "combo": 0.155,
+      "dps": 0.0613,
+      "support": 0.0545
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "불타는 향로",
+    "폭풍 쇄도",
+    "리치베인",
+    "구원",
+    "공허의 지팡이",
+    "루덴의 메아리"
+   ],
+   "build": [
+    "마법사의 신발",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "그림자불꽃",
+    "리치베인",
+    "라바돈의 죽음모자"
+   ],
+   "input": {
+    "pickedAug": "ChainReaction",
+    "pickedName": "연쇄 반응"
+   }
+  },
+  "augdyn:Nami:2": {
+   "top": [
+    {
+     "name": "리치베인",
+     "score": 1.5936,
+     "tag": 1.6385,
+     "parts": {
+      "combo": 0.1547,
+      "dps": 0.1382,
+      "support": 0.0458,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 1.5851,
+     "tag": 0.7894,
+     "parts": {
+      "combo": 0.2129,
+      "dps": 0.2415,
+      "ehp": 0.1221,
+      "support": 0.0275
+     }
+    },
+    {
+     "name": "폭풍 쇄도",
+     "score": 1.4874,
+     "tag": 1.456,
+     "parts": {
+      "combo": 0.1551,
+      "dps": 0.0535,
+      "support": 0.0412,
+      "mobility": 0.0529
+     }
+    },
+    {
+     "name": "루덴의 메아리",
+     "score": 1.4605,
+     "tag": 1.586,
+     "parts": {
+      "combo": 0.1312,
+      "dps": 0.1907,
+      "support": 0.0458
+     }
+    },
+    {
+     "name": "라바돈의 죽음모자",
+     "score": 1.3814,
+     "tag": 1.5,
+     "parts": {
+      "combo": 0.1242,
+      "dps": 0.06,
+      "support": 0.0774
+     }
+    },
+    {
+     "name": "공허의 지팡이",
+     "score": 1.3633,
+     "tag": 1.337,
+     "parts": {
+      "combo": 0.1396,
+      "dps": 0.0758,
+      "support": 0.0435
+     }
+    }
+   ],
+   "raw": [
+    "리치베인",
+    "리안드리의 고통",
+    "폭풍 쇄도",
+    "루덴의 메아리",
+    "라바돈의 죽음모자",
+    "공허의 지팡이"
+   ],
+   "build": [
+    "마법사의 신발",
+    "라바돈의 죽음모자",
+    "리치베인",
+    "공허의 지팡이",
+    "폭풍 쇄도",
+    "지평선의 초점"
+   ],
+   "input": {
+    "pickedAug": "ARAM_ClownCollege",
+    "pickedName": "광대 대학"
+   }
+  },
+  "tiers:Nami": {
+   "tiers": {
+    "0": [
+     "ARAM_DiveBomber:S",
+     "ARAM_SlimeTime:S",
+     "ARAM_Flashbang:S",
+     "ARAM_SonicBoom:S",
+     "ARAM_Firefox:S"
+    ],
+    "1": [
+     "ChainReaction:S",
+     "PinballSnowball:S",
+     "BrassBlast:S",
+     "Salvation:S",
+     "ARAM_Terror:S"
+    ],
+    "2": [
+     "ARAM_ClownCollege:S",
+     "ARAM_BladeWaltz:S",
+     "OminousPact:S",
+     "ARAM_StuckInHereWithMe:S",
+     "ARAM_FeyMagic:S"
+    ]
+   }
+  },
+  "augdyn:Varus:0": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.8659,
+     "tag": 2.141,
+     "parts": {
+      "combo": 0.0588,
+      "dps": 2.7061,
+      "ehp": 0.0167
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.4169,
+     "tag": 2.055,
+     "parts": {
+      "combo": 0.0662,
+      "dps": 1.3705,
+      "mobility": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.2336,
+     "tag": 2.374,
+     "parts": {
+      "combo": 0.6681,
+      "dps": 0.6631,
+      "ehp": 0.1196,
+      "mobility": 0.0395
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.1595,
+     "tag": 2.095,
+     "parts": {
+      "dps": 1.2768,
+      "mobility": 0.0434
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.09,
+     "tag": 2.361,
+     "parts": {
+      "combo": 0.0736,
+      "dps": 1.1182
+     }
+    },
+    {
+     "name": "경계",
+     "score": 3.0885,
+     "tag": 2.0255,
+     "parts": {
+      "combo": 0.1477,
+      "dps": 1.115,
+      "ehp": 0.0931
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "크라켄 학살자",
+    "삼위일체",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ForgedByTheMaster",
+    "pickedName": "장인의 솜씨"
+   }
+  },
+  "augdyn:Varus:1": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.384,
+     "tag": 1.4322,
+     "parts": {
+      "combo": 0.0733,
+      "dps": 1.8698,
+      "ehp": 0.0264
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.9026,
+     "tag": 1.8236,
+     "parts": {
+      "combo": 0.0916,
+      "dps": 1.1976
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6683,
+     "tag": 1.6097,
+     "parts": {
+      "combo": 0.0824,
+      "dps": 1.145,
+      "mobility": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 3.5198,
+     "tag": 1.2359,
+     "parts": {
+      "combo": 0.0835,
+      "dps": 1.1451
+     },
+     "link": true
+    },
+    {
+     "name": "경계",
+     "score": 3.4322,
+     "tag": 1.3905,
+     "parts": {
+      "combo": 0.1599,
+      "dps": 1.0159,
+      "ehp": 0.0931
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.1852,
+     "tag": 1.2888,
+     "parts": {
+      "combo": 0.1374,
+      "dps": 0.9566
+     },
+     "link": true
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "크라켄 학살자",
+    "구인수의 격노검",
+    "경계",
+    "무한의 대검"
+   ],
+   "build": [
+    "광전사의 군화",
+    "불경한 히드라",
+    "윤 탈 야생화살",
+    "루난의 허리케인",
+    "무한의 대검",
+    "도미닉 경의 인사"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Varus:2": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.1624,
+     "tag": 1.8174,
+     "parts": {
+      "combo": 0.0701,
+      "dps": 1.982,
+      "ehp": 0.0303
+     },
+     "link": true
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.445,
+     "tag": 2.6445,
+     "parts": {
+      "combo": 0.1677,
+      "dps": 1.1395,
+      "ehp": 0.2182
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.1832,
+     "tag": 2.5596,
+     "parts": {
+      "combo": 0.2449,
+      "dps": 0.9732,
+      "ehp": 0.0347
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.0563,
+     "tag": 2.0996,
+     "parts": {
+      "combo": 0.2502,
+      "dps": 1.0096,
+      "ehp": 0.0133
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0538,
+     "tag": 2.5604,
+     "parts": {
+      "combo": 0.1831,
+      "dps": 0.9214,
+      "ehp": 0.17
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.0148,
+     "tag": 2.3885,
+     "parts": {
+      "combo": 0.4705,
+      "dps": 0.5742,
+      "ehp": 0.129,
+      "mobility": 0.0455
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "굶주린 히드라",
+    "불경한 히드라",
+    "발걸음 분쇄기",
+    "삼위일체"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "구인수의 격노검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DrawYourSword",
+    "pickedName": "검을 뽑아라"
+   }
+  },
+  "tiers:Varus": {
+   "tiers": {
+    "0": [
+     "ForgedByTheMaster:S",
+     "ARAM_Deft:S",
+     "FlowOfSpirit:S",
+     "ARAM_BluntForce:S",
+     "GiftoftheDrowned:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "ARAM_Vulnerability:S",
+     "CriticalRhythm:S",
+     "StillHere:S",
+     "BurstingTeeth:S"
+    ],
+    "2": [
+     "ARAM_DrawYourSword:S",
+     "ARAM_DoubleTap:S",
+     "Upgrade_SwordOfBlossom:S",
+     "ARAM_GiantSlayer:S",
+     "GlassCannon:S"
+    ]
+   }
+  },
+  "augdyn:Caitlyn:0": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 6.4833,
+     "tag": 2.2855,
+     "parts": {
+      "combo": 0.0869,
+      "dps": 2.3082,
+      "ehp": 0.0142
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.8583,
+     "tag": 2.659,
+     "parts": {
+      "combo": 0.0186,
+      "dps": 1.1699,
+      "mobility": 0.0428
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.7482,
+     "tag": 2.319,
+     "parts": {
+      "combo": 0.0977,
+      "dps": 1.1414,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.6732,
+     "tag": 2.024,
+     "parts": {
+      "combo": 0.6397,
+      "dps": 0.8797,
+      "ehp": 0.119,
+      "mobility": 0.0395
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.7247,
+     "tag": 2.558,
+     "parts": {
+      "combo": 0.5073,
+      "dps": 0.8861
+     }
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.3697,
+     "tag": 2.3835,
+     "parts": {
+      "combo": 0.1287,
+      "dps": 0.9561
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "크라켄 학살자",
+    "정수 약탈자",
+    "삼위일체",
+    "윤 탈 야생화살"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "루난의 허리케인",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ForgedByTheMaster",
+    "pickedName": "장인의 솜씨"
+   }
+  },
+  "augdyn:Caitlyn:1": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.4031,
+     "tag": 1.4827,
+     "parts": {
+      "combo": 0.1081,
+      "dps": 1.7538,
+      "ehp": 0.0213
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.9347,
+     "tag": 1.8314,
+     "parts": {
+      "combo": 0.1551,
+      "dps": 1.108
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.6286,
+     "tag": 1.7021,
+     "parts": {
+      "combo": 0.1216,
+      "dps": 1.0347,
+      "mobility": 0.0342
+     },
+     "link": true
+    },
+    {
+     "name": "무한의 대검",
+     "score": 3.6083,
+     "tag": 1.525,
+     "parts": {
+      "combo": 0.2319,
+      "dps": 0.975
+     },
+     "link": true
+    },
+    {
+     "name": "폭풍갈퀴",
+     "score": 3.3914,
+     "tag": 1.6954,
+     "parts": {
+      "combo": 0.1551,
+      "dps": 0.9201,
+      "mobility": 0.1112
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.5187,
+     "tag": 1.4281,
+     "parts": {
+      "combo": 0.405,
+      "dps": 0.8307
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "크라켄 학살자",
+    "무한의 대검",
+    "정수 약탈자",
+    "경계"
+   ],
+   "build": [
+    "광전사의 군화",
+    "무한의 대검",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "도미닉 경의 인사",
+    "불경한 히드라"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Caitlyn:2": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.2717,
+     "tag": 1.8679,
+     "parts": {
+      "combo": 0.1011,
+      "dps": 1.7328,
+      "ehp": 0.0253
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 3.4765,
+     "tag": 2.5862,
+     "parts": {
+      "combo": 0.1817,
+      "dps": 1.0161,
+      "ehp": 0.2165
+     },
+     "link": true
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 3.3242,
+     "tag": 2.0376,
+     "parts": {
+      "combo": 0.3236,
+      "dps": 0.9641,
+      "ehp": 0.0117
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 3.3133,
+     "tag": 2.4987,
+     "parts": {
+      "combo": 0.2778,
+      "dps": 0.9053,
+      "ehp": 0.0294
+     },
+     "link": true
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 3.0868,
+     "tag": 2.5326,
+     "parts": {
+      "combo": 0.1999,
+      "dps": 0.819,
+      "ehp": 0.1674
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 3.1544,
+     "tag": 2.2273,
+     "parts": {
+      "combo": 0.3913,
+      "dps": 0.7615,
+      "ehp": 0.0136
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "거대한 히드라",
+    "불경한 히드라",
+    "굶주린 히드라",
+    "삼위일체",
+    "정수 약탈자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "도미닉 경의 인사",
+    "윤 탈 야생화살",
+    "불경한 히드라",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DrawYourSword",
+    "pickedName": "검을 뽑아라"
+   }
+  },
+  "tiers:Caitlyn": {
+   "tiers": {
+    "0": [
+     "ForgedByTheMaster:S",
+     "GiftoftheDrowned:S",
+     "ARAM_Deft:S",
+     "FlowOfSpirit:S",
+     "ARAM_BluntForce:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "ARAM_Vulnerability:S",
+     "CriticalRhythm:S",
+     "StillHere:S",
+     "BurstingTeeth:S"
+    ],
+    "2": [
+     "ARAM_DrawYourSword:S",
+     "Upgrade_SwordOfBlossom:S",
+     "ARAM_DoubleTap:S",
+     "ARAM_GiantSlayer:S",
+     "GlassCannon:S"
+    ]
+   }
+  },
+  "augdyn:Jhin:0": {
+   "top": [
+    {
+     "name": "삼위일체",
+     "score": 1.805,
+     "tag": 0.2695,
+     "parts": {
+      "combo": 0.4455,
+      "dps": 0.6489,
+      "mobility": 0.0395
+     }
+    },
+    {
+     "name": "발걸음 분쇄기",
+     "score": 1.4356,
+     "tag": 0.2889,
+     "parts": {
+      "combo": 0.3597,
+      "dps": 0.4932
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "도미닉 경의 인사",
+     "score": 1.48,
+     "tag": 0.2117,
+     "parts": {
+      "combo": 0.3666,
+      "dps": 0.5369
+     }
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 1.4751,
+     "tag": 0.2769,
+     "parts": {
+      "combo": 0.2986,
+      "dps": 0.5931
+     }
+    },
+    {
+     "name": "거대한 히드라",
+     "score": 1.3363,
+     "tag": 0.3066,
+     "parts": {
+      "combo": 0.2818,
+      "dps": 0.5091
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "세릴다의 원한",
+     "score": 1.4022,
+     "tag": 0.1915,
+     "parts": {
+      "combo": 0.3257,
+      "dps": 0.5203,
+      "control": 0.0833
+     }
+    }
+   ],
+   "raw": [
+    "삼위일체",
+    "도미닉 경의 인사",
+    "정수 약탈자",
+    "발걸음 분쇄기",
+    "세릴다의 원한",
+    "칠흑의 양날 도끼"
+   ],
+   "build": [
+    "광전사의 군화",
+    "워모그의 갑옷",
+    "지배자의 피갑옷",
+    "정수 약탈자",
+    "루난의 허리케인",
+    "무한의 대검"
+   ],
+   "input": {
+    "pickedAug": "GiftoftheDrowned",
+    "pickedName": "가라앉은 자의 축복"
+   }
+  },
+  "augdyn:Jhin:1": {
+   "top": [
+    {
+     "name": "굶주린 히드라",
+     "score": 2.2582,
+     "tag": 1.4115,
+     "parts": {
+      "combo": 0.3215,
+      "dps": 0.5821,
+      "ehp": 0.017
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "정수 약탈자",
+     "score": 2.3486,
+     "tag": 1.4558,
+     "parts": {
+      "combo": 0.318,
+      "dps": 0.6312
+     }
+    },
+    {
+     "name": "무한의 대검",
+     "score": 2.1638,
+     "tag": 1.455,
+     "parts": {
+      "combo": 0.2533,
+      "dps": 0.6076
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "불경한 히드라",
+     "score": 2.1241,
+     "tag": 1.2216,
+     "parts": {
+      "combo": 0.2925,
+      "dps": 0.587
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "삼위일체",
+     "score": 2.1792,
+     "tag": 1.1934,
+     "parts": {
+      "combo": 0.345,
+      "dps": 0.5488,
+      "ehp": 0.1159,
+      "mobility": 0.0336
+     }
+    },
+    {
+     "name": "도미닉 경의 인사",
+     "score": 2.1064,
+     "tag": 1.08,
+     "parts": {
+      "combo": 0.351,
+      "dps": 0.5316
+     }
+    }
+   ],
+   "raw": [
+    "정수 약탈자",
+    "굶주린 히드라",
+    "삼위일체",
+    "무한의 대검",
+    "불경한 히드라",
+    "도미닉 경의 인사"
+   ],
+   "build": [
+    "광전사의 군화",
+    "불경한 히드라",
+    "도미닉 경의 인사",
+    "무한의 대검",
+    "루난의 허리케인",
+    "그림자 검"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Jhin:2": {
+   "top": [
+    {
+     "name": "정수 약탈자",
+     "score": 2.5553,
+     "tag": 1.4558,
+     "parts": {
+      "combo": 0.3275,
+      "dps": 0.6852
+     }
+    },
+    {
+     "name": "무한의 대검",
+     "score": 2.4072,
+     "tag": 1.455,
+     "parts": {
+      "combo": 0.2561,
+      "dps": 0.6694
+     },
+     "link": true
+    },
+    {
+     "name": "굶주린 히드라",
+     "score": 2.3499,
+     "tag": 1.4115,
+     "parts": {
+      "combo": 0.3221,
+      "dps": 0.5999,
+      "ehp": 0.0168
+     },
+     "link": true
+    },
+    {
+     "name": "몰락한 왕의 검",
+     "score": 2.3351,
+     "tag": 1.4741,
+     "parts": {
+      "combo": 0.1247,
+      "dps": 0.7311,
+      "ehp": 0.0124
+     }
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 2.208,
+     "tag": 1.9861,
+     "parts": {
+      "combo": 0.192,
+      "dps": 0.5233
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "삼위일체",
+     "score": 2.3072,
+     "tag": 1.503,
+     "parts": {
+      "combo": 0.3376,
+      "dps": 0.5451,
+      "ehp": 0.1159,
+      "mobility": 0.0395
+     }
+    }
+   ],
+   "raw": [
+    "정수 약탈자",
+    "무한의 대검",
+    "굶주린 히드라",
+    "몰락한 왕의 검",
+    "삼위일체",
+    "불경한 히드라"
+   ],
+   "build": [
+    "광전사의 군화",
+    "무한의 대검",
+    "도미닉 경의 인사",
+    "루난의 허리케인",
+    "윤 탈 야생화살",
+    "불경한 히드라"
+   ],
+   "input": {
+    "pickedAug": "BigShot",
+    "pickedName": "묵직한 한 방"
+   }
+  },
+  "tiers:Jhin": {
+   "tiers": {
+    "0": [
+     "GiftoftheDrowned:S",
+     "ARAM_BluntForce:S",
+     "ForgedByTheMaster:S",
+     "ARAM_escAPADe:S",
+     "TrustyWeapon:S"
+    ],
+    "1": [
+     "HeavyIsTheCrown:S",
+     "CrimsonCobalt:S",
+     "BurstingTeeth:S",
+     "TakeemDownDownDown:S",
+     "BEES:S"
+    ],
+    "2": [
+     "BigShot:S",
+     "ARAM_DrawYourSword:S",
+     "ARAM_GiantSlayer:S",
+     "GlassCannon:S",
+     "ARAM_ClownCollege:S"
+    ]
+   }
+  },
+  "augdyn:Kayle:0": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 3.7949,
+     "tag": 0.4856,
+     "parts": {
+      "combo": 0.0751,
+      "dps": 2.3591,
+      "ehp": 0.0127
+     },
+     "link": true
+    },
+    {
+     "name": "리치베인",
+     "score": 2.8644,
+     "tag": 2.4975,
+     "parts": {
+      "combo": 0.7244,
+      "dps": 0.4355,
+      "ehp": 0.0084,
+      "support": 0.0516,
+      "mobility": 0.0529
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 2.594,
+     "tag": 0.5775,
+     "parts": {
+      "combo": 0.8147,
+      "dps": 0.6508,
+      "ehp": 0.1114,
+      "mobility": 0.0395
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "내셔의 이빨",
+     "score": 2.6575,
+     "tag": 2.568,
+     "parts": {
+      "combo": 0.1126,
+      "dps": 0.975,
+      "ehp": 0.0067,
+      "support": 0.0412
+     }
+    },
+    {
+     "name": "황혼과 새벽",
+     "score": 2.3073,
+     "tag": 2.0895,
+     "parts": {
+      "combo": 0.4691,
+      "dps": 0.4348,
+      "ehp": 0.1204,
+      "support": 0.0309
+     }
+    },
+    {
+     "name": "리안드리의 고통",
+     "score": 2.1911,
+     "tag": 0.7875,
+     "parts": {
+      "combo": 0.7313,
+      "dps": 0.418,
+      "ehp": 0.1054,
+      "support": 0.0309
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "리치베인",
+    "내셔의 이빨",
+    "삼위일체",
+    "황혼과 새벽",
+    "루난의 허리케인"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "구인수의 격노검",
+    "경계",
+    "루난의 허리케인",
+    "윤 탈 야생화살"
+   ],
+   "input": {
+    "pickedAug": "ForgedByTheMaster",
+    "pickedName": "장인의 솜씨"
+   }
+  },
+  "augdyn:Kayle:1": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 4.3496,
+     "tag": 1.2493,
+     "parts": {
+      "combo": 0.0898,
+      "dps": 1.6161,
+      "ehp": 0.0198
+     },
+     "link": true
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 3.3605,
+     "tag": 1.1895,
+     "parts": {
+      "combo": 0.1179,
+      "dps": 1.1608,
+      "ehp": 0.0033,
+      "support": 0.0185
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.3231,
+     "tag": 1.6004,
+     "parts": {
+      "combo": 0.1122,
+      "dps": 1.0779
+     },
+     "link": true
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.1586,
+     "tag": 1.5253,
+     "parts": {
+      "combo": 0.101,
+      "dps": 1.0279,
+      "mobility": 0.0353
+     },
+     "link": true
+    },
+    {
+     "name": "삼위일체",
+     "score": 3.1453,
+     "tag": 1.3673,
+     "parts": {
+      "combo": 0.5549,
+      "dps": 0.5868,
+      "ehp": 0.1111,
+      "mobility": 0.0336
+     }
+    },
+    {
+     "name": "내셔의 이빨",
+     "score": 3.1288,
+     "tag": 1.7736,
+     "parts": {
+      "combo": 0.1347,
+      "dps": 0.9359,
+      "ehp": 0.0087,
+      "support": 0.0493
+     }
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "구인수의 격노검",
+    "윤 탈 야생화살",
+    "크라켄 학살자",
+    "삼위일체",
+    "내셔의 이빨"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "무한의 대검",
+    "윤 탈 야생화살",
+    "루난의 허리케인",
+    "도미닉 경의 인사"
+   ],
+   "input": {
+    "pickedAug": "HeavyIsTheCrown",
+    "pickedName": "왕관의 무게"
+   }
+  },
+  "augdyn:Kayle:2": {
+   "top": [
+    {
+     "name": "몰락한 왕의 검",
+     "score": 5.9841,
+     "tag": 0.3427,
+     "parts": {
+      "combo": 0.0751,
+      "dps": 1.8138,
+      "ehp": 0.0153
+     },
+     "link": true
+    },
+    {
+     "name": "윤 탈 야생화살",
+     "score": 3.8494,
+     "tag": 0.3019,
+     "parts": {
+      "combo": 0.0938,
+      "dps": 1.1444
+     },
+     "link": true
+    },
+    {
+     "name": "루난의 허리케인",
+     "score": 3.6058,
+     "tag": 2.0184,
+     "parts": {
+      "dps": 0.8772,
+      "mobility": 0.0441
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "구인수의 격노검",
+     "score": 3.6431,
+     "tag": 0.3154,
+     "parts": {
+      "combo": 0.0985,
+      "dps": 1.076,
+      "ehp": 0.0025,
+      "support": 0.0155
+     }
+    },
+    {
+     "name": "고속 연사포",
+     "score": 3.3272,
+     "tag": 1.7308,
+     "parts": {
+      "dps": 0.8262,
+      "mobility": 0.0353
+     },
+     "link": true,
+     "tie": "점수 비슷 → 증강 연계 우선"
+    },
+    {
+     "name": "크라켄 학살자",
+     "score": 3.3181,
+     "tag": 0.3633,
+     "parts": {
+      "combo": 0.0845,
+      "dps": 0.9713,
+      "mobility": 0.0353
+     },
+     "tie": "점수 비슷 → 라이엇 추천 우선"
+    }
+   ],
+   "raw": [
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "구인수의 격노검",
+    "루난의 허리케인",
+    "고속 연사포",
+    "크라켄 학살자"
+   ],
+   "build": [
+    "광전사의 군화",
+    "몰락한 왕의 검",
+    "윤 탈 야생화살",
+    "루난의 허리케인",
+    "무한의 대검",
+    "경계"
+   ],
+   "input": {
+    "pickedAug": "ARAM_DoubleTap",
+    "pickedName": "한 발에 두 놈"
+   }
   },
   "tiers:Kayle": {
    "tiers": {
