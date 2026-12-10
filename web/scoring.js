@@ -34,17 +34,26 @@
   // 둘 다 이 엔진에 이미 있던 값에서 가져왔다 (새 상수를 만들지 않았다).
   const HS_MEDIAN = 0.065;
   const _hsMemo = new Map();
-  function healShieldW(champ) {
-    if (!champ || !champ.spells || typeof Stats === "undefined" || !Stats.evaluate) return 0;
+  // 두 가지를 갈라 돌려준다 (v0.1.96 Step 5 잔여):
+  //   sup   아군 지원 지표(support)의 가중치 — 아군에게 준 회복·보호막·보호·아군이 더 넣은 피해 전부
+  //   hs    회복·보호막 효과 증가(HSP·보호막 증가%) 아이템의 가치 — 그 아이템이 실제로 키워 주는 몫만
+  // 예전에는 하나였다. 그래서 저항 감소로 아군 피해만 올려 주는 챔피언도 '회복·보호막 효과' 아이템이
+  // 좋아 보였고, 무적 궁극기(타릭·케일)도 같은 값을 받았다. 무적과 아군 피해는 HSP 로 커지지 않는다.
+  function allyW(champ) {
+    const zero = { sup: 0, hs: 0 };
+    if (!champ || !champ.spells || typeof Stats === "undefined" || !Stats.evaluate) return zero;
     if (_hsMemo.has(champ.id)) return _hsMemo.get(champ.id);
-    let v = 0;
+    let v = zero;
     try {
       const m = Stats.evaluate(champ, 18, [], [], { aram: true }).m;
-      v = Math.min(1, (m.support || 0) / (m.ehp || 1) / HS_MEDIAN);  // 아군 회복·보호막·강화만
-    } catch { v = 0; }
+      const ehp = m.ehp || 1;
+      v = { sup: Math.min(1, (m.support || 0) / ehp / HS_MEDIAN),
+            hs: Math.min(1, ((m.shield || 0) + (m.heal || 0)) / ehp / HS_MEDIAN) };
+    } catch { v = zero; }
     _hsMemo.set(champ.id, v);
     return v;
   }
+  function healShieldW(champ) { return allyW(champ).hs; }
   const BASELINE = { HASTE: 0.3, ULT: 0.3, MS: 0.2, TRUE: 0.3 };
   const TRAIT_BOOST = 0.4; // 스킬 특성 강도가 가중치에 더해지는 비율
   const RARITY_BONUS = { 0: 0, 1: 0.1, 2: 0.2 };
@@ -166,7 +175,14 @@
       for (const [t, v] of Object.entries(ROLE_PRESET[role] || {})) w[t] = Math.max(w[t], v);
     }
     // 역할군이 아니라 실제 스킬이 정하는 회복·보호막 가중치. 아래 traits 가 여기에 더 얹힌다
-    w.HEALSHIELD = Math.max(w.HEALSHIELD, healShieldW(champ));
+    const aw = allyW(champ);
+    w.HEALSHIELD = Math.max(w.HEALSHIELD, aw.hs);
+    // 아군 지원 지표의 가중치는 따로 둔다 — 회복·보호막 효과(%) 아이템이 못 키우는 몫(무적·아군 피해)도
+    // 아군에게는 똑같이 값이 있어서, 지표 가중치에서까지 빼면 그 챔피언의 지원이 통째로 사라진다
+    w.ALLYSUP = Math.max(w.ALLYSUP || 0, aw.sup, w.HEALSHIELD);
+    // 이 챔피언이 아군에게 회복·보호막을 실제로 주는가. 회복·보호막 효과(%)가 아군 지원을 키우는 것은
+    // 그런 챔피언뿐이라, 아래 metricWeights 가 이 표시를 보고 둘을 잇는다
+    w._allyHS = aw.hs > 0 ? 1 : 0;
     w.CRIT *= 0.3 + 0.7 * ad;
     w.AS *= 0.3 + 0.7 * ad;
     w.LETHAL *= 0.3 + 0.7 * ad;
@@ -180,6 +196,10 @@
     for (const [t, v] of Object.entries((TRAIT_OVERRIDE && TRAIT_OVERRIDE[champ.id]) || champ.traits || {})) if (t in w) w[t] += TRAIT_BOOST * v;
     if (champ.partype !== "마나") w.MANA = 0;
     for (const t of tags) w[t] = Math.min(1.5, round(w[t]));
+    // ALLYSUP 는 태그가 아니라 지표 가중치라 위 반올림·상한 줄이 건드리지 않는다. 여기서 같은 손질을 한다.
+    // 특성(traits)이 회복·보호막 가중치를 올렸으면 그만큼은 아군 지원 지표에도 실린다 — 회복·보호막을
+    // 잘 주는 챔피언은 아군 지원 자체도 잘한다는 뜻이라서, 둘이 어긋나지 않게 아래를 바닥으로 둔다
+    w.ALLYSUP = Math.min(1.5, round(Math.max(w.ALLYSUP || 0, w.HEALSHIELD || 0)));
     return w;
   }
 
@@ -647,7 +667,14 @@
       combo: (iw.AP || 0) + (iw.AD || 0) + 0.5 * ((iw.LETHAL || 0) + (iw.MPEN || 0)) + 0.3 * (iw.HASTE || 0) + critSkill,
       dps: (iw.AS || 0) + critAtk + 0.5 * (iw.ONHIT || 0) + 0.3 * (iw.AD || 0),
       ehp: ((iw.HP || 0) + (iw.ARMOR || 0) + (iw.MR || 0)) / 2,
-      support: iw.HEALSHIELD || 0,
+      // 아군 지원 지표는 ALLYSUP 가 몫을 정한다 (회복·보호막 효과 아이템 가치인 HEALSHIELD 와 다르다).
+      // 다만 아군에게 회복·보호막을 주는 챔피언(_allyHS)에게는 회복·보호막 효과(%)가 아군 지원을 실제로
+      // 키우므로 증강이 올린 HEALSHIELD 도 같이 본다. 그렇지 않은 챔피언에게까지 이으면, 자기 보호막
+      // 증강(도주 계획·최종 형태)이 아군 지원 지표의 몫을 올려 저항 감소로 아군 피해를 내는 아이템이
+      // 엉뚱하게 1순위가 된다 — 2026-12-10 다리우스·가렌의 칠흑의 양날 도끼가 그랬다 (수정 후보 26의 실제 기전).
+      // 예전 가중치만 있는 호출(ALLYSUP 를 안 넣고 부른 곳)에서는 예전처럼 HEALSHIELD 를 쓴다
+      support: iw.ALLYSUP == null ? (iw.HEALSHIELD || 0)
+        : (iw._allyHS > 0 ? Math.max(iw.ALLYSUP, iw.HEALSHIELD || 0) : iw.ALLYSUP),
       mobility: 0.4 * (iw.MS || 0),  // 기동성은 피해·생존보다 덜 중요하게
       control: 0.8 * (iw.CC || 0),
     };

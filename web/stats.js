@@ -365,7 +365,8 @@
   function effectValue(e, rank, L, t) {
     const i = Math.max(0, rank - 1);
     if (e.tree) return evalTree(e.tree[Math.min(i, e.tree.length - 1)], L, t);
-    let v = e.base[Math.min(i, e.base.length - 1)] || 0;
+    // 크기를 스스로 정하는 효과(보호 guard: 시간 × 받는 피해)는 base 가 없다 — 0 에서 시작한다
+    let v = e.base ? e.base[Math.min(i, e.base.length - 1)] || 0 : 0;
     if (e.lvl) v += e.lvl[0] + (e.lvl[1] - e.lvl[0]) * (L - 1) / 17;
     for (const [k, arr] of entriesOf(e.ratios)) v += arr[Math.min(i, arr.length - 1)] * statFor(k, t);
     return v;
@@ -815,7 +816,7 @@
     const lowAmp = cv.lowHpAt ? (cv.lowHpMagicTrueAmp || 0) * targetBelowShare(cv.lowHpAt) : 0;
     const trueMit = 1 + (cv.trueDmgMult || 0) + lowAmp;
     const ranks = ranksAt(L, champ.spells);
-    const out = { spells: [], combo: 0, comboRaw: 0, skillDps: 0, autoHit: 0, shield: 0, heal: 0, kitShield: 0, kitHeal: 0, spellOnhit: 0, allyDmg: 0, selfShield: 0, selfHeal: 0, allySupportHeal: 0, allySupportShield: 0 };
+    const out = { spells: [], combo: 0, comboRaw: 0, skillDps: 0, autoHit: 0, shield: 0, heal: 0, kitShield: 0, kitHeal: 0, spellOnhit: 0, allyDmg: 0, allyGuard: 0, selfShield: 0, selfHeal: 0, allySupportHeal: 0, allySupportShield: 0 };
     const helps = (champ.features || []).includes("allysupport");
     // ---- 스킬 가속 환산 (쿨 반환·초기화 증강·아이템)
     const ranged = !champ.melee;
@@ -1110,6 +1111,25 @@
         out.allyDmg += row.ally;
         continue;
       }
+      // 아군 보호 (무적·받는 피해 감소): 타릭 R·케일 R 처럼 '그동안 아군이 안 맞는다'는 효과.
+      // 보호막이 아니다 — 씌우는 양이 없으므로 회복·보호막 증가(HSP)도, 칼바람 보호막 보정도,
+      // 월석 재생기·불타는 향로 연쇄(kitShield)도 걸리지 않는다. 2026-12-10 전에는 보호막으로 적어 둬서
+      // 셋 다 잘못 걸렸고, 케일은 회복·보호막 특성까지 한 칸 더 받았다.
+      // 크기는 '그 시간 동안 아군이 받았을 피해' = 기준 받는 피해(DPS_TAKEN) × 시간 × 막는 비율 ÷ 2.
+      // sec 은 효과 시간, guardCut 은 받는 피해를 줄이는 비율 (없으면 1 = 무적).
+      // ÷2 는 자기 무적을 버티는 힘으로 바꿀 때 쓰는 '위험할 때 쓴다' 가정 그대로다 (아래 avoided 와 같은 자리).
+      // 새 잣대를 만들지 않으려고 기존 숫자를 그대로 가져왔다 — 타릭 R 이 2026-11-14 부터 쓰던 750 과 같다.
+      if (e.kind === "guard") {
+        const sh = targetShare(e.target || "ally", helps);
+        const amt = TARGET.DPS_TAKEN * (e.sec || 0) * (e.guardCut == null ? 1 : e.guardCut) / 2
+          * (tr.type === "cast" ? comboTimes(casts) : 1);
+        row.value = amt;   // 화면 근거 표에 막은 피해로 보이게 (base 가 없는 효과라 위에서 0 이었다)
+        row.toSelf = amt * sh.self;
+        row.toAlly = amt * sh.ally;
+        // 자기 몫은 무적 공통 경로(invulnSec)가 따로 보므로 여기서는 아군 몫만 지표에 넣는다
+        if (sh.ally) out.allyGuard += row.toAlly;
+        continue;
+      }
       if (e.kind === "shield" || e.kind === "heal") {
         const k = e.kind === "shield" ? (aram.shielding || 1) : (aram.healing || 1);
         const amt = v * k * (1 + t.HSP) * (tr.type === "cast" ? comboTimes(casts) : 1);
@@ -1263,7 +1283,12 @@
       out.stopLoss = Math.max(0, out.dps - keepDps) * Math.min(1, cv.stopSec / AUTO_FIGHT_SEC);
       out.dps -= out.stopLoss;
     }
-    out.support = out.shield + out.heal + out.allyDmg;
+    // 아군 지원 = 아군에게 준 회복 + 보호막 + 보호(무적·피해 감소) + 아군이 더 넣은 피해.
+    // 네 가지는 서로 다른 것이라 따로 모아 둔다 (화면 근거와 아래 가중치 계산이 갈라 본다):
+    //   heal·shield  회복·보호막 효과 증가(HSP)로 커지고, 서포터 아이템 연쇄를 터뜨린다
+    //   allyGuard    막은 피해. HSP 로 커지지 않고 연쇄도 터뜨리지 않는다
+    //   allyDmg      아군이 더 넣은 피해 (저항 감소·아군 강화). 체력을 메우는 게 아니다
+    out.support = out.shield + out.heal + out.allyGuard + out.allyDmg;
     // 서포터 아이템: 아군을 돕는 챔피언(allysupport)이면 그 도움을 다른 아군에게 더 준다 (rules.json items).
     // 월석 재생기 연쇄(회복 30%·보호막 35%), 헬리아의 메아리(감소 전 피해 30% 충전 → 아군 회복, 최대 80~250).
     // 예전엔 수치로 안 잡혀 서포터 1위가 리치베인 같은 피해 아이템이었다 (2026-10-20 공식 추천 차이 분석)

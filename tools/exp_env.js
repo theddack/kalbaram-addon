@@ -24,7 +24,10 @@ function healShieldTrait(Stats, c) {
   const m = Stats.evaluate(c, 18, [], [], {}).m, src = new Set();
   // 아군에게 가는 몫만 센다 (v0.1.93 P4-A: 스킬의 shield·heal 은 아군 몫, 자기 몫은 selfShield·selfHeal)
   for (const s of m.spells || []) if ((s.shield || 0) + (s.heal || 0) + (s.ally || 0) > 0) src.add(s.slot);
-  for (const r of m.effects || []) if ((r.toAlly || 0) > 0 || (r.ally || 0) > 0) src.add(r.slot || (String(r.src || "").startsWith("패시브") ? "P" : r.src));
+  // 보호(guard: 무적·받는 피해 감소)는 세지 않는다. 이 특성은 '회복·보호막 효과(%) 아이템이 이 챔피언에게
+  // 얼마나 값이 있나' 를 뜻하는데, 무적은 그 아이템으로 커지지 않는다 (v0.1.96 Step 5 잔여, 2026-12-10).
+  // build_data.py 의 _supports_ally 도 회복·보호막만 센다 — 둘이 같아야 tests/scale.test.js 가 통과한다
+  for (const r of m.effects || []) if (r.kind !== "guard" && ((r.toAlly || 0) > 0 || (r.ally || 0) > 0)) src.add(r.slot || (String(r.src || "").startsWith("패시브") ? "P" : r.src));
   return Math.min(1, Math.round(src.size * 0.4 * 100) / 100);
 }
 // 데이터(web/data.json)를 고치는 실험: 도구마다 따로 읽은 사본에도 적용할 수 있게 함수로 남긴다 (tools/rec_baseline.js 처럼)
