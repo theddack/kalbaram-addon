@@ -46,7 +46,11 @@
   // 실험 설정 setOfficialScale({augment, balanced}): 컨셉별 공식 가산 배율 (0 = 뺌, 0.5 = 절반)
   const OFFICIAL_DEFAULT = { augment: 0, balanced: 1 };
   const OFFICIAL_SCALE = { ...OFFICIAL_DEFAULT };
-  const officialK = (c) => (c.flip ? 0 : c.focus ? OFFICIAL_SCALE.augment : OFFICIAL_SCALE.balanced);
+  // hasAug: 증강을 실제로 골랐나. 몰빵에서 공식 가산을 빼는 까닭은 '공식 추천이 증강을 따라가는 걸 막는다' 인데,
+  // 고른 증강이 없으면 막을 것이 없다. 그때 몰빵은 균형과 똑같이 공식 가산을 받는다 (v0.1.96 Step 4-F).
+  // 이 보호가 없으면 증강을 고르기 전 몰빵 칸이 '균형에서 공식 추천만 뺀 빌드'가 되어, 173명 중 82명(47%)의
+  // 1순위가 균형과 달라진다 — 근거 없는 차이다. 탭 설명('고른 증강 효과를 극대화')과도 어긋난다.
+  const officialK = (c, hasAug = true) => (c.flip ? 0 : c.focus && hasAug ? OFFICIAL_SCALE.augment : OFFICIAL_SCALE.balanced);
   // 증강 몰빵의 전투 가치 하한: 전체 전투 가치가 균형 빌드의 (1 − δ)보다 낮은 조합은 받지 않는다. null = 제한 없음 (δ 결정 전 기본)
   let AUG_DELTA = null;
   const OFFICIAL_RANGE_W = { first: 1, middle: 0.7, last: 0.4 };
@@ -1006,7 +1010,7 @@
     return CONCEPTS.filter((c) => !keys || keys.includes(c.key)).map((c) => {
       const iw = conceptWeights(w, ctx, c);
       const off = offTypeFilter(champ, ctx, c, items, fixed);
-      const octx = withOfficial(ctx, champ, officialK(c));
+      const octx = withOfficial(ctx, champ, officialK(c, chosen.length > 0));
       let cctx = c.focus ? { ...octx, must: [...ctx.must, ...tagMust(items, chosen, rules, ctx, off)] } : octx;
       // 균형: 맞지 않는 유형의 아이템을 모두 요구하는 퀘스트(메이지 + 궁극의 히드라)엔 빌드를 맞추지 않는다 (몰빵은 맞춘다).
       // 증강 자체가 그 유형을 키우니(lift) 증강 방향을 빼고 챔피언 본래 유형으로 판단
@@ -1098,7 +1102,7 @@
     const sc = statsChosen || chosen;
     champ = champ && withChosenFeatures(champ, sc, rules);
     const concept = CONCEPTS.find((c) => c.key === conceptKey) || CONCEPTS[1];
-    const ctx = withOfficial(augContext(chosen, rules, champ), champ, officialK(concept));
+    const ctx = withOfficial(augContext(chosen, rules, champ), champ, officialK(concept, chosen.length > 0));
     const iw = conceptWeights(w, ctx, concept);
     const off = offTypeFilter(champ, ctx, concept, items, fixed);
     const covered = {};

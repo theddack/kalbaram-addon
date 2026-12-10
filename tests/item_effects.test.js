@@ -85,11 +85,17 @@ test("영겁의 지팡이 '불멸의 시간': 최대 중첩(체력 100·마나 3
   assert.ok(a.AP > b.AP + 29 && a.HP > b.HP + 99, `AP ${a.AP - b.AP} HP ${a.HP - b.HP}`);
 });
 
-test("구원 '중재': 아군 회복과 함께 적 챔피언에게 최대 체력 10% 고정 피해 (한타 1번)", () => {
+// v0.1.96 Step 4-C: 재사용 대기시간 90초를 넣었다. 한타마다 한 번이 아니라 0.38번(한타 간격 34초 ÷ 90초)이다.
+// 34초는 v0.1.95 실사용 4판에서 내가 죽은 장면 사이 간격의 중앙값(77표본)이다. 회복과 피해는 한 번의 사용이라
+// 같은 가용률을 받는다 — 둘 중 하나만 깎이면 안 된다.
+const REDEMPTION_UPTIME = 0.38;
+test("구원 '중재': 아군 회복과 적 최대 체력 10% 고정 피해에 재사용 대기시간 90초가 함께 걸린다", () => {
   const it = item("구원"), c = champ("Renata");
   const a = ev(c, [it]).m, b = ev(c, [bare(it)]).m;
-  near(a.combo - b.combo, 0.1 * St.DEFAULT_TARGET.HP, 1, "콤보 고정 피해");
+  near(a.combo - b.combo, 0.1 * St.DEFAULT_TARGET.HP * REDEMPTION_UPTIME, 1, "콤보 고정 피해");
   assert.ok(a.support > b.support, "아군 회복은 그대로 지원으로");
+  // 대기시간을 빼먹으면 319 가 나온다: 그 값이 다시 나오면 수정이 되돌아간 것이다
+  assert.ok(a.combo - b.combo < 0.1 * St.DEFAULT_TARGET.HP * 0.8, "대기시간이 안 걸렸다");
 });
 
 // v0.1.92 서포터 평가: 체력 단위로 셀 수 있는데 계산에 빠져 있던 아군 지원 기술 (rules.json champions fight)
