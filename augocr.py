@@ -303,6 +303,62 @@ def card_at(pos, x, y):
     return None
 
 
+def decide_click(pos, rx, ry, px=None, py=None, rerolled=(False, False, False)):
+    """클릭 하나 → (고른 칸, 짐작한 칸, 새로고침한 칸). 기록 재생(tools/aug_replay.py)도 이 함수를 쓴다.
+
+    rx, ry = 지금 커서 자리 · px, py = 이미 뗀 클릭이면 누른 자리 (없으면 None).
+    화면 좌표가 아니라 게임 창 비율이다.
+    """
+    guess = None
+    if px is not None:
+        # 이미 뗀 클릭은 직전 확인 때 위치가 누른 자리에 더 가깝다 → 그 카드가 고른 카드 (확실한 클릭).
+        # 지금 위치는 뗀 뒤 옮긴 자리라 카드 위여도 짐작으로만 (2026-11-08 아지르 판: 왼쪽 보석 건틀릿을 고르고
+        # 가운데로 옮긴 위치로 '궁극의 각성' 기록 · 퀸 판: 직전 위치 짐작(부식)이 카드가 닫힌 뒤 누른 가운데 클릭에 졌다)
+        slot = card_at(pos, px, py)
+        rr = None if slot is not None else reroll_at(pos, px, py)
+        if rr is not None and (rerolled or [False] * 3)[rr]:
+            # 칸마다 새로고침은 한 번뿐: 이미 쓴 버튼 자리는 새로고침을 누른 게 아니라 거기서 카드로 옮겨 누른 것
+            # (2026-11-10 퀸 판: 새로 뜬 '불을 밝혀'를 눌렀는데 새로고침으로 보고 이름을 지워 고른 증강을 못 정함)
+            rr = None
+        if slot is None and rr is None:
+            # 누른 자리가 카드 몸통 밖이어도 어느 카드 영역에 들면 그 카드로 짐작한다 (card_near).
+            # 지금 커서 자리보다 누른 자리가 더 믿을 만한 신호라서 먼저 본다 — 위 주석과 같은 이유다
+            guess = card_near(pos, px, py)
+            if guess is None:
+                guess = card_at(pos, rx, ry)
+                rr = None if guess is not None else reroll_at(pos, rx, ry)
+    else:
+        slot = card_at(pos, rx, ry)
+        rr = None if slot is not None else reroll_at(pos, rx, ry)
+    return slot, guess, rr
+
+
+def card_near(pos, x, y):
+    """누른 자리가 카드 몸통 밖이지만 어느 카드 영역에 드는가 — 카드 사이 경계(칸 간격의 절반)까지 넓혀 본다.
+
+    경계는 손으로 정한 값이 아니라 그 화면에서 읽은 칸 간격에서 나온다: 카드 중심이 간격만큼 떨어져 있으니
+    두 카드의 경계는 간격의 절반이다. card_at 의 '확실한' 범위(CARD_HALF_W)는 그대로 두고, 여기서 잡은 것은
+    짐작으로만 쓴다.
+    (2026-12-10 키아나 판: 비전 원칙을 골랐는데 누른 자리가 그 카드 중심에서 0.106 — 반폭 0.09 를 넘어
+     버려지고, 그 뒤 옮긴 커서 자리가 왼쪽 카드 위라 '신난다!' 로 기록됐다. 누른 자리가 더 믿을 만한
+     신호인데 커서 자리에 졌다)
+    """
+    if not pos or not (CARD_Y[0] <= y <= CARD_Y[1]):
+        return None
+    xs = [cx for cx in (pos.get("xs") or []) if cx is not None]
+    if len(xs) < 2:
+        return None
+    gap = min(abs(b - a) for a, b in zip(sorted(xs), sorted(xs)[1:]))
+    best, bd = None, None
+    for i, cx in enumerate(pos.get("xs") or []):
+        if cx is None:
+            continue
+        d = abs(x - cx)
+        if bd is None or d < bd:
+            best, bd = i, d
+    return best if bd is not None and bd <= gap / 2 else None
+
+
 SURE_SCORE = 0.93  # 선택 화면을 못 본 경우(게임 중간에 켬) 증강 칸만으로 인정할 점수
 RECOVER_TRIES = 3  # 넓혀 찾기 횟수 (2초 간격)
 VERIFY_TRIES = 3  # 클릭으로 잡은 고르기는 증강 칸을 이만큼만 본다 (2초 간격)
@@ -1097,25 +1153,9 @@ class Reader(threading.Thread):
         gx, gy, gw, gh = rect
         rx, ry = (hit[0] - gx) / gw, (hit[1] - gy) / gh
         pos = self.tracker.state.get("pos")
-        guess = None
-        if len(hit) > 2:
-            # 이미 뗀 클릭은 직전 확인 때 위치가 누른 자리에 더 가깝다 → 그 카드가 고른 카드 (확실한 클릭).
-            # 지금 위치는 뗀 뒤 옮긴 자리라 카드 위여도 짐작으로만 (2026-11-08 아지르 판: 왼쪽 보석 건틀릿을 고르고
-            # 가운데로 옮긴 위치로 '궁극의 각성' 기록 · 퀸 판: 직전 위치 짐작(부식)이 카드가 닫힌 뒤 누른 가운데 클릭에 졌다)
-            px, py = (hit[2] - gx) / gw, (hit[3] - gy) / gh
-            slot = card_at(pos, px, py)
-            rr = None if slot is not None else reroll_at(pos, px, py)
-            used = self.tracker.state.get("rerolled") or [False] * 3
-            if rr is not None and used[rr]:
-                # 칸마다 새로고침은 한 번뿐: 이미 쓴 버튼 자리는 새로고침을 누른 게 아니라 거기서 카드로 옮겨 누른 것
-                # (2026-11-10 퀸 판: 새로 뜬 '불을 밝혀'를 눌렀는데 새로고침으로 보고 이름을 지워 고른 증강을 못 정함)
-                rr = None
-            if slot is None and rr is None:
-                guess = card_at(pos, rx, ry)
-                rr = None if guess is not None else reroll_at(pos, rx, ry)
-        else:
-            slot = card_at(pos, rx, ry)
-            rr = None if slot is not None else reroll_at(pos, rx, ry)
+        px, py = ((hit[2] - gx) / gw, (hit[3] - gy) / gh) if len(hit) > 2 else (None, None)
+        used = self.tracker.state.get("rerolled") or [False] * 3
+        slot, guess, rr = decide_click(pos, rx, ry, px, py, used)
         self.tracker.click(slot)
         self.tracker.click(guess, sure=False)
         if rr is not None:

@@ -969,6 +969,34 @@ class AugOcr(unittest.TestCase):
         names = [a["name"] for a in json.loads((ROOT / "web" / "data.json").read_text(encoding="utf-8"))["augments"]]
         self.m = augocr.Matcher(names)
 
+    def test_released_click_just_outside_card_uses_press_not_cursor(self):
+        """누른 자리가 카드 몸통 밖이어도 그 카드 영역에 들면 누른 자리를 쓴다 (2026-12-10 키아나 판).
+
+        그 판 기록: 카드 중심 [0.2868, 0.4993, 0.7128] · 누른 자리 (0.819, 0.505) · 뗀 뒤 커서 (0.356, 0.346).
+        누른 자리는 오른쪽 카드(비전 원칙) 중심에서 0.106 — 반폭 0.09 를 넘어 버려졌고, 커서 자리가 왼쪽 카드
+        위라 '신난다!' 로 기록됐다. 경기 결과는 비전 원칙이었다.
+        """
+        pos = {"xs": [0.2868, 0.4993, 0.7128], "nameY": 0.4019}
+        slot, guess, rr = self.o.decide_click(pos, 0.356, 0.346, 0.819, 0.505, [False, False, False])
+        self.assertIsNone(rr, "새로고침이 아니다")
+        self.assertEqual((slot, guess), (None, 2),
+                         "누른 자리가 오른쪽 카드 영역인데 커서 자리(왼쪽 카드)로 짐작했다")
+
+    def test_press_far_from_every_card_is_not_guessed(self):
+        """카드 사이 경계(칸 간격의 절반)를 넘으면 누른 자리로 짐작하지 않는다 — 넓히기가 아무거나 잡지 않게"""
+        pos = {"xs": [0.3931, 0.6066, 0.8191], "nameY": 0.4019}
+        # 2026-12-10 유나라 판 기록: 누른 자리 (0.0, 0.469) — 가장 가까운 카드에서 0.393
+        slot, guess, rr = self.o.decide_click(pos, 0.533, 0.256, 0.0, 0.469, [False, False, False])
+        self.assertIsNone(slot)
+        self.assertNotEqual(guess, 0, "카드에서 한참 떨어진 자리를 카드로 짐작했다")
+
+    def test_card_near_boundary_is_half_the_card_gap(self):
+        """경계는 손으로 정한 값이 아니라 그 화면의 칸 간격에서 나온다"""
+        pos = {"xs": [0.30, 0.50, 0.70], "nameY": 0.40}   # 간격 0.20 → 경계 0.10
+        self.assertEqual(self.o.card_near(pos, 0.70 + 0.099, 0.5), 2, "경계 안인데 못 잡았다")
+        self.assertIsNone(self.o.card_near(pos, 0.70 + 0.101, 0.5), "경계 밖인데 잡았다")
+        self.assertIsNone(self.o.card_near(pos, 0.70, 0.05), "카드 세로 범위 밖인데 잡았다")
+
     def test_match_with_ocr_errors(self):
         self.assertEqual(self.m.match("강 타 자")[0], "강타자")  # 한국어 OCR 은 글자마다 띄우기도 한다
         self.assertEqual(self.m.match("정신 변환")[0], "정신 변환")
