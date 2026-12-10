@@ -95,13 +95,50 @@ if FIXES.exists():
                 fixed += 1
 print("칼바람 보정을 덮어쓴 효과: %d개" % fixed)
 
+# 챔피언·증강 규칙은 build_data.py 의 함수를 그대로 쓴다 (손으로 옮겨 적으면 빌드와 어긋난다)
+KIWI = ROOT / ".cache" / "kiwi.bin.json"
+KIWI_OK = KIWI.exists()
+if KIWI_OK:
+    sys.argv = [sys.argv[0], "--no-preview"]          # build_data 가 argv 를 본다
+    import build_data
+
+# 챔피언 규칙 중 통째로 덮어쓰는 것 (build_data.py 1798~1804 와 같다): 한타 기준 능치·스킬 효과,
+# 공격 속도 상한·고정. 효과 목록을 그 자리에서 고치는 규칙(effectTarget·dropEffects·spellCd)은 여러 번
+# 돌리면 겹쳐 쌓일 수 있어 여기서 다루지 않는다 — 그건 빌드로만 반영한다.
+ch_hit = []
+for c in data["champions"]:
+    rc = rules.get("champions", {}).get(c["id"])
+    if not rc:
+        continue
+    # fightStats 는 통째로 바꾸지 않고 규칙에 있는 항목만 덮는다. 빌드가 규칙에 없는 항목을 덧붙이기
+    # 때문이다 (스킬에서 뽑은 자기 공격 속도 AS: 카이사 0.5333·코그모 0.25). 통째로 바꿨더니 그 둘이
+    # 날아갔다 (2026-12-10). 그래서 규칙에서 항목을 뺀 것은 여기로는 반영되지 않는다 — 그건 빌드로만.
+    if rc.get("fight"):
+        dst = c.setdefault("fightStats", {})
+        for k, v in rc["fight"].items():
+            if dst.get(k) != v:
+                dst[k] = v
+                ch_hit.append(c["name"] + " fight." + k)
+    for key, dst in (("asCap", "asCapLv"), ("asFixed", "asFixed")):
+        if rc.get(key) and c.get(dst) != rc[key]:
+            c[dst] = rc[key]
+            ch_hit.append(c["name"] + " " + dst)
+# 아군 지원 효과를 더하거나 뺐으면 회복·보호막 특성(= 아군을 돕는 스킬·패시브 수 × 0.4)도 다시 센다.
+# 빌드가 fightStats 뒤에 하는 일이라 여기서도 해야 한다 (tests/scale.test.js 가 데이터와 엔진 계산을 맞대 본다)
+if ch_hit and KIWI_OK:
+    for c in data["champions"]:
+        if not c.get("spells") or "allysupport" not in (c.get("features") or []):
+            continue
+        v = build_data.ally_healshield_trait(c)
+        if (c.get("traits") or {}).get("HEALSHIELD", 0) != v:
+            c.setdefault("traits", {})["HEALSHIELD"] = v
+            ch_hit.append(c["name"] + " traits.HEALSHIELD=" + str(v))
+print("챔피언 규칙을 반영한 자리: %d곳%s" % (len(ch_hit), (" — " + ", ".join(ch_hit[:8])) if ch_hit else ""))
+
 # 증강 효과 규칙 (rules.augments[*].effects): build_data.py 의 rule_effects 를 그대로 쓴다.
 # 수치는 캐시해 둔 게임 원본(kiwi.bin.json)에서 읽으므로 손으로 적은 값이 아니다 (패치를 따라간다).
 aug_warn = []
-KIWI = ROOT / ".cache" / "kiwi.bin.json"
-if KIWI.exists():
-    sys.argv = [sys.argv[0], "--no-preview"]          # build_data 가 argv 를 본다
-    import build_data
+if KIWI_OK:
     kiwi = json.loads(KIWI.read_text(encoding="utf-8"))
     aug_data = {v["AugmentNameId"]: v for v in kiwi.values()
                 if isinstance(v, dict) and v.get("__type") == "AugmentData"}
