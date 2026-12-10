@@ -1251,6 +1251,26 @@
   const TIER_CUTS = [["S", 0.1], ["A", 0.3], ["B", 0.6], ["C", 0.85], ["D", 1]];
   const SYNERGY_MARK = 0.05; // 궁합 표시 기준 (가치 ×100 기준 ±5)
 
+  // ---- 화면 '🔗 연계' 표시 기준 (내부 계산 기준과 다르다, 2026-12-10 수정 후보 27)
+  // 내부 계산은 SYNERGY_MARK(절대 ±0.05)와 LINK_STRONG_REL(혼자일 때보다 30% 더)로 등급을 올리고 내린다.
+  // 화면 표시는 그것과 같은 잣대를 쓸 수 없다: 아이템 연계 점수(itemSynergy 의 delta)는 증강 하나만 골라도
+  // 60개 중 55개가 0.1 을 넘는다(코르키 + 태풍 실측). 문턱이 사실상 아무것도 거르지 못해서, 지금까지 화면에
+  // 무엇이 뜨는지는 아래 TOP 자르기가 혼자 정하고 있었다.
+  // 그래서 이 둘은 '문턱'이 아니라 '이 증강이 가장 많이 살려 주는 몇 개'를 고르는 순위 규칙임을 이름으로 밝힌다.
+  // 값은 바꾸지 않았다 — 무엇이 옳은지 보여 주는 근거가 없는 채로 표시를 흔들지 않는다 (§8.3).
+  const SYNERGY_SHOW_TOP = 6;   // 연계로 표시할 최대 개수 (실제로 표시를 정하는 것)
+  const SYNERGY_SHOW_MIN = 0.1; // 그 안에서도 이만큼은 올라야 (거의 모두 통과한다)
+  // 증강이 규칙으로 '이 아이템을 쓰라' 고 지정한 것(ctx.wanted)은 계산된 연계가 아니라 적힌 것이다.
+  // 화면에서도 '🎯 증강에 필요' 로 따로 보여 주므로 연계 표시와 섞지 않는다
+  function synergyShow(syn, rows, wanted) {
+    const link = rows
+      .filter((r) => r.item.kind !== "special" || (wanted && wanted[r.item.name]))
+      .filter((r) => syn[r.item.id] && syn[r.item.id].delta > SYNERGY_SHOW_MIN)
+      .sort((a, b) => syn[b.item.id].delta - syn[a.item.id].delta)
+      .slice(0, SYNERGY_SHOW_TOP).map((r) => r.item.id);
+    return new Set(link);
+  }
+
   // ---- 연계 상태: 등급(S~D, 같은 등급 증강끼리의 순위)과 따로 '고른 증강과 실제로 맞는가'를 보여 준다 (2026-10-15 기획)
   // strong 강한 연계 / some 일반 연계 / none 직접 연계 없음 / conflict 효과 충돌 / unsure 판정 불확실
   // 숫자 근거 = 궁합(같이 골랐을 때 가치 − 따로 골랐을 때 가치, 고른 증강 전부 누적). 숫자가 없으면 연계라고 단정하지 않는다
@@ -1429,7 +1449,7 @@
 
   const api = {
     SLOTS, TAG_LABEL, CONCEPTS, profile, scoreAugment, rankAugments, augContext, augStatsOf, ruleOf, metricWeights,
-    numericAugmentGains, hasNumbers, augmentTiers, twistSupport, augContribution, ruleConflict, SYNERGY_MARK, itemSynergy,
+    numericAugmentGains, hasNumbers, augmentTiers, twistSupport, augContribution, ruleConflict, SYNERGY_MARK, SYNERGY_SHOW_TOP, SYNERGY_SHOW_MIN, synergyShow, itemSynergy,
     conceptWeights, conceptMetricWeights, augOutputWeights, augmentUsage, setAugmentOfficial, setOfficialScale, setAugmentDelta, buildConcepts, rankItems, offSlots, scoreItem, setTagSkip, setTraitOverride, setNormMode, setNormMedian, setNormScale, setNumK, normOf, clearMemo, memoStats, setMemoMax, withChosenFeatures, officialWeights, attachSimilar, autoShare, setSimilarK, tieOrder, TIE_BAND, TIER_CUTS, buyNowGains,
   };
   if (typeof module !== "undefined") module.exports = api;

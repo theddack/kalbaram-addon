@@ -1991,15 +1991,16 @@ function itemRanking() {
   if (state.chosen.length) {
     const syn = S.itemSynergy(d.items, state.weights, state.chosen, state.items, d.rules, state.champ, statOpts());
     const ctx = S.augContext(state.chosen, d.rules, state.champ);
-    const links = rows.filter((r) => r.item.kind !== "special" || ctx.wanted[r.item.name])
-      .filter((r) => syn[r.item.id] && syn[r.item.id].delta > 0.1)
-      .sort((a, b) => syn[b.item.id].delta - syn[a.item.id].delta).slice(0, LINK_TOP).map((r) => r.item.id);
-    for (const r of rows) r.synergy = links.includes(r.item.id) || !!ctx.wanted[r.item.name];
+    // 표시 기준은 scoring 쪽에 모아 두었다 (내부 등급 계산 기준과 다르다 — 수정 후보 27).
+    // 계산된 연계(synergy)와 증강이 규칙으로 지정한 아이템(wanted)은 다른 것이라 따로 둔다:
+    // 화면은 지정한 쪽을 '🎯 증강에 필요' 로 보여 준다. 아래 tieOrder 의 우선순위도 둘을 갈라 본다
+    const links = S.synergyShow(syn, rows, ctx.wanted);
+    for (const r of rows) { r.synergy = links.has(r.item.id); r.wanted = !!ctx.wanted[r.item.name]; }
   }
   // 점수가 비슷하면 증강 필요 → 증강 연계 → 라이엇 추천 → 점수 순 (scoring tieOrder)
   const ctx = S.augContext(state.chosen, d.rules, state.champ);
   const official = S.officialWeights(state.champ, 1) || {};
-  const prio = (r) => (ctx.wanted[r.item.name] ? 0 : r.synergy ? 1 : official[r.item.id] ? 2 : 3);
+  const prio = (r) => (r.wanted || ctx.wanted[r.item.name] ? 0 : r.synergy ? 1 : official[r.item.id] ? 2 : 3);
   return S.tieOrder(rows, prio);
 }
 
@@ -2213,7 +2214,7 @@ function renderNextBuy(rows) {
   box.innerHTML = `<h2>다음에 살 아이템 <span class="muted small">${state.chosen.length ? "(고른 증강 연계 우선)" : ""}</span></h2>`
     + (state.nextChange ? `<div class="small next-change">${esc(state.nextChange)}</div>` : "")
     + (pick.length ? pick.map((r, i) => `<div class="next-row" data-id="${r.item.id}" title="${esc(r.item.name)}" data-label="${esc(r.item.name + (r.building ? "(만드는 중)" : r.must ? "(증강)" : r.counter ? "(적 대응)" : ""))}">
-      <b>${i + 1}</b><img src="${icon("item", r.item.id)}" alt=""><div><div>${esc(r.item.name)} <span class="gold">${fmt(Number(r.item.gold) || 0)}G</span>${r.building ? ` <span class="chip syn" title="산 부품 ${fmt(r.sunk)}G 어치를 이 아이템에 쓰고 있어요">🧩 만드는 중</span>` : r.must ? ` <span class="chip syn">🎯 증강에 필요</span>` : r.counter ? ` <span class="chip adv" title="${esc(state.counter.why)}">🛡️ 적 대응</span>` : r.synergy ? ` <span class="chip syn">🔗 연계</span>` : ""}</div>
+      <b>${i + 1}</b><img src="${icon("item", r.item.id)}" alt=""><div><div>${esc(r.item.name)} <span class="gold">${fmt(Number(r.item.gold) || 0)}G</span>${r.building ? ` <span class="chip syn" title="산 부품 ${fmt(r.sunk)}G 어치를 이 아이템에 쓰고 있어요">🧩 만드는 중</span>` : r.must ? ` <span class="chip syn">🎯 증강에 필요</span>` : r.counter ? ` <span class="chip adv" title="${esc(state.counter.why)}">🛡️ 적 대응</span>` : r.wanted ? ` <span class="chip syn">🎯 증강에 필요</span>` : r.synergy ? ` <span class="chip syn">🔗 연계</span>` : ""}</div>
       <div class="small muted">${esc([r.tie, itemReason(r)].filter(Boolean).join(" · "))}</div>${gainLine(r.gain)}</div></div>`).join("") : swapHtml());
   if (adv.length) box.insertAdjacentHTML("beforeend", `<div class="enemy-advice small">${adv.map((a) => `<div>🛡️ ${esc(a)}</div>`).join("")}</div>`);
   box.insertAdjacentHTML("beforeend", `<div id="buy-now" class="small"></div>`);
