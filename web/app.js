@@ -375,6 +375,14 @@ function healBaseline() {
   healMid = v.length ? v[Math.floor(v.length / 2)] : 0;
   return healMid;
 }
+// 보호막도 같은 기준 (보호막이 있는 전 챔피언의 중앙값): 적 대응 판정에서 회복과 나란히 쓴다
+let shieldMid = null;
+function shieldBaseline() {
+  if (shieldMid != null) return shieldMid;
+  const v = state.data.champions.map((c) => shieldEstOf(c, [], [])).filter((x) => x > 0).sort((a, b) => a - b);
+  shieldMid = v.length ? v[Math.floor(v.length / 2)] : 0;
+  return shieldMid;
+}
 // 적별 회복 추정 (한 판 안에서는 같은 빌드면 다시 계산하지 않는다)
 let healRowsCache = null;
 function enemyHealRows() {
@@ -577,7 +585,12 @@ const COUNTER_AUG = 1.15, COUNTER_AUG_MIN = 0.03;  // 증강: 강해지는 정�
 function enemyMoved() {
   if (state.target || !(state.enemyBuilds || []).length) return false;
   const T = St.TARGET, D = St.DEFAULT_TARGET;
-  return Object.keys(T_MOVED).some((k) => Math.abs(T[k] - D[k]) >= D[k] * T_MOVED[k]);
+  if (Object.keys(T_MOVED).some((k) => Math.abs(T[k] - D[k]) >= D[k] * T_MOVED[k])) return true;
+  // 회복·보호막은 기본 상대 값이 0 이라 비율로는 잴 수 없다. '보통 수준의 회복(보호막) 챔피언 한 명만큼'(중앙값)을
+  // 넘으면 달라진 것으로 본다 — 조언 문구가 쓰는 기준(healBaseline)과 같은 숫자다.
+  // 예전엔 체력·방어력·마법 저항력만 봐서, 회복이 많은데 탱키하지 않은 적 팀이면 점수는 치유 감소 아이템을
+  // 올리는데(필멸자의 운명 12→9·모렐로노미콘 8→4) 화면에는 '적 대응' 표시가 안 났다 (2026-12-10 Step 5 P8)
+  return (T.HEAL > 0 && T.HEAL >= healBaseline()) || (T.SHIELD > 0 && T.SHIELD >= shieldBaseline());
 }
 function atDefault(fn) {
   const saved = savedTarget();
@@ -617,7 +630,10 @@ function counterItems(avail, keep) {
 // (B)는 조언 줄에 '계산 밖'으로 남겨 참고만 하고, 다음 구매·바꾸기에는 밀지 않는다.
 // 아이템 자체를 추천에서 빼는 것은 아니다 — 기본 능력치·구현된 효과·증강 연계로 올라오는 정상 추천은 그대로다.
 // (B) → (A) 승격 조건은 docs/v0.1.95_Phase4_수정안.md 보완 3 과 docs/향후_개선_목록.md 에 적어 둔다
-const ADVICE_CALC = new Set(["치유 감소", "관통", "방어력", "마법 저항"]);
+// 2026-12-10 Step 5 P8: '보호막 감소'를 계산됨(A)으로 올렸다. 독사의 송곳니에 shieldCut 0.5 가 들어왔고
+// enemyTarget() 이 상대 보호막(TARGET.SHIELD)을 넘기므로 web/stats.js 가 실제로 한타 피해에 더한다.
+// 위 (B) 설명의 '보호막 감소(수치 0%)' 는 그 수치가 없던 때의 기록이다
+const ADVICE_CALC = new Set(["치유 감소", "관통", "방어력", "마법 저항", "보호막 감소"]);
 const adviceCalc = (why) => ADVICE_CALC.has(why);
 const UNCALC_NOTE = " · 계산에는 안 들어감(참고)";
 function enemyAdvice() {
@@ -709,7 +725,7 @@ function enemyAdvice() {
   if (threats.shield >= 3) {
     const cut = items.filter((i) => i.name === "독사의 송곳니" && fits(i)).map((i) => i.name);
     need("보호막 감소", items.filter((i) => i.name === "독사의 송곳니"), state.items.some((i) => i.name === "독사의 송곳니"));
-    out.push(`적 보호막 많음 (보호막 아이템 ${threats.shield}개)` + (cut.length ? ` → 보호막 감소: ${cut.join("")}` : "") + UNCALC_NOTE);
+    out.push(`적 보호막 많음 (보호막 아이템 ${threats.shield}개)` + (cut.length ? ` → 보호막 감소: ${cut.join("")}` : ""));
   }
   // 공격 속도: 공격 속도 아이템을 2개 이상 산 적이 있고 내가 앞에서 맞는 챔피언이면 공격 속도 대응 방어 아이템
   const front = state.champ.tags.includes("Tank") || (state.champ.melee && !state.champ.tags.includes("Assassin"));
@@ -911,12 +927,17 @@ function selectChamp(next) {
   renderAll();
 }
 
-function renderAll() {
+// why = 이 다시 계산을 부른 까닭. 기록(slowcalc)에 그대로 적는다.
+// 2026-12-10 Step 5 P10: 예전엔 기록의 src 가 '계산을 부른 까닭'이 아니라 '그 뒤 게임 화면 상자를 보낸 까닭'
+// 이었다. 골드는 1초에도 여러 번 바뀌는데 그 경로는 다시 계산을 하지 않으므로(아래 2580행), 무거운 계산은
+// 다른 일이 시켜 놓고 기록만 'gold' 로 남았다. 실제로 느린 계산 85건 중 51건이 gold 로 적혀 있었다
+function renderAll(why) {
   // 다시 계산에 걸린 시간 (기록용: 게임 중 끊김이 화면 쪽 계산 때문인지 보려고). 다음 게임 화면 표시 때 같이 보낸다
   const t0 = performance.now();
   try { renderAllNow(); } finally {
     state.calcMs = Math.round(performance.now() - t0);
     state.calcSeq = (state.calcSeq || 0) + 1;
+    state.calcSrc = why || "unknown";
   }
 }
 function renderAllNow() {
@@ -1524,7 +1545,7 @@ function warmThenRender() {
     () => S.buildConcepts(d.items, state.weights, state.chosen, state.items, d.rules, state.champ, o, ["balanced"]),
     () => S.numericAugmentGains(d.augments, d.items, state.weights, state.chosen, state.items, d.rules, state.champ, o),
     () => state.chosen.length && S.numericAugmentGains(d.augments, d.items, state.weights, [], state.items, d.rules, state.champ, o, state.chosen),
-    () => renderAll(),
+    () => renderAll("warm:target"),
   ];
   const run = (i) => {
     if (seq !== warmSeq || i >= steps.length) return;
@@ -1744,7 +1765,7 @@ function sendOverlay(src) {
   // 기록용 아군 정보 (F11): 본 값과 추정값을 갈라 둔다. 엔진에 넘기는 models 는 기록에 넣지 않는다 (같은 값이 두 벌 남는다)
   const ally = state.allyInfo ? (({ models, ...rest }) => rest)(state.allyInfo) : null;
   api.set_overlay({ cards: overlayCards, hud, swap, timers: timersPayload(), enemy, ally, box: state.boxWhy || null, src: src || null,
-    calcMs: state.calcMs, calcSeq: state.calcSeq, statCheck: statCheck(), pickFix: state.pickFix || undefined,
+    calcMs: state.calcMs, calcSeq: state.calcSeq, calcSrc: state.calcSrc, statCheck: statCheck(), pickFix: state.pickFix || undefined,
     // 상점 창 안에서 자리를 찾아볼 아이템 (시험: 기록만). 다음 구매 위 3개 + 바꿀 때 살 것
     shopMarks: [...new Set([...document.querySelectorAll("#next-buy .next-row")].map((e) => e.dataset.id).filter(Boolean).slice(0, 3)
       .concat(swap ? [swap.buy] : []))] });  // 기록용: 마지막 추천 다시 계산에 걸린 시간
@@ -1970,15 +1991,16 @@ function itemRanking() {
   if (state.chosen.length) {
     const syn = S.itemSynergy(d.items, state.weights, state.chosen, state.items, d.rules, state.champ, statOpts());
     const ctx = S.augContext(state.chosen, d.rules, state.champ);
-    const links = rows.filter((r) => r.item.kind !== "special" || ctx.wanted[r.item.name])
-      .filter((r) => syn[r.item.id] && syn[r.item.id].delta > 0.1)
-      .sort((a, b) => syn[b.item.id].delta - syn[a.item.id].delta).slice(0, LINK_TOP).map((r) => r.item.id);
-    for (const r of rows) r.synergy = links.includes(r.item.id) || !!ctx.wanted[r.item.name];
+    // 표시 기준은 scoring 쪽에 모아 두었다 (내부 등급 계산 기준과 다르다 — 수정 후보 27).
+    // 계산된 연계(synergy)와 증강이 규칙으로 지정한 아이템(wanted)은 다른 것이라 따로 둔다:
+    // 화면은 지정한 쪽을 '🎯 증강에 필요' 로 보여 준다. 아래 tieOrder 의 우선순위도 둘을 갈라 본다
+    const links = S.synergyShow(syn, rows, ctx.wanted);
+    for (const r of rows) { r.synergy = links.has(r.item.id); r.wanted = !!ctx.wanted[r.item.name]; }
   }
   // 점수가 비슷하면 증강 필요 → 증강 연계 → 라이엇 추천 → 점수 순 (scoring tieOrder)
   const ctx = S.augContext(state.chosen, d.rules, state.champ);
   const official = S.officialWeights(state.champ, 1) || {};
-  const prio = (r) => (ctx.wanted[r.item.name] ? 0 : r.synergy ? 1 : official[r.item.id] ? 2 : 3);
+  const prio = (r) => (r.wanted || ctx.wanted[r.item.name] ? 0 : r.synergy ? 1 : official[r.item.id] ? 2 : 3);
   return S.tieOrder(rows, prio);
 }
 
@@ -2192,7 +2214,7 @@ function renderNextBuy(rows) {
   box.innerHTML = `<h2>다음에 살 아이템 <span class="muted small">${state.chosen.length ? "(고른 증강 연계 우선)" : ""}</span></h2>`
     + (state.nextChange ? `<div class="small next-change">${esc(state.nextChange)}</div>` : "")
     + (pick.length ? pick.map((r, i) => `<div class="next-row" data-id="${r.item.id}" title="${esc(r.item.name)}" data-label="${esc(r.item.name + (r.building ? "(만드는 중)" : r.must ? "(증강)" : r.counter ? "(적 대응)" : ""))}">
-      <b>${i + 1}</b><img src="${icon("item", r.item.id)}" alt=""><div><div>${esc(r.item.name)} <span class="gold">${fmt(Number(r.item.gold) || 0)}G</span>${r.building ? ` <span class="chip syn" title="산 부품 ${fmt(r.sunk)}G 어치를 이 아이템에 쓰고 있어요">🧩 만드는 중</span>` : r.must ? ` <span class="chip syn">🎯 증강에 필요</span>` : r.counter ? ` <span class="chip adv" title="${esc(state.counter.why)}">🛡️ 적 대응</span>` : r.synergy ? ` <span class="chip syn">🔗 연계</span>` : ""}</div>
+      <b>${i + 1}</b><img src="${icon("item", r.item.id)}" alt=""><div><div>${esc(r.item.name)} <span class="gold">${fmt(Number(r.item.gold) || 0)}G</span>${r.building ? ` <span class="chip syn" title="산 부품 ${fmt(r.sunk)}G 어치를 이 아이템에 쓰고 있어요">🧩 만드는 중</span>` : r.must ? ` <span class="chip syn">🎯 증강에 필요</span>` : r.counter ? ` <span class="chip adv" title="${esc(state.counter.why)}">🛡️ 적 대응</span>` : r.wanted ? ` <span class="chip syn">🎯 증강에 필요</span>` : r.synergy ? ` <span class="chip syn">🔗 연계</span>` : ""}</div>
       <div class="small muted">${esc([r.tie, itemReason(r)].filter(Boolean).join(" · "))}</div>${gainLine(r.gain)}</div></div>`).join("") : swapHtml());
   if (adv.length) box.insertAdjacentHTML("beforeend", `<div class="enemy-advice small">${adv.map((a) => `<div>🛡️ ${esc(a)}</div>`).join("")}</div>`);
   box.insertAdjacentHTML("beforeend", `<div id="buy-now" class="small"></div>`);
@@ -2366,7 +2388,7 @@ function applyAug(A) {
       unreadSlot = A.pickedSlot != null && !A.pickedFrom[A.pickedSlot] ? A.pickedSlot : null;
     }
   }
-  if (full) { renderAll(); trackTimers(null); }  // 고른 증강에 쿨타임이 있으면 고른 시각부터 센다
+  if (full) { renderAll("pick"); trackTimers(null); }  // 고른 증강에 쿨타임이 있으면 고른 시각부터 센다
   else if (offersOnly) renderOffers();
   if (!full && sureChanged) renderChosen();
   if (warn) {
@@ -2598,7 +2620,7 @@ function applyLive(L) {
   $("#level").value = level;
   $("#level-val").textContent = level;
   state.items = items;
-  renderAll();
+  renderAll("live:full");
 }
 
 // 데스크톱 프로그램(pywebview)에서만: 데이터 갱신 등

@@ -38,7 +38,7 @@ import overlay
 
 APP = "AramAugment"  # 사용자 폴더 이름 (설정 유지를 위해 바꾸지 않는다)
 TITLE = "칼바람 증강 Addon"
-APP_VERSION = "0.1.95"  # 릴리스 태그(v0.1.5)와 같아야 한다 (빌드 워크플로가 확인)
+APP_VERSION = "0.1.96"  # 릴리스 태그(v0.1.5)와 같아야 한다 (빌드 워크플로가 확인)
 RELEASES_API = "https://api.github.com/repos/theddack/kalbaram-addon/releases/latest"
 RELEASES_PAGE = "https://github.com/theddack/kalbaram-addon/releases/latest"
 
@@ -1015,7 +1015,8 @@ class Api:
             if ms >= SLOW_CALC_MS and self._rec:
                 # 느린 추천 계산은 언제·무엇 때문이었는지 남긴다 (한 판 요약만으론 증강 고른 직후인지 점수판 읽기와 겹쳤는지 몰랐다, 2026-10-22)
                 rd = self._reader
-                self._rec.event("slowcalc", {"ms": round(ms), "src": payload.get("src"),
+                # src 는 계산을 부른 까닭(calcSrc). 예전 기록에는 없어서 그때는 보낸 까닭(src)으로 적는다
+                self._rec.event("slowcalc", {"ms": round(ms), "src": payload.get("calcSrc") or payload.get("src"),
                                              "board": bool(rd and getattr(rd, "_board_busy", False)),
                                              "protect": bool(rd and getattr(rd, "protect", False))})
         sc = payload.get("statCheck")

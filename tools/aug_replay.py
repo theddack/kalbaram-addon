@@ -9,6 +9,11 @@
     now    지금 코드 그대로 — 먼저 온 클릭 (확실·짐작을 가리지 않음, v0.1.94 기본)
     old    v0.1.93 까지의 규칙 — 확실한 클릭이 있으면 늘 그것, 없을 때만 짐작 (변경 전후 비교용)
 
+클릭 판정 다시 하기(--redecide): 기록에 적힌 slot·guess·reroll 을 그대로 쓰지 않고, 기록된 좌표
+    (누른 자리 tap · 지금 커서 x,y)로 지금 코드(augocr.decide_click)가 다시 정하게 한다.
+    이걸 안 쓰면 클릭 → 칸 판정을 고쳐도 재생 결과가 그대로라 고친 효과를 볼 수 없다
+    (2026-12-10 Step 5 P10 에서 드러났다)
+
 정답은 경기 결과(eog)다. 경기 결과 칸은 6개뿐이라 그보다 많이 고른 판은 '칸 모자람'으로 따로 센다
 (gamelog.EOG_SLOTS). 계산 결과가 아니라 기록 재생이라, 기록에 없는 것은 알 수 없다.
 """
@@ -53,7 +58,7 @@ class OldRule(augocr.Tracker):
             self._guess = slot
 
 
-def replay(ev, rule="now"):
+def replay(ev, rule="now", redecide=False):
     """원본 이벤트를 Tracker 에 먹인다 → 고른 증강 목록"""
     t = (OldRule if rule == "old" else augocr.Tracker)()
     picks, seen = [], [0]
@@ -69,6 +74,13 @@ def replay(ev, rule="now"):
         if k == "offers":
             t.feed(e.get("offers"), pos=e.get("pos"))
         elif k == "click":
+            if redecide:
+                tap = e.get("tap")
+                slot, guess, rr = augocr.decide_click(
+                    t.state.get("pos"), e.get("x"), e.get("y"),
+                    tap[0] if tap else None, tap[1] if tap else None,
+                    t.state.get("rerolled") or [False] * 3)
+                e = {**e, "slot": slot, "guess": guess, "reroll": rr}
             if e.get("reroll") is not None:
                 t.reroll(e["reroll"])
             elif e.get("slot") is not None:
@@ -114,6 +126,9 @@ def judge(picks, eog):
 
 def main(argv):
     rule = "now"
+    redecide = "--redecide" in argv
+    if redecide:
+        argv = [a for a in argv if a != "--redecide"]
     if "--rule" in argv:
         i = argv.index("--rule")
         rule = argv[i + 1]
@@ -139,7 +154,7 @@ def main(argv):
         if not ev:
             continue
         eog = next((e for e in ev if e.get("kind") == "eog"), None)
-        picks = replay(ev, rule)
+        picks = replay(ev, rule, redecide)
         verdict, why = judge(picks, eog)
         n_ok += verdict == "맞음"
         n_short += verdict == "칸 모자람"

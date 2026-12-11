@@ -15,8 +15,45 @@
     Assassin: { LETHAL: 0.9, HASTE: 0.6, MS: 0.4 },
     Fighter: { HP: 0.6, HASTE: 0.6, VAMP: 0.5, ARMOR: 0.3, MR: 0.3 },
     Tank: { HP: 1, ARMOR: 0.8, MR: 0.8, HASTE: 0.4, CC: 0.6 },
-    Support: { HEALSHIELD: 1, HASTE: 0.7, MS: 0.3, CC: 0.3 },
+    // HEALSHIELD 는 여기서 뺐다 (v0.1.96 Step 5 P3). 라이엇 Support 태그는 아군 회복·보호막 능력을 보장하지 않는다.
+    // 43명 중 13명(니코·레오나·벨코즈·브라움·브랜드·아무무·애쉬·자이라·제라스·탈리야·파이크·피들스틱·하이머딩거)은
+    // 아군 지원도 자기 유지력도 0 인데 1.0 을 받고 있었고, 반대로 태그가 없는 쉔·리 신·킨드레드·크산테·누누·케일·
+    // 피오라는 실제 아군 지원이 있는데 한 푼도 못 받았다. 이제 healShieldW() 가 실제 스킬 산출량으로 정한다.
+    Support: { HASTE: 0.7, MS: 0.3, CC: 0.3 },
   };
+  // 회복·보호막 가중치를 챔피언의 실제 능력으로 정한다 (Step 5 P3 §8.2: 역할군 공통값이 실제 특성을 덮어쓰지 않게).
+  // 아군 몫은 엔진이 스킬에서 뽑은 support(아군 회복+보호막+강화), 자기 몫은 selfHealAll+selfShieldAll 이다.
+  // 둘을 유효 체력으로 나눠 '한타 한 번에 내가 메우는 체력의 비율'로 만든다. 기준점은 아군을 돕는 32명의 중앙값
+  // 0.065 — 평범한 아군 지원 챔피언이 예전 ROLE_PRESET 값 1.0 을 그대로 받도록 맞춘 값이라 새 상수를 만들지 않았다.
+  // HEALSHIELD 는 '아군 지원 지표(support)의 가중치'다 (아래 conceptMetricWeights: support = iw.HEALSHIELD).
+  // 그래서 여기에 자기 유지력을 섞으면 안 된다. 아군 지원이 0 인 챔피언에게 이 값을 올리면 늘 0 인 지표에
+  // 가중치를 버려 나머지 지표가 희석되고, 실제로 암살자들의 1순위가 뒤집혔다 (카직스: 월식 3.38 → 3.27,
+  // 칠흑 3.07 → 3.30 — 두 아이템 다 회복·보호막 태그가 없는데도 바뀌었다).
+  // 자기 회복·보호막은 이미 유효 체력과 전투 가치에 들어가 있고 VAMP·HP·traits 가 따로 본다. 건드리지 않는다.
+  // 기준점 0.065 = 아군을 돕는 32명의 (아군 지원량 ÷ 유효 체력) 중앙값. 천장 1.0 = 예전 ROLE_PRESET.Support 값.
+  // 둘 다 이 엔진에 이미 있던 값에서 가져왔다 (새 상수를 만들지 않았다).
+  const HS_MEDIAN = 0.065;
+  const _hsMemo = new Map();
+  // 두 가지를 갈라 돌려준다 (v0.1.96 Step 5 잔여):
+  //   sup   아군 지원 지표(support)의 가중치 — 아군에게 준 회복·보호막·보호·아군이 더 넣은 피해 전부
+  //   hs    회복·보호막 효과 증가(HSP·보호막 증가%) 아이템의 가치 — 그 아이템이 실제로 키워 주는 몫만
+  // 예전에는 하나였다. 그래서 저항 감소로 아군 피해만 올려 주는 챔피언도 '회복·보호막 효과' 아이템이
+  // 좋아 보였고, 무적 궁극기(타릭·케일)도 같은 값을 받았다. 무적과 아군 피해는 HSP 로 커지지 않는다.
+  function allyW(champ) {
+    const zero = { sup: 0, hs: 0 };
+    if (!champ || !champ.spells || typeof Stats === "undefined" || !Stats.evaluate) return zero;
+    if (_hsMemo.has(champ.id)) return _hsMemo.get(champ.id);
+    let v = zero;
+    try {
+      const m = Stats.evaluate(champ, 18, [], [], { aram: true }).m;
+      const ehp = m.ehp || 1;
+      v = { sup: Math.min(1, (m.support || 0) / ehp / HS_MEDIAN),
+            hs: Math.min(1, ((m.shield || 0) + (m.heal || 0)) / ehp / HS_MEDIAN) };
+    } catch { v = zero; }
+    _hsMemo.set(champ.id, v);
+    return v;
+  }
+  function healShieldW(champ) { return allyW(champ).hs; }
   const BASELINE = { HASTE: 0.3, ULT: 0.3, MS: 0.2, TRUE: 0.3 };
   const TRAIT_BOOST = 0.4; // 스킬 특성 강도가 가중치에 더해지는 비율
   const RARITY_BONUS = { 0: 0, 1: 0.1, 2: 0.2 };
@@ -46,7 +83,11 @@
   // 실험 설정 setOfficialScale({augment, balanced}): 컨셉별 공식 가산 배율 (0 = 뺌, 0.5 = 절반)
   const OFFICIAL_DEFAULT = { augment: 0, balanced: 1 };
   const OFFICIAL_SCALE = { ...OFFICIAL_DEFAULT };
-  const officialK = (c) => (c.flip ? 0 : c.focus ? OFFICIAL_SCALE.augment : OFFICIAL_SCALE.balanced);
+  // hasAug: 증강을 실제로 골랐나. 몰빵에서 공식 가산을 빼는 까닭은 '공식 추천이 증강을 따라가는 걸 막는다' 인데,
+  // 고른 증강이 없으면 막을 것이 없다. 그때 몰빵은 균형과 똑같이 공식 가산을 받는다 (v0.1.96 Step 4-F).
+  // 이 보호가 없으면 증강을 고르기 전 몰빵 칸이 '균형에서 공식 추천만 뺀 빌드'가 되어, 173명 중 82명(47%)의
+  // 1순위가 균형과 달라진다 — 근거 없는 차이다. 탭 설명('고른 증강 효과를 극대화')과도 어긋난다.
+  const officialK = (c, hasAug = true) => (c.flip ? 0 : c.focus && hasAug ? OFFICIAL_SCALE.augment : OFFICIAL_SCALE.balanced);
   // 증강 몰빵의 전투 가치 하한: 전체 전투 가치가 균형 빌드의 (1 − δ)보다 낮은 조합은 받지 않는다. null = 제한 없음 (δ 결정 전 기본)
   let AUG_DELTA = null;
   const OFFICIAL_RANGE_W = { first: 1, middle: 0.7, last: 0.4 };
@@ -133,6 +174,15 @@
     for (const role of champ.tags) {
       for (const [t, v] of Object.entries(ROLE_PRESET[role] || {})) w[t] = Math.max(w[t], v);
     }
+    // 역할군이 아니라 실제 스킬이 정하는 회복·보호막 가중치. 아래 traits 가 여기에 더 얹힌다
+    const aw = allyW(champ);
+    w.HEALSHIELD = Math.max(w.HEALSHIELD, aw.hs);
+    // 아군 지원 지표의 가중치는 따로 둔다 — 회복·보호막 효과(%) 아이템이 못 키우는 몫(무적·아군 피해)도
+    // 아군에게는 똑같이 값이 있어서, 지표 가중치에서까지 빼면 그 챔피언의 지원이 통째로 사라진다
+    w.ALLYSUP = Math.max(w.ALLYSUP || 0, aw.sup, w.HEALSHIELD);
+    // 이 챔피언이 아군에게 회복·보호막을 실제로 주는가. 회복·보호막 효과(%)가 아군 지원을 키우는 것은
+    // 그런 챔피언뿐이라, 아래 metricWeights 가 이 표시를 보고 둘을 잇는다
+    w._allyHS = aw.hs > 0 ? 1 : 0;
     w.CRIT *= 0.3 + 0.7 * ad;
     w.AS *= 0.3 + 0.7 * ad;
     w.LETHAL *= 0.3 + 0.7 * ad;
@@ -146,6 +196,10 @@
     for (const [t, v] of Object.entries((TRAIT_OVERRIDE && TRAIT_OVERRIDE[champ.id]) || champ.traits || {})) if (t in w) w[t] += TRAIT_BOOST * v;
     if (champ.partype !== "마나") w.MANA = 0;
     for (const t of tags) w[t] = Math.min(1.5, round(w[t]));
+    // ALLYSUP 는 태그가 아니라 지표 가중치라 위 반올림·상한 줄이 건드리지 않는다. 여기서 같은 손질을 한다.
+    // 특성(traits)이 회복·보호막 가중치를 올렸으면 그만큼은 아군 지원 지표에도 실린다 — 회복·보호막을
+    // 잘 주는 챔피언은 아군 지원 자체도 잘한다는 뜻이라서, 둘이 어긋나지 않게 아래를 바닥으로 둔다
+    w.ALLYSUP = Math.min(1.5, round(Math.max(w.ALLYSUP || 0, w.HEALSHIELD || 0)));
     return w;
   }
 
@@ -613,7 +667,14 @@
       combo: (iw.AP || 0) + (iw.AD || 0) + 0.5 * ((iw.LETHAL || 0) + (iw.MPEN || 0)) + 0.3 * (iw.HASTE || 0) + critSkill,
       dps: (iw.AS || 0) + critAtk + 0.5 * (iw.ONHIT || 0) + 0.3 * (iw.AD || 0),
       ehp: ((iw.HP || 0) + (iw.ARMOR || 0) + (iw.MR || 0)) / 2,
-      support: iw.HEALSHIELD || 0,
+      // 아군 지원 지표는 ALLYSUP 가 몫을 정한다 (회복·보호막 효과 아이템 가치인 HEALSHIELD 와 다르다).
+      // 다만 아군에게 회복·보호막을 주는 챔피언(_allyHS)에게는 회복·보호막 효과(%)가 아군 지원을 실제로
+      // 키우므로 증강이 올린 HEALSHIELD 도 같이 본다. 그렇지 않은 챔피언에게까지 이으면, 자기 보호막
+      // 증강(도주 계획·최종 형태)이 아군 지원 지표의 몫을 올려 저항 감소로 아군 피해를 내는 아이템이
+      // 엉뚱하게 1순위가 된다 — 2026-12-10 다리우스·가렌의 칠흑의 양날 도끼가 그랬다 (수정 후보 26의 실제 기전).
+      // 예전 가중치만 있는 호출(ALLYSUP 를 안 넣고 부른 곳)에서는 예전처럼 HEALSHIELD 를 쓴다
+      support: iw.ALLYSUP == null ? (iw.HEALSHIELD || 0)
+        : (iw._allyHS > 0 ? Math.max(iw.ALLYSUP, iw.HEALSHIELD || 0) : iw.ALLYSUP),
       mobility: 0.4 * (iw.MS || 0),  // 기동성은 피해·생존보다 덜 중요하게
       control: 0.8 * (iw.CC || 0),
     };
@@ -917,6 +978,17 @@
   // 2026-11-17 v0.1.93 P3-F: 꽃피는 새벽의 검 업그레이드가 아이템 없이도 공격 속도 +100% 를 줘서,
   // 그 아이템을 꼭 들어야 하는 몰빵 빌드가 들지 않아도 되는 '상한' 빌드보다 증강 효과가 낮게 나왔다 (역행).
   // items 를 안 주면(아이템과 무관한 계산: 증강 출력 가중치·설명 칸) 예전처럼 그냥 넣는다.
+  // 능력치 두 벌을 더한다 (같은 키는 합). 퀘스트 보상 차이를 증강 능력치에 얹을 때 쓴다
+  function mergeStats(base, add) {
+    const out = {};
+    for (const [k, v] of Object.entries(add || {})) {
+      if (typeof v !== "number") continue;
+      const b = base && typeof base[k] === "number" ? base[k] : 0;
+      out[k] = b + v;
+    }
+    return out;
+  }
+
   function augStatsOf(chosen, rules, champ = null, items = null) {
     champ = withChosenFeatures(champ, chosen, rules);
     return chosen.map((a) => {
@@ -925,7 +997,16 @@
       // 조건을 못 맞추면 능력치도 효과도 없다 (능력치만 남아 'D등급인데 계산상 강해짐'이 나왔다: 럭스 + 승리를 위한 회전)
       const need = (rule.items || []).length ? rule.items : null;
       const noItem = need && items && !items.some((i) => need.includes(i.name));
-      return unmet || noItem ? { _effects: [] } : { ...(rule.statsResolved || {}), _effects: (a.effects || []).map((e) => ({ ...e, src: a.name })) };
+      if (unmet || noItem) return { _effects: [] };
+      // 퀘스트 보상: 재료를 다 들었으면 재료가 보상 아이템으로 바뀐다 (위키 "convert the items you obtained
+      // for the quest into ..."). 바뀐 몫 = 보상 능력치 − 재료 능력치 를 apply_rules 가 미리 계산해 둔다
+      // (questRewardDelta). 재료에 고유 효과가 있는 퀘스트는 그 효과가 사라지는 걸 뺄 수 없어 넣지 않는다 —
+      // rules.uncounted 참고 (2026-12-10: 완료해도 증강 없을 때와 점수가 똑같았다).
+      // 재료 둘이 보상 하나가 되어 비는 칸은 세지 않는다 → 실제보다 낮게 잡힌다
+      let reward = null;
+      if (rule.questRewardDelta && need && items && need.every((n) => items.some((i) => i.name === n))) reward = rule.questRewardDelta;
+      return { ...(rule.statsResolved || {}), ...(reward ? mergeStats(rule.statsResolved || {}, reward) : {}),
+        _effects: (a.effects || []).map((e) => ({ ...e, src: a.name })) };
     });
   }
 
@@ -1006,7 +1087,7 @@
     return CONCEPTS.filter((c) => !keys || keys.includes(c.key)).map((c) => {
       const iw = conceptWeights(w, ctx, c);
       const off = offTypeFilter(champ, ctx, c, items, fixed);
-      const octx = withOfficial(ctx, champ, officialK(c));
+      const octx = withOfficial(ctx, champ, officialK(c, chosen.length > 0));
       let cctx = c.focus ? { ...octx, must: [...ctx.must, ...tagMust(items, chosen, rules, ctx, off)] } : octx;
       // 균형: 맞지 않는 유형의 아이템을 모두 요구하는 퀘스트(메이지 + 궁극의 히드라)엔 빌드를 맞추지 않는다 (몰빵은 맞춘다).
       // 증강 자체가 그 유형을 키우니(lift) 증강 방향을 빼고 챔피언 본래 유형으로 판단
@@ -1098,7 +1179,7 @@
     const sc = statsChosen || chosen;
     champ = champ && withChosenFeatures(champ, sc, rules);
     const concept = CONCEPTS.find((c) => c.key === conceptKey) || CONCEPTS[1];
-    const ctx = withOfficial(augContext(chosen, rules, champ), champ, officialK(concept));
+    const ctx = withOfficial(augContext(chosen, rules, champ), champ, officialK(concept, chosen.length > 0));
     const iw = conceptWeights(w, ctx, concept);
     const off = offTypeFilter(champ, ctx, concept, items, fixed);
     const covered = {};
@@ -1169,6 +1250,26 @@
   // 궁합(interaction) = 같이 골랐을 때 가치 − 혼자 골랐을 때 가치 (고른 증강이 있을 때만)
   const TIER_CUTS = [["S", 0.1], ["A", 0.3], ["B", 0.6], ["C", 0.85], ["D", 1]];
   const SYNERGY_MARK = 0.05; // 궁합 표시 기준 (가치 ×100 기준 ±5)
+
+  // ---- 화면 '🔗 연계' 표시 기준 (내부 계산 기준과 다르다, 2026-12-10 수정 후보 27)
+  // 내부 계산은 SYNERGY_MARK(절대 ±0.05)와 LINK_STRONG_REL(혼자일 때보다 30% 더)로 등급을 올리고 내린다.
+  // 화면 표시는 그것과 같은 잣대를 쓸 수 없다: 아이템 연계 점수(itemSynergy 의 delta)는 증강 하나만 골라도
+  // 60개 중 55개가 0.1 을 넘는다(코르키 + 태풍 실측). 문턱이 사실상 아무것도 거르지 못해서, 지금까지 화면에
+  // 무엇이 뜨는지는 아래 TOP 자르기가 혼자 정하고 있었다.
+  // 그래서 이 둘은 '문턱'이 아니라 '이 증강이 가장 많이 살려 주는 몇 개'를 고르는 순위 규칙임을 이름으로 밝힌다.
+  // 값은 바꾸지 않았다 — 무엇이 옳은지 보여 주는 근거가 없는 채로 표시를 흔들지 않는다 (§8.3).
+  const SYNERGY_SHOW_TOP = 6;   // 연계로 표시할 최대 개수 (실제로 표시를 정하는 것)
+  const SYNERGY_SHOW_MIN = 0.1; // 그 안에서도 이만큼은 올라야 (거의 모두 통과한다)
+  // 증강이 규칙으로 '이 아이템을 쓰라' 고 지정한 것(ctx.wanted)은 계산된 연계가 아니라 적힌 것이다.
+  // 화면에서도 '🎯 증강에 필요' 로 따로 보여 주므로 연계 표시와 섞지 않는다
+  function synergyShow(syn, rows, wanted) {
+    const link = rows
+      .filter((r) => r.item.kind !== "special" || (wanted && wanted[r.item.name]))
+      .filter((r) => syn[r.item.id] && syn[r.item.id].delta > SYNERGY_SHOW_MIN)
+      .sort((a, b) => syn[b.item.id].delta - syn[a.item.id].delta)
+      .slice(0, SYNERGY_SHOW_TOP).map((r) => r.item.id);
+    return new Set(link);
+  }
 
   // ---- 연계 상태: 등급(S~D, 같은 등급 증강끼리의 순위)과 따로 '고른 증강과 실제로 맞는가'를 보여 준다 (2026-10-15 기획)
   // strong 강한 연계 / some 일반 연계 / none 직접 연계 없음 / conflict 효과 충돌 / unsure 판정 불확실
@@ -1348,7 +1449,7 @@
 
   const api = {
     SLOTS, TAG_LABEL, CONCEPTS, profile, scoreAugment, rankAugments, augContext, augStatsOf, ruleOf, metricWeights,
-    numericAugmentGains, hasNumbers, augmentTiers, twistSupport, augContribution, ruleConflict, SYNERGY_MARK, itemSynergy,
+    numericAugmentGains, hasNumbers, augmentTiers, twistSupport, augContribution, ruleConflict, SYNERGY_MARK, SYNERGY_SHOW_TOP, SYNERGY_SHOW_MIN, synergyShow, itemSynergy,
     conceptWeights, conceptMetricWeights, augOutputWeights, augmentUsage, setAugmentOfficial, setOfficialScale, setAugmentDelta, buildConcepts, rankItems, offSlots, scoreItem, setTagSkip, setTraitOverride, setNormMode, setNormMedian, setNormScale, setNumK, normOf, clearMemo, memoStats, setMemoMax, withChosenFeatures, officialWeights, attachSimilar, autoShare, setSimilarK, tieOrder, TIE_BAND, TIER_CUTS, buyNowGains,
   };
   if (typeof module !== "undefined") module.exports = api;

@@ -62,21 +62,67 @@ test("R2 조언은 점수를 설명만 하고 다음 구매에 아이템을 밀�
   p.w.close();
 });
 
+// 2026-12-10 Step 5 P8: 예전 R2b 는 '보호막 감소'를 계산 밖(B) 보기로 썼다. 그 전제가 더는 맞지 않는다.
+//   바꾼 기대값: '보호막 감소' 조언 줄에 '계산에는 안 들어감' 이 붙는다 → 붙지 않는다
+//   바꾼 까닭: v0.1.95 Phase 5 가 독사의 송곳니 '보호막 파괴자'를 rules.json 에 shieldCut 0.5(원거리 0.35)로
+//             넣었고, enemyTarget() 이 상대 보호막(TARGET.SHIELD)을 넘기며, web/stats.js 1178행이 이를
+//             한타 피해에 더한다. 실측으로도 상대 보호막 0 → 400 일 때 독사의 송곳니가 가렌 39→30위 ·
+//             베인 41→22위로 오른다. app.js 의 '수치 0%' 주석과 UNCALC_NOTE 는 Phase 5 이전 기록이었다
+//   원본 근거: rules.json 독사의 송곳니 basis (위키 근접 50%·원거리 35%)
+//   검증 목적: 그대로 유지한다. '계산 밖 대응은 조언 줄에만 남고 추천을 밀지 않는다' 는 아직 남아 있는
+//             계산 밖 대응(공속 대응·군중 제어 대응)으로 계속 검사한다
+//   대체 검증: 아래 R2c 가 '보호막 감소가 이제는 계산에 들어간다' 를 따로 검사한다
 test("R2b 계산에 안 들어가는 대응은 조언 줄에 그렇게 적고, 다음 구매·바꾸기에는 안 민다 (C5)", async () => {
   const { p, live, advice } = await setup();
-  // 보호막 아이템을 3개 이상 산 적 → '보호막 감소' 조언 (칼바람 보호막 감소 수치가 0% 라 점수에는 못 들어간다)
-  const shield = p.data.items.filter((i) => i.kind === "legendary" && (i.effects || []).some((x) => x && x.kind === "shield")).map((i) => i.id);
+  // 공격 속도 아이템을 2개 이상 산 적 + 앞에서 맞는 챔피언 → '공속 대응' (상대 공속을 계산에 안 넘긴다)
+  const asItems = p.data.items.filter((i) => i.kind === "legendary" && (i.tags.AS || 0) >= 0.5).map((i) => i.id);
   const foes = ["Darius", "Fiora", "Lux", "Ahri", "Malphite"];
-  live("Garen", { enemyBuilds: foes.map((c) => ({ champion: c, level: 18, items: shield.slice(0, 3), augments: [] })) });
+  live("Garen", { enemyBuilds: foes.map((c) => ({ champion: c, level: 18, items: asItems.slice(0, 3), augments: [] })) });
   const adv = advice();
   assert.ok(adv.some((l) => /계산에는 안 들어감/.test(l)), `계산 밖 표시가 없음: ${adv.join(" / ")}`);
   // 계산 밖 대응은 '6칸 바꾸기' 이유로도 나오지 않는다 (6칸을 채우고 확인)
   const six = p.data.items.filter((i) => i.kind === "legendary").slice(0, 5).map((i) => i.id)
     .concat(p.data.items.filter((i) => i.kind === "boots")[0].id);
-  live("Garen", { items: six, level: 18, enemyBuilds: foes.map((c) => ({ champion: c, level: 18, items: shield.slice(0, 3), augments: [] })) });
+  live("Garen", { items: six, level: 18, enemyBuilds: foes.map((c) => ({ champion: c, level: 18, items: asItems.slice(0, 3), augments: [] })) });
   p.w.renderItemList();
   const sw = p.w.swapAdvice();
-  if (sw && sw.why) assert.ok(["치유 감소", "관통", "방어력", "마법 저항"].includes(sw.why), `계산 밖 대응으로 바꾸라고 한다: ${sw.why}`);
+  if (sw && sw.why) assert.ok(["치유 감소", "관통", "방어력", "마법 저항", "보호막 감소"].includes(sw.why), `계산 밖 대응으로 바꾸라고 한다: ${sw.why}`);
+  p.w.close();
+});
+
+test("R2c 보호막 감소는 이제 계산에 들어간다: 조언 줄에 '계산에는 안 들어감' 이 붙지 않고 점수도 움직인다", async () => {
+  const { p, live, advice } = await setup();
+  const shield = p.data.items.filter((i) => i.kind === "legendary" && (i.effects || []).some((x) => x && x.kind === "shield")).map((i) => i.id);
+  const foes = ["Darius", "Fiora", "Lux", "Ahri", "Malphite"];
+  live("Garen", { enemyBuilds: foes.map((c) => ({ champion: c, level: 18, items: shield.slice(0, 3), augments: [] })) });
+  const line = advice().find((l) => /보호막/.test(l)) || "";
+  assert.ok(line, `보호막 조언이 없음: ${advice().join(" / ")}`);
+  assert.doesNotMatch(line, /계산에는 안 들어감/, `보호막 감소가 아직 계산 밖으로 적힌다: ${line}`);
+  // 점수가 실제로 움직인다: 상대 보호막을 0 → 400 으로 두면 독사의 송곳니가 올라간다
+  const S = p.w.Scoring, St = p.w.Stats, d = p.data;
+  const c = d.champions.find((x) => x.id === "Garen"), w = S.profile(c, d.tags);
+  const rank = (t) => { St.setTarget(t); S.clearMemo();
+    const r = S.rankItems(d.items, w, [], [], d.rules, c, { aram: true }, "balanced").filter((x) => x.item.kind === "legendary").map((x) => x.item.name);
+    St.setTarget(null); return r.indexOf("독사의 송곳니"); };
+  const before = rank(null), after = rank({ ...St.DEFAULT_TARGET, SHIELD: 400 });
+  assert.ok(after < before, `상대 보호막이 많은데 독사의 송곳니가 안 올라간다: ${before + 1}위 → ${after + 1}위`);
+  p.w.close();
+});
+
+test("R2d 회복이 많은 적이면 탱키하지 않아도 '적 대응' 으로 잡는다 (Step 5 P8)", async () => {
+  const { p, live, healers } = await setup();
+  // 흡혈 아이템만 산 적 5명: 체력·방어력·마법 저항력은 기본 상대와 크게 다르지 않고 회복만 많다
+  live("Garen", { enemyBuilds: healers() });
+  const T = p.w.Stats.TARGET, D = p.w.Stats.DEFAULT_TARGET;
+  // 이 상황의 전제: 체력·방어력·마법 저항력은 기본 상대와 거의 같고(문턱 10%·15%·15% 미만) 회복만 많다.
+  // 2026-12-10 실측 3190→3100 · 111→115 · 67→65 · 회복 0→360. 전제가 깨지면 이 검사가 헛돈다
+  const T_MOVED = { HP: 0.1, ARMOR: 0.15, MR: 0.15 };
+  for (const k of Object.keys(T_MOVED)) {
+    assert.ok(Math.abs(T[k] - D[k]) < D[k] * T_MOVED[k],
+      `전제가 깨졌다: ${k} 가 ${D[k]} → ${T[k]} 로 문턱을 넘어 회복만으로 판정하는지 알 수 없다`);
+  }
+  assert.ok(T.HEAL > 0, "상대 회복량이 계산에 안 넘어갔다");
+  assert.ok(p.w.enemyMoved(), "회복이 많은데 '적이 달라졌다' 로 보지 않는다 — 치유 감소 아이템에 적 대응 표시가 안 난다");
   p.w.close();
 });
 

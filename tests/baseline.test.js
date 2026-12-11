@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");
+const path = require("path");
 const R = require("../tools/rec_baseline.js");
 const S = require("../web/scoring.js");
 
@@ -67,4 +68,19 @@ test("기준선 비교: 1순위가 바뀐 원인을 항목별로 (근거 순서 
   // 근거 순서로 올라옴
   const tie = { dataVersion: "x", scenes: { s: top([{ ...B, tie: "증강 연계" }, A]) } };
   assert.match(R.compare(base, tie).top1[0], /\[근거 순서: 증강 연계\]/);
+});
+
+// v0.1.95 기준선 고정 (v0.1.96 재정립, 2026-12-08).
+// 왜: 계산을 고친 뒤 `node tools/rec_baseline.js --update` 를 돌리면 rec_baseline_16.23.1.json 이 새 결과로 덮여,
+// 무엇이 얼마나 달라졌는지가 사라집니다 (DEV3 때 실제로 그렇게 됐고, 비교하려면 따로 떠 둔 파일이 있어야 했습니다).
+// 이 파일은 안정 버전 v0.1.95 의 결과를 그대로 얼려 둔 것이라 **--update 가 건드리지 않습니다**. 고쳐야 할 이유가 생기면
+// 그 까닭을 커밋에 적고 바꾸세요. 기획서 §13.4 '기존 기준선을 새로운 결과로 덮어써서 회귀를 숨기지 않습니다'.
+test("기준선: v0.1.95 고정 기준선이 그대로 있다 (--update 가 덮지 못하는 비교 기준)", () => {
+  const f = path.join(__dirname, "data", "rec_baseline_16.23.1_v0.1.95고정.json");
+  assert.ok(fs.existsSync(f), "v0.1.95 고정 기준선 파일이 없습니다");
+  const b = JSON.parse(fs.readFileSync(f, "utf8"));
+  assert.strictEqual(b.version, "16.23.1");
+  assert.strictEqual(b.builtAt, "2026-11-26 11:48");
+  assert.strictEqual(b.engine.assumptions, "d5e4d18478", "가정값(기준 상대·ASSUMPTIONS)이 v0.1.95 와 다릅니다");
+  assert.strictEqual(Object.keys(b.scenes).length, 263);
 });

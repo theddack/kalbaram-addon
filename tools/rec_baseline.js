@@ -13,6 +13,7 @@ const WEB = path.join(__dirname, "..", "web");
 global.Stats = global.Stats || require(path.join(WEB, "stats.js"));
 const S = require(path.join(WEB, "scoring.js"));
 require("./exp_env")(S, global.Stats);  // 실험 설정 (tools/exp_env.js)
+const V = require("./verify.js");                 // 검증 도구 자체 점검 (Step 4-A)
 const DATADIR = path.join(__dirname, "..", "tests", "data");
 const FILE = path.join(DATADIR, "rec_baseline.json");            // 맨 처음 기준선 (16.22.1) — 지우지도 덮어쓰지도 않는다
 const GAMES = path.join(DATADIR, "games");
@@ -42,6 +43,7 @@ function whyNoBase(d) {
 }
 
 // augment_quality 대표 12명 + 정확도 기획서 우선 챔피언 (바루스·징크스·케이틀린·진·베인·케일)
+const FIXED = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tests", "data", "fixed_scenes.json"), "utf8")); } catch { return { pairs: [] }; } })();
 const REPS = ["Jinx", "Ezreal", "Lux", "Annie", "Malphite", "Garen", "Zed", "Sona", "Darius", "Yasuo", "Vayne", "Nami",
   "Varus", "Caitlyn", "Jhin", "Kayle"];
 const TOP = 6;
@@ -97,6 +99,39 @@ function enemyMagicOf(d, enemies) {
   return Math.round((0.5 + (mag / wsum - 0.5) * 0.6) * 10) / 10;
 }
 
+// 화면(app.js enemyTarget·avgSlotBonus)과 같은 '예상 상대': 적들을 18레벨 + 지금 산 아이템으로 세우고
+// 빈 칸은 전 챔피언 평균이 기본 기준 상대에 모자란 만큼으로 메운 뒤, 방어력·마저·체력을 평균한다.
+// 왜 필요한가: 이 값을 안 넣으면 실게임 장면이 그 판의 상대가 아니라 기본 기준 상대(체력 3190)로 계산된다
+// (v0.1.96 Step 4-A 에서 setTargetCalls 가 263장면 내내 0 이었다). 구원처럼 상대 최대 체력에 비례하는
+// 효과는 이 값 하나로 점수가 크게 달라진다.
+let _slotBonus = null;
+function avgSlotBonus(d) {
+  if (_slotBonus) return _slotBonus;
+  const sum = { ARMOR: 0, MR: 0, HP: 0 };
+  const list = d.champions.filter((c) => c.spells);
+  for (const c of list) {
+    const t = global.Stats.computeStats(c, 18, [], [], OPTS).total;
+    for (const k of Object.keys(sum)) sum[k] += t[k] / list.length;
+  }
+  const D = global.Stats.DEFAULT_TARGET;
+  _slotBonus = Object.fromEntries(Object.keys(sum).map((k) => [k, Math.max(0, (D[k] - sum[k]) / S.SLOTS)]));
+  _slotBonus.bonusHP = _slotBonus.HP;  // 아이템이 올리는 체력은 전부 추가 체력
+  return _slotBonus;
+}
+function enemyTargetOf(d, enemies) {
+  if (!enemies || !enemies.length) return null;
+  const sb = avgSlotBonus(d);
+  const sum = { ARMOR: 0, MR: 0, HP: 0, bonusHP: 0 };
+  for (const e of enemies) {
+    const t = global.Stats.computeStats(e.champ, 18, e.items, [], OPTS).total;
+    const empty = Math.max(0, S.SLOTS - e.items.length);
+    for (const k of Object.keys(sum)) sum[k] += ((k === "bonusHP" ? t.bonusHP : t[k]) + empty * sb[k]) / enemies.length;
+  }
+  const r5 = (v) => Math.round(v / 5) * 5;
+  // 적 회복·보호막은 적의 증강을 모르는 기록이라 넣지 않는다 (화면은 enemyHealRows 로 넣는다) — 미반영으로 남긴다
+  return { ARMOR: r5(sum.ARMOR), MR: r5(sum.MR), HP: Math.round(sum.HP / 50) * 50, bonusHP: Math.round(sum.bonusHP / 50) * 50 };
+}
+
 function build(d, c, chosen, key) {
   const w = S.profile(c, d.tags);
   const b = S.buildConcepts(d.items, w, chosen, [], d.rules, c, OPTS, [key])[0];
@@ -128,7 +163,7 @@ function gameScenes(d) {
       const enemies = (raw.allPlayers || []).filter((p) => p.team !== me.team).map((p) => ({ champ: champOf(p), kills: (p.scores || {}).kills || 0,
         items: (p.items || []).map((i) => d.items.find((x) => x.id === String(i.itemID))).filter(Boolean) })).filter((e) => e.champ);
       const enemyMagic = enemyMagicOf(d, enemies);
-      out.push({ key: `game:${name}:${t}`, champ: c.id, level: ap.level, items: fixed.map((i) => i.name), augs: chosen.map((a) => a.id),
+      out.push({ key: `game:${name}:${t}`, champ: c.id, level: ap.level, items: fixed.map((i) => i.name), augs: chosen.map((a) => a.id), enemyObjs: enemies,
         gold: Math.round(ap.currentGold || 0), enemies: enemies.map((e) => e.champ.id), enemyItems: enemies.reduce((n, e) => n + e.items.filter((i) => i.kind === "legendary").length, 0),
         enemyMagic, c, chosen, fixed });
     }
@@ -138,11 +173,28 @@ function gameScenes(d) {
 
 function snapshot(d) {
   S.attachSimilar(d.champions, null, d.items);  // 화면과 같게
+  // 장면을 도는 동안 기준 상대(setTarget)가 몇 번 바뀌는지 센다 (기획서 §4.3).
+  // 엔진 파일은 건드리지 않고, 이 프로세스에서만 감싸서 센 뒤 원래대로 돌려 놓는다.
+  const realSetTarget = global.Stats.setTarget;
+  let setTargetCalls = 0;
+  global.Stats.setTarget = function (...a) { setTargetCalls++; return realSetTarget.apply(this, a); };
   const scenes = {};
   for (const c of d.champions) {
     const r = ranking(d, c, [], []);
     scenes[`solo:${c.id}`] = { ...r, build: build(d, c, [], "balanced") };
   }
+  // 고정 회귀 장면: 엔진이 지금 뭘 1위로 뽑든 상관없이 늘 같은 (챔피언, 증강) 조합을 잰다.
+  // 예전엔 장면 ID 가 엔진의 1위 증강이라, 엔진을 고치면 비교 대상 자체가 바뀌어 '없어진 장면 6개 / 새 장면 6개'가 됐다
+  // (v0.1.96 Step 4-C 몰왕검 수정 때 실제로 겪었다). 고정 목록은 tests/data/fixed_scenes.json 이다.
+  for (const fx of FIXED.pairs || []) {
+    const c = d.champions.find((x) => x.id === fx.champ);
+    const a = d.augments.find((x) => x.id === fx.aug);
+    if (!c || !a) continue;  // 패치로 사라졌으면 건너뛴다 (검증 도구가 '없어진 장면'으로 잡는다)
+    const r = ranking(d, c, [a], []);
+    scenes[`aug:${c.id}:${a.id}`] = { ...r, build: build(d, c, [a], "augment"), input: { ...(r.input || {}), fixed: true } };
+  }
+  // 동적 탐색: 엔진이 지금 등급마다 몇 위를 1위로 뽑는가. 장면 ID 는 등급이라 엔진이 바뀌어도 흔들리지 않고,
+  // 어떤 증강을 골랐는지는 결과 안에 적는다. 고정 회귀와 섞지 않으려고 prefix 를 나눈다 (Step 5 §6.2)
   for (const id of REPS) {
     const c = d.champions.find((x) => x.id === id);
     if (!c) continue;
@@ -156,22 +208,28 @@ function snapshot(d) {
       const a = num[0];
       if (!a) continue;
       const r = ranking(d, c, [a], []);
-      scenes[`aug:${c.id}:${a.id}`] = { ...r, build: build(d, c, [a], "augment") };
+      scenes[`augdyn:${c.id}:${rarity}`] = { ...r, build: build(d, c, [a], "augment"), input: { ...(r.input || {}), pickedAug: a.id, pickedName: a.name } };
     }
     scenes[`tiers:${c.id}`] = { tiers: tierTop };
   }
   for (const g of gameScenes(d)) {
     // 게임 중 화면처럼 적 구성(받는 마법 비율)을 넣는다. 레벨·골드는 순위 계산에 안 쓰여(18레벨 완성 기준) 기록만 한다
     const opts = g.enemyMagic != null ? { ...OPTS, enemyMagic: g.enemyMagic } : OPTS;
+    // 그 판의 실제 상대를 넣고 잰 뒤 반드시 기본값으로 되돌린다 (값이 다음 장면으로 새면 안 된다)
+    const tgt = enemyTargetOf(d, g.enemyObjs);
+    if (tgt) { global.Stats.setTarget(tgt); S.clearMemo(); }
     const r = ranking(d, g.c, g.chosen, g.fixed, opts);
+    if (tgt) { global.Stats.setTarget(null); S.clearMemo(); }
     const assume = g.chosen.filter((a) => ((d.rules.augments[a.id] || {}).basis || {}).assume).map((a) => a.id);
     scenes[g.key] = { ...r, input: { champ: g.champ, level: g.level, items: g.items, augs: g.augs, gold: g.gold,
-      enemies: g.enemies, enemyItems: g.enemyItems, enemyMagic: g.enemyMagic, ...(assume.length ? { assumeAugs: assume } : {}) } };
+      enemies: g.enemies, enemyItems: g.enemyItems, enemyMagic: g.enemyMagic, ...(tgt ? { target: tgt } : {}), ...(assume.length ? { assumeAugs: assume } : {}) } };
   }
   // 엔진 버전: 프로그램 버전 + 계산 전체 가정값(기준 상대·ASSUMPTIONS)의 지문. 가정이 바뀌면 지문이 바뀐다
   const ver = (fs.readFileSync(path.join(__dirname, "..", "desktop.py"), "utf8").match(/APP_VERSION = "([^"]+)"/) || [])[1];
   const assumeHash = require("crypto").createHash("sha1").update(JSON.stringify([global.Stats.DEFAULT_TARGET, global.Stats.ASSUMPTIONS])).digest("hex").slice(0, 10);
-  return { dataVersion: d.dataVersion, version: d.version, builtAt: d.builtAt, engine: { app: ver, assumptions: assumeHash }, scenes };
+  global.Stats.setTarget = realSetTarget;
+  const env = { ...V.envOf(path.join(__dirname, "..")), setTargetCalls };
+  return { dataVersion: d.dataVersion, version: d.version, builtAt: d.builtAt, engine: { app: ver, assumptions: assumeHash }, env, scenes };
 }
 
 const names = (a) => (a || []).map((x) => (typeof x === "string" ? x : x.name));
@@ -259,8 +317,11 @@ if (require.main === module) {
     const base = picked ? picked.base : JSON.parse(fs.readFileSync(FILE, "utf8"));
     if (!picked) console.log(`⚠️ ${whyNoBase(now)}\n(아래는 패치가 다른 기준선과의 비교라 '바뀐 점'에 패치 차이가 섞여 있어요)`);
     const sum = compare(base, now);
-    console.log(process.argv.includes("--json") ? JSON.stringify(sum, null, 1) : report(sum, base, now) + `\n(계산 ${ms}ms)`);
+    const v = V.validate(base, now, { baseText: picked ? fs.readFileSync(picked.file, "utf8") : null });
+    if (process.argv.includes("--json")) console.log(JSON.stringify({ ...sum, validation: v }, null, 1));
+    else console.log(V.reportValidation(v) + "\n" + report(sum, base, now) + `\n(계산 ${ms}ms)`);
+    if (!v.ok) process.exitCode = 1;
   }
 }
 
-module.exports = { snapshot, compare, report, ranking, rankRows, load, REPS, FILE, pickBase, whyNoBase, baseFileFor };
+module.exports = { snapshot, compare, report, ranking, rankRows, load, REPS, FILE, pickBase, whyNoBase, baseFileFor, validate: V.validate };

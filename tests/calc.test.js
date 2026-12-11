@@ -1134,7 +1134,8 @@ test("서포터: 월석 재생기 연쇄는 챔피언 기술로 준 회복·보�
 
 test("서포터: 사용 효과로 아군을 돕는 아이템(구원·미카엘·솔라리)은 아군을 돕는 챔피언의 지원 지표에 들어간다", () => {
   const sup = (id, names) => St.evaluate(champ(id), 18, names.map(item), [], {}).m.support;
-  for (const [n, min] of [["구원", 350], ["미카엘의 축복", 250], ["강철의 솔라리 펜던트", 360]]) {
+  // 구원 133: 회복 150~350 에 재사용 대기시간 90초를 건 값(×0.38, v0.1.96 Step 4-C). 나머지는 대기시간이 짧아 그대로
+  for (const [n, min] of [["구원", 133], ["미카엘의 축복", 250], ["강철의 솔라리 펜던트", 360]]) {
     const g = sup("Renata", [n]) - sup("Renata", []);
     assert.ok(g >= min * 0.9, `${n}: +${g}`);
     // 아군을 돕지 않는 챔피언(가렌)에게는 사용 효과를 지원으로 세지 않는다 (아이템 능력치의 회복·보호막 효과 증가분만)
@@ -1241,13 +1242,25 @@ test("무적·피해 감소가 겹쳐도 한타 길이를 넘지 않는다", () 
   assert.ok(Math.abs(long - cap) < cap * 0.02, `합쳐도 한타 ${6}초까지만: ${Math.round(long)} vs ${Math.round(cap)}`);
 });
 
-// v0.1.93: 타릭 R '우주의 광휘'(자신과 주변 아군 무적)는 자기 몫을 무적 공통 경로로, 아군 몫만 보호막으로 센다.
+// v0.1.93: 타릭 R '우주의 광휘'(자신과 주변 아군 무적)는 자기 몫을 무적 공통 경로로, 아군 몫만 지원 지표로 센다.
 // 예전엔 자기 몫도 보호막이라 내 방어력·마법 저항력을 곱해, 탱커 빌드 타릭에서 2.4배로 잡혔다 (2026-11-16)
+//
+// §16.2 기대값 변경 기록 (2026-12-10, v0.1.96 Step 5 잔여):
+//   기존 기대값  m.shield > 700  (아군 몫이 '보호막' 칸에 들어간다)
+//   변경 기대값  m.allyGuard == 750 이고 m.shield 는 W 축복받은 갑옷 몫만
+//   변경 원인    무적을 보호막으로 적어 두면 회복·보호막 증가(HSP)·칼바람 보호막 보정·서포터 아이템
+//                연쇄(월석 재생기)가 모두 잘못 걸린다. 보호(guard) 종류를 새로 만들어 떼어냈다.
+//   원본 근거    설명 "2.5초 후 근처 아군 챔피언은 2.5초 동안 무적 상태가 됩니다" — 씌우는 양이 없다
+//   검증 목적    그대로다 (자기 몫이 보호막으로 새지 않는가 · 아군 몫이 지원 지표에 남는가)
+//   대체 검증    아래 allyGuard 750 과 support 포함 검사, 그리고 '무적은 회복·보호막 증가로 커지지 않는다'
 test("타릭 R: 자기 몫은 무적 경로, 아군 몫만 지원 지표", () => {
   const c = champ("Taric");
   const m = St.evaluate(c, 18, [], [], {}).m;
   assert.equal(Math.round(m.selfShield), 0, "자기 보호막으로 세지 않는다");
-  assert.ok(m.shield > 700, `아군 보호막은 그대로: ${Math.round(m.shield)}`);
+  assert.equal(Math.round(m.allyGuard), Math.round(2.5 * St.DEFAULT_TARGET.DPS_TAKEN / 2), `아군 보호는 그대로: ${Math.round(m.allyGuard)}`);
+  assert.ok(m.support > m.allyGuard, "아군 보호가 지원 지표에 들어간다");
+  assert.ok(m.shield > 0 && m.shield < 700, `보호막 칸에는 W 몫만: ${Math.round(m.shield)}`);
+  assert.equal(Math.round(m.kitShield), Math.round(m.shield), "무적은 서포터 아이템 연쇄(kitShield)에 들어가지 않는다");
   const bare = { ...c, fightStats: { ...(c.fightStats || {}), invulnSec: 0 } };
   assert.ok(St.evaluate(c, 18, [], [], {}).m.ehp > St.evaluate(bare, 18, [], [], {}).m.ehp, "무적은 버티는 힘으로");
 });
