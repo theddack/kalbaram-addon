@@ -1265,6 +1265,20 @@ test("타릭 R: 자기 몫은 무적 경로, 아군 몫만 지원 지표", () =>
   assert.ok(St.evaluate(c, 18, [], [], {}).m.ehp > St.evaluate(bare, 18, [], [], {}).m.ehp, "무적은 버티는 힘으로");
 });
 
+// v0.1.96 후속 (2026-12-11): 갈리오 R 은 아군에게 W 의 기본 지속 보호막을 씌운다. R 설명에는 양이 없고 W 를
+// 가리키기만 해서 '근거 부족' 으로 빼 뒀었는데, W 설명에 최대 체력의 8/11/14/17/20% 가 그대로 있다.
+// 기준 아군(원딜 29명 18레벨 균형 빌드 체력 중앙값 2783)의 20% = 557. 타릭의 무적(guard)과 달리 진짜
+// 보호막이므로 서포터 아이템 연쇄(kitShield)에 들어가는 것이 맞다.
+test("갈리오 R: 아군 보호막은 보호막 칸으로, 자기 W 몫과 따로", () => {
+  const c = champ("Galio");
+  const m = St.evaluate(c, 18, [], [], {}).m;
+  assert.equal(Math.round(m.shield), 557, `아군 보호막 557: ${Math.round(m.shield)}`);
+  assert.equal(Math.round(m.allyGuard || 0), 0, "무적이 아니라 보호막이다");
+  assert.equal(Math.round(m.kitShield), Math.round(m.shield), "보호막이니 서포터 아이템 연쇄에 들어간다");
+  assert.ok(m.selfShield > 0, `자기 W 보호막은 그대로 따로: ${Math.round(m.selfShield)}`);
+  assert.ok(m.support >= m.shield, "아군 지원 지표에 들어간다");
+});
+
 // v0.1.93 P4-B 2단계: 아군 강화는 아군이 그 시간 동안 때리고 있어야 들어간다 (아군 평타 가동률, 기본 1 = 지금 가정).
 // 우리 자신 평타에 autoUptime 을 쓰는 것과 같은 자리. 스킬 가속 강화는 평타가 아니라 그대로
 test("아군 강화: 평타에 붙는 몫만 아군 가동률을 받는다", () => {
